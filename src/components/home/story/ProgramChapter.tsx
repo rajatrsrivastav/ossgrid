@@ -39,9 +39,10 @@ interface ProgramChapterProps {
 }
 
 /**
- * One program, told as a pinned scene. On wide screens with motion allowed, the section is
- * several screens tall; scrolling scrubs a pre-rendered frame sequence on a canvas and the
- * readout shows the year or term in that frame. Elsewhere it is a still image with the same text.
+ * One program, told as a pinned scene. With motion allowed, the section is several screens tall;
+ * scrolling scrubs a pre-rendered frame sequence on a canvas and the readout shows the year or
+ * term in that frame. Desktop (≥1280) keeps the side-by-side overlay; smaller screens pin the
+ * same scrub with a stacked overlay. Reduced motion / Save-Data fall back to a still.
  */
 export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterProps) {
   const scene = exhibit.id;
@@ -54,10 +55,11 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
   const [frame, setFrame] = useState(FRAMES - 1);
   const manifestRef = useRef<Manifest | null>(null);
 
-  // Scroll scenes run only on wide screens with motion allowed.
+  // Scroll scrub runs whenever motion is allowed (hero pattern); Save-Data keeps the still.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1280px) and (prefers-reduced-motion: no-preference)");
-    const update = () => setActive(mq.matches);
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const update = () => setActive(mq.matches && !saveData);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -92,7 +94,10 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
     let lastReactKey = "";
     let raf = 0;
     let visible = true;
-    const width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5) > 1400 ? 1600 : 960;
+    // Phones/tablets stay on 960w + 1× DPR; desktop may use 1600w.
+    const narrow = window.matchMedia("(max-width: 1279px)").matches;
+    const dprCap = narrow ? 1 : 1.5;
+    const width = !narrow && window.innerWidth * Math.min(window.devicePixelRatio || 1, dprCap) > 1400 ? 1600 : 960;
     const src = (i: number) => `/art/seq/${scene}-${theme}/${String(i).padStart(3, "0")}-${width}.webp`;
 
     const draw = (i: number) => {
@@ -104,7 +109,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
       }
       const img = images[k];
       if (!img || !ready[k]) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
       const w = canvas.clientWidth, h = canvas.clientHeight;
       const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
       if (canvas.width !== bw || canvas.height !== bh) {
@@ -188,6 +193,39 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
   const factsIn = active ? smooth(0.45, 0.7, t) : 1;
   const last = String(FRAMES - 1).padStart(3, "0");
 
+  const facts = (
+    <>
+      <dl className="cine-numbers">
+        {exhibit.numbers.map((n) => (
+          <div key={n.label}>
+            <dd className="font-display">{n.label === "first term" ? n.value : nf.format(n.value)}</dd>
+            <dt>{n.label}</dt>
+          </div>
+        ))}
+      </dl>
+      <dl className="cine-facts mt-8">
+        {exhibit.facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>
+              {f.value}
+              {f.sourceUrl && (
+                <>
+                  {" "}
+                  <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--cine-fg-3)] underline underline-offset-4 hover:text-[var(--cine-fg)]" aria-label={`Source for ${exhibit.name} ${f.label.toLowerCase()}`}>source</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Link href={exhibit.href} className="cine-btn cine-btn--solid">{exhibit.ctaLabel}</Link>
+        <a href={exhibit.officialUrl} target="_blank" rel="noopener noreferrer" className="cine-btn cine-btn--line">Official site</a>
+      </div>
+    </>
+  );
+
   return (
     <article
       aria-labelledby={`chapter-${scene}`}
@@ -196,7 +234,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
     >
       <div ref={trackRef} className="chapter__track">
         <div className="chapter__stage">
-          {/* Still: mobile uses exhibit art (#18); ≥641px keeps sequence posters for desktop scrub. */}
+          {/* Still: mobile static uses exhibit art (#18); live scrub uses sequence posters under the canvas. */}
           <div className="chapter__still">
             <picture className="chapter__still-mobile">
               <source
@@ -247,7 +285,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
             <div className="chapter__copy">
               <p className="text-sm text-[var(--cine-fg-2)]">Run by {exhibit.runBy}</p>
               <h3 id={`chapter-${scene}`} className="font-display cine-h2 mt-3">{exhibit.name}</h3>
-              <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-[var(--cine-fg-2)] md:text-[1.1rem]">{exhibit.oneLiner}</p>
+              <p className="chapter__lede mt-5 max-w-[30rem] text-base leading-relaxed text-[var(--cine-fg-2)] md:text-[1.1rem]">{exhibit.oneLiner}</p>
 
               {/* Readout: the year or term in the current frame, with its real count. */}
               <div className="chapter__readout mt-8" aria-live="off">
@@ -273,38 +311,15 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
               <p className="chapter__caption mt-6 max-w-[28rem] text-[0.95rem] leading-relaxed text-[var(--cine-fg-2)]">{caption}</p>
             </div>
 
-            <div className="chapter__facts" style={{ opacity: factsIn, transform: `translateY(${(1 - factsIn) * 24}px)` }}>
-              <dl className="cine-numbers">
-                {exhibit.numbers.map((n) => (
-                  <div key={n.label}>
-                    <dd className="font-display">{n.label === "first term" ? n.value : nf.format(n.value)}</dd>
-                    <dt>{n.label}</dt>
-                  </div>
-                ))}
-              </dl>
-              <dl className="cine-facts mt-8">
-                {exhibit.facts.map((f) => (
-                  <div key={f.label}>
-                    <dt>{f.label}</dt>
-                    <dd>
-                      {f.value}
-                      {f.sourceUrl && (
-                        <>
-                          {" "}
-                          <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--cine-fg-3)] underline underline-offset-4 hover:text-[var(--cine-fg)]" aria-label={`Source for ${exhibit.name} ${f.label.toLowerCase()}`}>source</a>
-                        </>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href={exhibit.href} className="cine-btn cine-btn--solid">{exhibit.ctaLabel}</Link>
-                <a href={exhibit.officialUrl} target="_blank" rel="noopener noreferrer" className="cine-btn cine-btn--line">Official site</a>
-              </div>
+            <div className="chapter__facts chapter__facts--stage" style={{ opacity: factsIn, transform: `translateY(${(1 - factsIn) * 24}px)` }}>
+              {facts}
             </div>
           </div>
         </div>
+      </div>
+      {/* Phone live: facts sit after the pin so they do not ghost over the scrub. */}
+      <div className="chapter__facts chapter__facts--after cine-wrap font-ui">
+        {facts}
       </div>
     </article>
   );

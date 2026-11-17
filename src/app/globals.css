@@ -906,8 +906,9 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
 }
 
 /* ---------------------------------------------------------------------------
-   Program chapters: a pinned stage scrubbed by scroll on wide screens with motion allowed;
-   a still image with the same text stacked below everywhere else.
+   Program chapters: pinned scroll-scrub when motion is allowed; still + stacked text otherwise.
+   Desktop (≥1280) keeps the three-column overlay. Phones/tablets use a full-bleed sticky scrub
+   with a stacked overlay so GSoC/LFX match the cinematic feel without changing laptop layout.
    --------------------------------------------------------------------------- */
 .chapter { position: relative; }
 .chapter__stage { position: relative; }
@@ -915,11 +916,11 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
 .chapter__still img { width: 100%; height: 100%; object-fit: cover; }
 .chapter__still-mobile { display: none; position: absolute; inset: 0; }
 .chapter__still-mobile img { width: 100%; height: 100%; object-fit: cover; }
-/* Mobile: exhibit art (issue #18). ≥641px keeps sequence stills for desktop scrub (unchanged). */
+/* Static mobile only: exhibit art (#18). Live scrub uses sequence frames under the canvas. */
 @media (max-width: 640px) {
-  .chapter__still { aspect-ratio: 4 / 5; }
-  .chapter__still-mobile { display: block; }
-  .chapter__still-desktop { display: none !important; }
+  .chapter:not(.chapter--live) .chapter__still { aspect-ratio: 4 / 5; }
+  .chapter:not(.chapter--live) .chapter__still-mobile { display: block; }
+  .chapter:not(.chapter--live) .chapter__still-desktop { display: none !important; }
 }
 .chapter__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .chapter__overlay { position: relative; display: grid; gap: clamp(32px, 5vw, 64px); padding-block: clamp(32px, 6vh, 64px) clamp(72px, 12vh, 140px); }
@@ -930,6 +931,58 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
 .chapter__bars span[data-now="true"] { background: var(--program-color, var(--cine-accent)); }
 .chapter__caption { transition: opacity 300ms var(--cine-ease); }
 
+/* Live scrub below desktop: same pin + frame scrub as laptop, responsive overlay. */
+.chapter__facts--after { display: none; }
+.chapter--live .chapter__track { height: 300vh; }
+.chapter--live .chapter__stage {
+  position: sticky; top: 0; height: 100svh; min-height: 100svh;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.chapter--live .chapter__still { position: absolute; inset: 0; aspect-ratio: auto; }
+.chapter--live .chapter__canvas { z-index: 0; }
+.chapter--live .chapter__stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(var(--cine-shade) / 0.92) 0%, rgb(var(--cine-shade) / 0.55) 36%, rgb(var(--cine-shade) / 0.12) 64%, rgb(var(--cine-shade) / 0.28) 100%);
+}
+.chapter--live .chapter__overlay {
+  z-index: 1; width: 100%;
+  grid-template-columns: 1fr;
+  align-content: end;
+  gap: clamp(16px, 2.5vh, 28px);
+  padding-block: clamp(72px, 11vh, 110px) clamp(24px, 4vh, 40px);
+}
+.chapter--live .chapter__facts--stage { transition: opacity 120ms linear, transform 120ms linear; }
+.chapter--live .chapter__lede { display: none; }
+.chapter--live .chapter__bars { height: 44px; max-width: 18rem; }
+/* Phones: keep the pin to art + readout; facts/CTA follow after the scrub. */
+@media (max-width: 899px) {
+  .chapter--live .chapter__track { height: 280vh; }
+  .chapter--live .chapter__caption { display: none; }
+  .chapter--live .chapter__facts--stage { display: none; }
+  .chapter--live .chapter__facts--after {
+    display: block;
+    padding-block: clamp(36px, 6vh, 64px) clamp(56px, 10vh, 96px);
+  }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  .chapter--live .chapter__track { height: 360vh; }
+  .chapter--live .chapter__overlay {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: clamp(24px, 4vw, 48px);
+    padding-block: clamp(88px, 12vh, 130px);
+  }
+  .chapter--live .chapter__stage::after {
+    background:
+      linear-gradient(90deg, rgb(var(--cine-shade) / 0.92) 0%, rgb(var(--cine-shade) / 0.6) 28%, rgb(var(--cine-shade) / 0) 46%, rgb(var(--cine-shade) / 0) 54%, rgb(var(--cine-shade) / 0.6) 72%, rgb(var(--cine-shade) / 0.92) 100%),
+      linear-gradient(to bottom, rgb(var(--cine-shade) / 0.55) 0%, rgb(var(--cine-shade) / 0) 20%, rgb(var(--cine-shade) / 0) 58%, rgb(var(--cine-shade) / 0.78) 100%);
+  }
+  .chapter--live .chapter__lede { display: block; }
+  .chapter--live .chapter__bars { height: 56px; max-width: 26rem; }
+}
+
+/* Desktop / laptop: existing three-column pinned chapter (unchanged). */
 @media (min-width: 1280px) {
   .chapter__still { position: absolute; inset: 0; aspect-ratio: auto; }
   .chapter__stage { min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
@@ -939,13 +992,20 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
       linear-gradient(90deg, rgb(var(--cine-shade) / 0.95) 0%, rgb(var(--cine-shade) / 0.86) 27%, rgb(var(--cine-shade) / 0) 40%, rgb(var(--cine-shade) / 0) 60%, rgb(var(--cine-shade) / 0.86) 73%, rgb(var(--cine-shade) / 0.95) 100%),
       linear-gradient(to bottom, rgb(var(--cine-shade) / 0.7) 0%, rgb(var(--cine-shade) / 0) 18%, rgb(var(--cine-shade) / 0) 80%, rgb(var(--cine-shade) / 0.85) 100%);
   }
-  .chapter__overlay { z-index: 1; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) minmax(0, 26rem); padding-block: clamp(96px, 14vh, 160px); }
-  .chapter__copy { grid-column: 1; }
-  .chapter__facts { grid-column: 3; }
+  .chapter__overlay { z-index: 1; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) minmax(0, 26rem); grid-template-rows: none; align-content: unset; height: auto; padding-block: clamp(96px, 14vh, 160px); gap: clamp(32px, 5vw, 64px); }
+  .chapter__copy { grid-column: 1; grid-row: auto; }
+  .chapter__facts { grid-column: 3; grid-row: auto; }
   .chapter__overlay--flip .chapter__copy { grid-column: 3; grid-row: 1; }
   .chapter__overlay--flip .chapter__facts { grid-column: 1; grid-row: 1; }
   .chapter--live .chapter__track { height: 440vh; }
-  .chapter--live .chapter__stage { position: sticky; top: 0; height: 100svh; }
+  .chapter--live .chapter__stage { position: sticky; top: 0; height: 100svh; align-items: center; }
+  .chapter--live .chapter__stage::after {
+    background:
+      linear-gradient(90deg, rgb(var(--cine-shade) / 0.95) 0%, rgb(var(--cine-shade) / 0.86) 27%, rgb(var(--cine-shade) / 0) 40%, rgb(var(--cine-shade) / 0) 60%, rgb(var(--cine-shade) / 0.86) 73%, rgb(var(--cine-shade) / 0.95) 100%),
+      linear-gradient(to bottom, rgb(var(--cine-shade) / 0.7) 0%, rgb(var(--cine-shade) / 0) 18%, rgb(var(--cine-shade) / 0) 80%, rgb(var(--cine-shade) / 0.85) 100%);
+  }
+  .chapter--live .chapter__lede { display: block; }
+  .chapter--live .chapter__bars { height: 56px; max-width: 26rem; }
   .chapter--live .chapter__facts { transition: opacity 120ms linear, transform 120ms linear; }
 }
 @media (min-width: 1800px) { .chapter__overlay { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr) minmax(0, 28rem); } }
