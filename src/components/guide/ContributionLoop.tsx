@@ -34,7 +34,7 @@ export default function ContributionLoop() {
   const count = done.filter(Boolean).length;
 
   return (
-    <div className="card p-5">
+    <div className="border-y border-[var(--og-line)] py-4">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="num text-sm text-[var(--text-secondary)]" aria-live="polite">{count} of {LOOP_STEPS.length} done{loaded ? "" : "…"}</p>
         {count > 0 && (
@@ -43,10 +43,11 @@ export default function ContributionLoop() {
           </button>
         )}
       </div>
-      <ol className="grid grid-cols-1 gap-1 md:grid-cols-2">
+      <progress max={LOOP_STEPS.length} value={count} aria-label="Contribution checklist progress" className="mb-3 block h-1 w-full accent-[var(--og-fg)]" />
+      <ol className="divide-y divide-[var(--og-line-soft)]">
         {LOOP_STEPS.map((step, i) => (
           <li key={step}>
-            <label className="facet-row">
+            <label className="facet-row min-h-11">
               <span className="flex min-w-0 items-center gap-2.5">
                 <input type="checkbox" className="filter-checkbox" checked={done[i]} onChange={() => update(done.map((d, j) => (j === i ? !d : d)))} />
                 <span className={done[i] ? "line-through text-[var(--text-muted)]" : ""}>{step}</span>

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { PROGRAMS, livePrograms, lfxCalendar, gsocCalendar } from "@/data/programs";
+import { PROGRAMS, lfxCalendar, gsocCalendar } from "@/data/programs";
 import { TOOL_PAGES } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,6 @@ function Source({ href, date }: { href: string; date: string }) {
 }
 
 function useFaqs() {
-  const live = livePrograms();
   const gsoc = PROGRAMS.find((p) => p.id === "gsoc")!;
   const lfx = PROGRAMS.find((p) => p.id === "lfx")!;
   const outreachy = PROGRAMS.find((p) => p.id === "outreachy")!;
@@ -90,17 +89,17 @@ function useFaqs() {
       a: "Showing up in the project's chat weeks before the deadline and getting one or two real fixes merged. Mentors pick people they have already worked with.",
     },
     {
-      q: "Is OSSGrid the official application site?",
+      q: "Where do I apply for mentorship?",
       a: (
         <>
-          No. OSSGrid is a community-built index. You apply on each program&rsquo;s official site:{" "}
+          Apply directly on the official website of the program you choose, such as{" "}
           {PROGRAMS.map((p, i) => (
             <span key={p.id}>
               {i > 0 && (i === PROGRAMS.length - 1 ? " and " : ", ")}
               <a href={p.officialUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--cine-fg)]">{p.name}</a>
             </span>
           ))}
-          . {live.length} of them are indexed here today.
+          .
         </>
       ),
     },

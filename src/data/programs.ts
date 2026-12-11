@@ -53,6 +53,8 @@ const REPO = "https://github.com/rajatrsrivastav/ossgrid";
 const newProgramIssue = (name: string) => `${REPO}/issues/new?template=new_program.yml&title=${encodeURIComponent(`program: ${name} dashboard`)}`;
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
+const sobCohort = "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/";
+
 export const lfxCalendar = calendar.lfx;
 export const gsocCalendar = calendar.gsoc;
 
@@ -158,18 +160,22 @@ export const PROGRAMS: Program[] = [
     name: "Summer of Bitcoin",
     shortName: "SoB",
     runBy: "Summer of Bitcoin",
-    status: "coming-soon",
-    oneLiner: "A summer program that introduces university students to Bitcoin open-source development and design.",
+    status: "live",
+    oneLiner: "A summer internship for students contributing to open-source Bitcoin software and design.",
     accentVar: "--program-sob",
     officialUrl: "https://www.summerofbitcoin.org",
-    trackingIssueUrl: newProgramIssue("Summer of Bitcoin"),
+    dashboardPath: "/summer-of-bitcoin",
+    dataFile: "/data/summer-of-bitcoin/organizations.json",
     facts: {
-      stipend: { value: "See official site", sourceUrl: "https://www.summerofbitcoin.org", lastVerified: "2026-10-17" },
-      length: { value: "See official site", sourceUrl: "https://guide.summerofbitcoin.org", lastVerified: "2026-10-17" },
-      eligibility: { value: "University students", sourceUrl: "https://www.summerofbitcoin.org", lastVerified: "2026-10-17" },
-      cadence: { value: "See official site", sourceUrl: "https://www.summerofbitcoin.org", lastVerified: "2026-10-17" },
+      stipend: { value: "2026: paid in bitcoin after evaluations, adjusted for location", sourceUrl: sobCohort, lastVerified: "2026-12-01" },
+      length: { value: "2026 projects were scoped for 12 weeks full time", sourceUrl: sobCohort, lastVerified: "2026-12-01" },
+      eligibility: { value: "University or high school students available full time during the summer", sourceUrl: "https://guide.summerofbitcoin.org/about/am-i-eligible", lastVerified: "2026-12-01" },
+      cadence: { value: "Annual summer program", sourceUrl: "https://www.summerofbitcoin.org/how-it-works/", lastVerified: "2026-12-01" },
     },
-    dataSources: [{ label: "summerofbitcoin.org", url: "https://www.summerofbitcoin.org" }],
+    dataSources: [
+      { label: "the official 2026 cohort announcement", url: sobCohort },
+      { label: "the organization directory", url: "https://www.summerofbitcoin.org/organizations" },
+    ],
   },
 ];
 

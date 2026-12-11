@@ -1,3 +1,4 @@
+import bitcoinOrganizations from "../../public/data/summer-of-bitcoin/organizations.json";
 import type { MetadataRoute } from "next";
 import fs from "fs";
 import path from "path";
@@ -72,6 +73,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    ...["/programs", "/faq", "/summer-of-bitcoin", ...bitcoinOrganizations.map((org) => `/summer-of-bitcoin/${org.slug}`)].map((pathname) => ({
+      url: `${baseUrl}${pathname}`,
+      changeFrequency: "monthly" as const,
+      priority: pathname === "/summer-of-bitcoin" ? 0.9 : 0.7,
+    })),
     ...getAllMembers().map((member) => ({
       url: `${baseUrl}/community/members/${member.slug}`,
       lastModified: now,

@@ -10,7 +10,6 @@ import { Organization, Project } from "@/lib/types";
 import OrgChartWrapper from "@/components/OrgChartWrapper";
 import Header from "@/components/Header";
 import GitHubRepoActions from "@/components/GitHubRepoActions";
-import { projectRepositoryUrl } from "@/lib/github-repos";
 import OrgSectionNav from "@/components/OrgSectionNav";
 import { sanitizeDescription, cn } from "@/lib/utils";
 import { safeJsonLd } from "@/lib/seo";
@@ -193,9 +192,9 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
       <Header variant="simple" />
 
       {/* Identity */}
-      <main id="main" className="flex w-full flex-1 flex-col">
+      <main id="main" className="flex w-full flex-1 flex-col wrap-anywhere">
       <div id="overview" className="cine cine-masthead font-ui scroll-mt-28 !pt-6" data-art="lfx">
-        <div className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+        <div className="og-wrap pb-8 pt-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[var(--text-muted)]">
             <ol className="flex items-center gap-2">
               <li><Link href="/" className="hover:text-[var(--text-primary)]">Home</Link></li>
@@ -206,9 +205,9 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
             </ol>
           </nav>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-white lg:h-24 lg:w-24">
-              <Image src={org.logoUrl || "/placeholder.svg"} alt={`${org.name} logo`} width={96} height={96} className="h-full w-full object-contain p-2.5" unoptimized />
+          <div className="og-org-title grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 lg:grid-cols-[48px_minmax(0,1fr)_minmax(280px,360px)] lg:gap-6">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-white">
+              <Image src={org.logoUrl || "/placeholder.svg"} alt={`${org.name} logo`} width={96} height={96} className="h-full w-full object-contain p-1.5" unoptimized />
             </div>
 
             <div className="min-w-0 flex-1">
@@ -226,14 +225,14 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
               <p className="prose-measure mt-3 text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">{cleanDesc}</p>
             </div>
 
-            <dl className="grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--border)] lg:w-[360px]">
+            <dl className="col-span-2 grid grid-cols-3 gap-2 border-y border-[var(--cine-line)] py-3 lg:col-span-1 lg:self-end">
               {[
                 { label: "Projects", value: org.projectCount },
                 { label: "Years active", value: org.years.length },
                 { label: latestParsed ? `In ${latestParsed.year} T${latestParsed.termNum}` : "Latest term", value: latestTermProjects.length },
               ].map((s) => (
-                <div key={s.label} className="bg-[var(--bg-card)] px-4 py-3 text-right">
-                  <dd className="num text-2xl font-semibold text-[var(--text-primary)]">{s.value}</dd>
+                <div key={s.label} className="min-w-0">
+                  <dd className="font-display text-3xl font-semibold text-[var(--text-primary)]">{s.value}</dd>
                   <dt className="mt-0.5 text-xs text-[var(--text-muted)]">{s.label}</dt>
                 </div>
               ))}
@@ -254,9 +253,9 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
                 Website <ExternalLink size={14} aria-hidden="true" />
               </a>
             )}
-            <ul className="ml-1 flex flex-wrap items-center gap-1.5" aria-label="Most requested skills">
+            <ul className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5" aria-label="Most requested skills">
               {techsSorted.slice(0, 4).map(([tech]) => (
-                <li key={tech} className="chip chip-mono"><span>{tech}</span></li>
+                <li key={tech} className="chip chip-mono chip-skill"><span>{tech}</span></li>
               ))}
               {techsSorted.length > 4 && <li className="chip chip-quiet chip-mono"><span>+{techsSorted.length - 4}</span></li>}
             </ul>
@@ -267,8 +266,8 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
 
       <OrgSectionNav projectCount={org.projectCount} mentorCount={allMentors.length} />
 
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start gap-8 lg:flex-row">
+      <div className="og-wrap py-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1 space-y-14">
             {/* Projects */}
             <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-28">
@@ -297,20 +296,20 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
                                 Term {termNum} · {monthRange} · {projects.length} {projects.length === 1 ? "project" : "projects"}
                               </p>
 
-                              <ul className="space-y-3">
+                              <ul className="og-inner-rows border-t border-[var(--og-line)]">
                                 {projects.map((project, i) => {
                                   const primaryMentor = project.mentors[0];
                                   const desc = sanitizeProjectDesc(project.description || project.expectedOutcome || "");
                                   return (
                                     <li key={`${project.id}-${i}`} className="card p-4">
-                                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                                        <div className="min-w-0 flex-1">
+                                      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                                        <div className="min-w-0 flex-1 sm:basis-56">
                                           <h4 className="text-sm font-semibold leading-snug text-[var(--text-primary)]">{project.title}</h4>
                                           <p className="mt-1 text-xs text-[var(--text-muted)]">
                                             {project.program} · {project.status === "proposed" ? "Proposed, acceptance not recorded" : "Listed in the official cohort"}
                                           </p>
                                         </div>
-                                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                                        <div className="flex max-w-full flex-wrap items-center gap-1.5">
                                           {primaryMentor?.github && (
                                             <a
                                               href={`https://github.com/${primaryMentor.github}`}
@@ -338,12 +337,11 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
                                           )}
                                         </div>
                                       </div>
-                                      {projectRepositoryUrl(project) && <div className="mt-3"><GitHubRepoActions url={projectRepositoryUrl(project)} compact /></div>}
                                       {desc && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">{desc}</p>}
                                       {project.skills.length > 0 && (
                                         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills">
                                           {project.skills.slice(0, 6).map((skill) => (
-                                            <li key={skill} className="chip chip-mono max-w-[200px]"><span>{skill}</span></li>
+                                            <li key={skill} className="chip chip-mono chip-skill"><span>{skill}</span></li>
                                           ))}
                                           {project.skills.length > 6 && <li className="chip chip-quiet chip-mono"><span>+{project.skills.length - 6}</span></li>}
                                         </ul>

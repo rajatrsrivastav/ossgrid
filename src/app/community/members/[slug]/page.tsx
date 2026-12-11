@@ -78,7 +78,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
           )}
         </PageMasthead>
 
-        <div className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="og-wrap flex-1 py-12">
           <div className="flex flex-col gap-10 md:flex-row">
             <div className="shrink-0">
               {member.avatarUrl ? (

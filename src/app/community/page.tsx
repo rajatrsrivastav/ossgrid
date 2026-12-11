@@ -60,7 +60,7 @@ export default function CommunityPage() {
           </div>
         </PageMasthead>
 
-        <div className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="og-wrap flex-1 py-12">
           <section aria-labelledby="about" className="space-y-4">
             <h2 id="about" className="display text-2xl font-semibold text-[var(--text-primary)] md:text-3xl">
               What OSS Grid is
@@ -76,16 +76,16 @@ export default function CommunityPage() {
             <h2 id="partners" className="display text-2xl font-semibold text-[var(--text-primary)] md:text-3xl">
               Partner communities
             </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="og-inner-rows border-t border-[var(--og-line)]">
               {partners.map((partner) => (
-                <li key={partner.id} className="card p-5">
+                <li key={partner.id} className="py-5">
                   <p className="eyebrow mb-1">{partnerRoleLabel(partner.role)}</p>
                   {partner.url ? (
                     <a
                       href={partner.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)] underline-offset-4 hover:underline"
+                      className="og-row-title inline-flex items-center gap-1.5 text-[var(--text-primary)] underline-offset-4 hover:underline"
                     >
                       {partner.name}
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -113,7 +113,7 @@ export default function CommunityPage() {
             {upcoming.length === 0 ? (
               <p className="text-sm text-[var(--text-secondary)]">No events listed yet.</p>
             ) : (
-              <ul className="grid gap-4 md:grid-cols-2">
+              <ul className="og-inner-rows border-t border-[var(--og-line)]">
                 {upcoming.map((event) => (
                   <li key={event.slug}>
                     <EventCard event={event} />
@@ -127,7 +127,7 @@ export default function CommunityPage() {
             <h2 id="members" className="display text-2xl font-semibold text-[var(--text-primary)] md:text-3xl">
               Members
             </h2>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="og-inner-rows border-t border-[var(--og-line)]">
               {members.map((member) => (
                 <li key={member.slug}>
                   <MemberCard member={member} />

@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Eye } from "lucide-react";
 import { PROGRAMS, livePrograms } from "@/data/programs";
-import { footerGroups, trademarkLine } from "@/data/site";
+import { footerGroups, siteDescription, trademarkLine } from "@/data/site";
 
 export default function Footer() {
   const [views, setViews] = useState<number | null>(null);
@@ -65,7 +65,7 @@ export default function Footer() {
         <div className="max-w-sm">
           <p className="font-display text-[2rem] font-bold leading-none tracking-[-0.02em] text-[var(--cine-fg)]">OSSGrid</p>
           <p className="mt-4 text-sm leading-relaxed text-[var(--cine-fg-2)]">
-            A free, community-built index of open-source mentorship programs. No login, no tracking of you, just the data.
+            {siteDescription}
           </p>
         </div>
 

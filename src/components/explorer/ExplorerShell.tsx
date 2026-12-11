@@ -1,20 +1,22 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import DirectoryRows from "./DirectoryRows";
+import SearchBar from "@/components/SearchBar";
 import dynamic from "next/dynamic";
-import { SearchX, ArrowUpRight } from "lucide-react";
+import { SearchX } from "lucide-react";
 import type Fuse from "fuse.js";
 import type { ExplorerFilterState, ExplorerOrg, ProgramConfig } from "@/lib/explorer/types";
 import { activeFilterCount, allFacetOptions, createExplorerIndex, defaultEmptyState, filterOrgs, searchOrgs } from "@/lib/explorer/filter";
 import { useFilterState } from "@/hooks/useFilterState";
+import ExplorerFilterDrawer from "@/components/explorer/ExplorerFilterDrawer";
+import ExplorerOverview from "@/components/explorer/ExplorerOverview";
 import Header from "@/components/Header";
 import FacetSidebar from "@/components/explorer/FacetSidebar";
 import ExplorerToolbar, { type ViewMode } from "@/components/explorer/ExplorerToolbar";
 import WindowedGrid from "@/components/explorer/WindowedGrid";
 import OrganizationCard from "@/components/OrganizationCard";
-import CommandPalette from "@/components/CommandPalette";
+import { openSiteSearch } from "@/components/SiteSearch";
 import type { CardRoot } from "@/components/explorer/AnimatedCardGrid";
 
 const AnimatedCardGrid = dynamic(() => import("@/components/explorer/AnimatedCardGrid"));
@@ -58,14 +60,17 @@ interface ExplorerShellProps {
   searchIndex?: Fuse<ExplorerOrg> | null;
   /** Label for the per-org count: "project" (default). */
   unit?: string;
+  overviewLabel?: string;
+  totalOrganizations?: number;
+  loadError?: boolean;
+  onRetry?: () => void;
 }
 
-export default function ExplorerShell({ config, organizations, loading, intro, masthead, overlays, searchIndex: providedIndex, unit = "project" }: ExplorerShellProps) {
+export default function ExplorerShell({ config, organizations, loading, intro, masthead, overlays, searchIndex: providedIndex, unit = "project", overviewLabel, totalOrganizations, loadError, onRetry }: ExplorerShellProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [cmdOpen, setCmdOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [sortBy, setSortBy] = useState<string>(config.sortOptions[0]?.id ?? "relevance");
-  const gridRef = useRef<HTMLDivElement | null>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const { filters, setFilters, clearFilters, initialized } = useFilterState(config);
 
@@ -89,20 +94,15 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const target = e.target;
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && target instanceof HTMLElement && !target.closest("input, textarea, select, [contenteditable], dialog")) {
         e.preventDefault();
-        setCmdOpen((o) => !o);
+        searchRef.current?.querySelector("input")?.focus();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
-
-  // Lock scroll while the mobile drawer is open
-  useEffect(() => {
-    document.body.style.overflow = filtersOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [filtersOpen]);
 
   const builtIndex = useMemo(
     () => (providedIndex === undefined && organizations.length ? createExplorerIndex(organizations, config.searchKeys) : null),
@@ -133,9 +133,26 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
   );
   const activeCount = activeFilterCount(filters);
   const categoryFacet = config.facets.find((f) => f.isCategory);
+  const total = totalOrganizations ?? organizations.length;
+  const activeChips = [
+    ...config.facets.flatMap((facet) => (filters.facets[facet.id] ?? []).map((value) => ({
+      key: `${facet.id}:${value}`,
+      label: facetOptions[facet.id]?.find((option) => option.value === value)?.label ?? value,
+      remove: () => setFilters((prev) => ({ ...prev, facets: { ...prev.facets, [facet.id]: prev.facets[facet.id].filter((v) => v !== value) } })),
+    }))),
+    ...filters.quickFilters.map((id) => ({
+      key: id,
+      label: config.quickFilters?.find((filter) => filter.id === id)?.label ?? id,
+      remove: () => setFilters((prev) => ({ ...prev, quickFilters: prev.quickFilters.filter((f) => f !== id) })),
+    })),
+  ];
   const selectedCategory = categoryFacet ? filters.facets[categoryFacet.id]?.[0] || null : null;
 
-  const resetAll = () => { clearFilters(); setSearchInput(""); };
+  const resetAll = () => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    clearFilters();
+    setSearchInput("");
+  };
 
   const empty = (config.emptyState ?? defaultEmptyState)(filters, config.facets);
   const windowed = filteredOrgs.length > config.virtualizeAbove;
@@ -160,24 +177,28 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-base)] text-[var(--text-primary)]">
-      <Header
-        variant="full"
-        searchQuery={searchInput}
-        onSearchChange={onSearchChange}
-        onCommandPaletteOpen={() => setCmdOpen(true)}
-        searchPlaceholder={config.searchPlaceholder}
-        searchAriaLabel={config.searchAriaLabel}
-      />
+    <div className="flex min-h-screen flex-col bg-[var(--bg-base)] text-[var(--text-primary)]" style={{ "--program-color": `var(${config.accentVar})` } as React.CSSProperties}>
+      <Header />
 
-      <main id="main" className="flex w-full flex-1 flex-col">
-      {masthead?.({ organizations, loading, filters })}
-      <div className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        {intro({ organizations, loading, filters })}
+      <main id="main" data-program={config.id} className="og-directory flex w-full flex-1 flex-col">
+      <ExplorerOverview title={config.name} label={overviewLabel}>
+        {masthead?.({ organizations, loading, filters })}
+        <div className="og-wrap pt-6">
+          {intro({ organizations, loading, filters })}
+        </div>
+      </ExplorerOverview>
+      <div className="og-wrap flex-1 py-8">
 
         {/* Grid */}
-        <section id="grid" ref={gridRef} aria-labelledby="grid-heading" className="scroll-mt-24">
-          <h2 id="grid-heading" className="mb-3 text-lg font-semibold text-[var(--text-primary)]">Browse organizations</h2>
+        <section id="grid" aria-labelledby="grid-heading" className="scroll-mt-20">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2 id="grid-heading">{total ? `${total.toLocaleString("en-US")} organizations.` : "Browse organizations."}</h2>
+            <p className="text-sm text-[var(--og-fg-2)]">Search by name, technology, or project.</p>
+          </div>
+          <div className="og-directory-toolbar border-y border-[var(--og-line)] pt-3">
+            <div ref={searchRef} className="mb-2 max-w-xl">
+              <SearchBar value={searchInput} onChange={onSearchChange} onCommandPaletteOpen={openSiteSearch} placeholder={config.searchPlaceholder} ariaLabel={config.searchAriaLabel} />
+            </div>
 
           <ExplorerToolbar
             tabs={config.categoryTabs}
@@ -191,25 +212,30 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
             sortOptions={config.sortOptions}
             sortBy={sortBy}
             onSortChange={setSortBy}
-            resultCount={filteredOrgs.length}
+            resultCount={activeCount || filters.search ? filteredOrgs.length : total}
             searchQuery={filters.search}
             activeFilterCount={activeCount}
             onResetFilters={resetAll}
             onOpenMobileFilters={() => setFiltersOpen(true)}
           />
 
-          <div className="flex flex-col items-start gap-4 lg:flex-row">
-            <aside className="panel sticky top-20 hidden w-[280px] shrink-0 overflow-y-auto p-3 lg:block" style={{ maxHeight: "calc(100vh - 6rem)" }} aria-label="Filters">
-              {sidebar(false)}
-            </aside>
-
-            <div className="w-full min-w-0 flex-1">
+            {activeChips.length > 0 && <ul className="flex flex-wrap gap-2 pb-3" aria-label="Active filters">
+              {activeChips.map(({key, label, remove}) => (
+                <li key={key}><button type="button" onClick={remove} aria-label={`Remove ${label} filter`} className="chip min-h-9">{label} ×</button></li>
+              ))}
+            </ul>}
+          </div>
+          <div className="w-full min-w-0 pt-4">
+              {loadError && <div role="status" className="mb-4 flex flex-wrap items-center gap-3 border-l-2 border-[var(--program-color)] px-4">
+                <p className="text-sm">The full directory could not load. Results on this page are limited.</p>
+                {onRetry && <button type="button" className="btn btn-secondary" onClick={onRetry}>Retry</button>}
+              </div>}
               {loading ? (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                   {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
                 </div>
               ) : filteredOrgs.length === 0 ? (
-                <div className="card flex flex-col items-center px-6 py-16 text-center">
+                <div className="card flex flex-col items-center px-6 py-16 text-center [overflow-wrap:anywhere]">
                   <SearchX size={24} className="mb-3 text-[var(--text-muted)]" aria-hidden="true" />
                   <p className="text-base font-semibold text-[var(--text-primary)]">{empty.hint}</p>
                   <p className="mt-1 max-w-sm text-sm text-[var(--text-secondary)]">{empty.advice}</p>
@@ -228,35 +254,10 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
                   </div>
                 )
               ) : (
-                <ul className="flex flex-col gap-2">
-                  {filteredOrgs.map((org) => (
-                    <li key={org.id}>
-                      <Link
-                        href={org.href}
-                        className="card card-interactive flex items-center justify-between gap-4 px-4 py-3"
-                      >
-                        <span className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-chip)] border border-[var(--border)] bg-white">
-                            <Image src={org.logoUrl || "/placeholder.svg"} alt="" width={36} height={36} unoptimized className="h-full w-full object-contain p-1" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">{org.name}</span>
-                            <span className="block truncate text-xs text-[var(--text-muted)]">
-                              {org.category} · {org.technologies.slice(0, 3).join(", ")}
-                            </span>
-                          </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-3">
-                          <span className="num text-xs text-[var(--text-secondary)]">{org.projectCount} {org.projectCount === 1 ? unit : `${unit}s`}</span>
-                          <ArrowUpRight size={15} className="text-[var(--text-muted)]" aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <DirectoryRows key={JSON.stringify([filters, sortBy])} organizations={filteredOrgs} years={plotYears} unit={unit} search={filters.search} />
               )}
 
-              <p className="mt-8 text-center text-xs text-[var(--text-muted)]">
+              <p className="mt-8 text-xs text-[var(--text-muted)]">
                 {config.attribution.text}{" "}
                 {config.attribution.links.map((l, i) => (
                   <span key={l.href}>
@@ -268,7 +269,6 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
                 ))}
                 {config.attribution.suffix}
               </p>
-            </div>
           </div>
         </section>
       </div>
@@ -277,19 +277,15 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
 
       {/* Mobile filter drawer */}
       {filtersOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <div className="absolute inset-0 bg-black/60 animate-fade-in" onClick={() => setFiltersOpen(false)} aria-hidden="true" />
-          <div className="absolute inset-y-0 left-0 w-[min(100%,360px)] overflow-y-auto bg-[var(--bg-raised)] p-4 shadow-[var(--shadow-modal)]">
-            {sidebar(true)}
-            <button type="button" onClick={() => setFiltersOpen(false)} className="btn btn-primary mt-4 w-full">
-              Show {filteredOrgs.length} {filteredOrgs.length === 1 ? "organization" : "organizations"}
-            </button>
-          </div>
-        </div>
+        <ExplorerFilterDrawer
+          onClose={() => setFiltersOpen(false)}
+          resultLabel={`${filteredOrgs.length} ${filteredOrgs.length === 1 ? "organization" : "organizations"}`}
+        >
+          {sidebar(true)}
+        </ExplorerFilterDrawer>
       )}
 
       {overlays}
-      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} organizations={organizations} />
     </div>
   );
 }

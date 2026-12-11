@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ExternalLink, ArrowLeft, Layers, Lightbulb, Calendar, MessageSquare, BookOpen, ListChecks } from "lucide-react";
 import type { GsocProject } from "@/lib/types";
 import Header from "@/components/Header";
-import GitHubRepoActions from "@/components/GitHubRepoActions";
 import { cn } from "@/lib/utils";
 import { safeJsonLd } from "@/lib/seo";
 import { gsocCalendar } from "@/data/programs";
@@ -66,7 +65,7 @@ function ProjectRow({ project }: { project: GsocProject }) {
         {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">{project.title}</a> : project.title}
         {idea && project.subProject && <span className="text-xs text-[var(--text-muted)]"> · {project.subProject}</span>}
       </span>
-      <span className="num shrink-0 text-xs text-[var(--text-muted)]">{idea ? "idea" : project.contributor || "accepted"}</span>
+      <span className="num max-w-[40%] text-right text-xs text-[var(--text-muted)]">{idea ? "idea" : project.contributor || "accepted"}</span>
     </li>
   );
 }
@@ -75,8 +74,8 @@ function ProjectCard({ project }: { project: GsocProject }) {
   const idea = project.origin === "cncf";
   return (
     <li className="card p-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1 sm:basis-56">
           <h4 className="text-sm font-semibold leading-snug text-[var(--text-primary)]">{project.title}</h4>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
             {idea ? (
@@ -86,7 +85,7 @@ function ProjectCard({ project }: { project: GsocProject }) {
             )}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center gap-1.5">
           {project.mentors.slice(0, 2).map((m) => m.github && (
             <a key={m.github} href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="chip h-7 gap-1.5 pl-1 hover:border-[var(--border-strong)]" title={`Mentor: ${m.name}`}>
               <Image src={`https://github.com/${m.github}.png?size=40`} alt="" width={20} height={20} unoptimized className="h-5 w-5 rounded-full" />
@@ -111,11 +110,10 @@ function ProjectCard({ project }: { project: GsocProject }) {
         </div>
       </div>
       {project.summary && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">{project.summary}</p>}
-      {project.codeUrl && <div className="mt-3"><GitHubRepoActions url={project.codeUrl} compact /></div>}
       {project.skills.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills">
           {project.skills.slice(0, 6).map((skill) => (
-            <li key={skill} className="chip chip-mono max-w-[200px]"><span>{skill}</span></li>
+            <li key={skill} className="chip chip-mono chip-skill"><span>{skill}</span></li>
           ))}
           {project.skills.length > 6 && <li className="chip chip-quiet chip-mono"><span>+{project.skills.length - 6}</span></li>}
         </ul>
@@ -182,9 +180,9 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
       <Header variant="simple" />
 
       {/* Identity */}
-      <main id="main" className="flex w-full flex-1 flex-col">
+      <main id="main" className="flex w-full flex-1 flex-col wrap-anywhere">
       <div id="overview" className="cine cine-masthead font-ui scroll-mt-28 !pt-6" data-art="gsoc">
-        <div className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+        <div className="og-wrap pb-8 pt-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[var(--text-muted)]">
             <ol className="flex items-center gap-2">
               <li><Link href="/" className="hover:text-[var(--text-primary)]">Home</Link></li>
@@ -195,9 +193,9 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
             </ol>
           </nav>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-white lg:h-24 lg:w-24" style={org.logoBackground ? { background: org.logoBackground } : undefined}>
-              <Image src={org.logoUrl || "/placeholder.svg"} alt={`${org.name} logo`} width={96} height={96} className="h-full w-full object-contain p-2.5" unoptimized />
+          <div className="og-org-title grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 lg:grid-cols-[48px_minmax(0,1fr)_minmax(280px,360px)] lg:gap-6">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-white" style={org.logoBackground ? { background: org.logoBackground } : undefined}>
+              <Image src={org.logoUrl || "/placeholder.svg"} alt={`${org.name} logo`} width={96} height={96} className="h-full w-full object-contain p-1.5" unoptimized />
             </div>
 
             <div className="min-w-0 flex-1">
@@ -210,17 +208,17 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
                 </span>
               </div>
               <h1 className="masthead-title">{org.name}</h1>
-              <p className="prose-measure mt-3 text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">{org.description || `${org.name} is a Google Summer of Code mentoring organization.`}</p>
+              <p className="prose-measure mt-3 text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">{org.description || [org.category, ...org.technologies.slice(0, 3)].filter(Boolean).join(" · ")}</p>
             </div>
 
-            <dl className="grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--border)] lg:w-[360px]">
+            <dl className="col-span-2 grid grid-cols-3 gap-2 border-y border-[var(--cine-line)] py-3 lg:col-span-1 lg:self-end">
               {[
                 { label: "Projects", value: org.projectCount },
                 { label: "Years accepted", value: org.years.length },
                 { label: `In ${org.latestYear}`, value: org.projectsByYear[String(org.latestYear)] ?? 0 },
               ].map((s) => (
-                <div key={s.label} className="bg-[var(--bg-card)] px-4 py-3 text-right">
-                  <dd className="num text-2xl font-semibold text-[var(--text-primary)]">{s.value}</dd>
+                <div key={s.label} className="min-w-0">
+                  <dd className="font-display text-3xl font-semibold text-[var(--text-primary)]">{s.value}</dd>
                   <dt className="mt-0.5 text-xs text-[var(--text-muted)]">{s.label}</dt>
                 </div>
               ))}
@@ -247,8 +245,8 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start gap-8 lg:flex-row">
+      <div className="og-wrap py-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1 space-y-14">
             <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-28">
               <SectionTitle icon={Layers} count={org.projectCount}><span id="projects-heading">Projects by year</span></SectionTitle>
@@ -272,13 +270,13 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
                           <span className="ml-auto hidden text-xs text-[var(--text-muted)] group-open:inline">Hide</span>
                         </summary>
                         <div className="mt-4 space-y-6">
-                          {accepted.length > 0 && <ul className={open ? "space-y-3" : "card px-4 py-1"}>{accepted.map((p) => <Item key={p.id} project={p} />)}</ul>}
+                          {accepted.length > 0 && <ul className="og-inner-rows border-t border-[var(--og-line)]">{accepted.map((p) => <Item key={p.id} project={p} />)}</ul>}
                           {ideas.length > 0 && (
                             <div>
                               <p className="num mb-3 flex items-center gap-2 text-xs text-[var(--text-muted)]">
                                 <Lightbulb size={12} aria-hidden="true" /> Ideas list for {year}, as published in cncf/mentoring
                               </p>
-                              <ul className={open ? "space-y-3" : "card px-4 py-1"}>{ideas.map((p) => <Item key={p.id} project={p} />)}</ul>
+                              <ul className="og-inner-rows border-t border-[var(--og-line)]">{ideas.map((p) => <Item key={p.id} project={p} />)}</ul>
                             </div>
                           )}
                         </div>

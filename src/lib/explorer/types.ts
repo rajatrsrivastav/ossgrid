@@ -19,6 +19,8 @@ export interface ExplorerOrg {
   years: number[];
   technologies: string[];
   projectCount: number;
+  /** Hide counts when the source does not provide comparable records. */
+  showCount?: boolean;
   /** Projects per year; years with no entry count as zero. */
   yearlyCounts: Record<number, number>;
   /** Facet id → values this org matches. Numbers are stored as strings. */

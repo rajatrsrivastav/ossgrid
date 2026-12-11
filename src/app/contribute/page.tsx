@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     title: "Discover",
-    body: "Browse GSoC and LFX organizations on OSSGrid for a project that matches your interests and skills. Read the selected repository’s README and its own contribution guidance before starting.",
+    body: "Browse GSoC, LFX and Summer of Bitcoin organizations on OSSGrid for a project that matches your interests and skills. Read the selected repository’s README and its own contribution guidance before starting.",
   },
   {
     title: "Choose an issue",
@@ -59,7 +59,7 @@ export default async function ContributePage({ searchParams }: { searchParams: P
             </p>
           }
         />
-        <div className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="og-wrap flex-1 py-12">
           {selectedRepo && (
             <section className="panel mt-8 p-5" aria-label="Selected repository">
               <p className="eyebrow mb-2">Your selected repository</p>
@@ -75,7 +75,7 @@ export default async function ContributePage({ searchParams }: { searchParams: P
 
           <ol aria-label="Contribution steps" className="grid gap-4 md:grid-cols-2">
             {steps.map((step, index) => (
-              <li key={step.title} className="card p-5">
+              <li key={step.title} className="border-t border-[var(--og-line)] py-5">
                 <span className="num text-xs font-medium text-[var(--text-muted)]">{`Step ${index + 1}`}</span>
                 <h2 className="mt-2 text-lg font-semibold text-[var(--text-primary)]">{step.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{step.body}</p>
@@ -91,6 +91,9 @@ export default async function ContributePage({ searchParams }: { searchParams: P
               </Link>
               <Link href="/gsoc" className="btn btn-secondary">
                 Explore GSoC organizations
+              </Link>
+              <Link href="/summer-of-bitcoin" className="btn btn-secondary">
+                Explore Summer of Bitcoin
               </Link>
               <Link href="/guide" className="btn btn-secondary">
                 Contributor playbook

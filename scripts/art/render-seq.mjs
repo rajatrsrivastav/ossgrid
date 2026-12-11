@@ -1,7 +1,7 @@
 /**
  * Renders scroll-sequence frames for the home program chapters into public/art/seq/<scene>-<theme>/.
  *
- *   node scripts/art/render-seq.mjs [gsoc|lfx ...] [--frames 40] [--theme dark|light]
+ *   node scripts/art/render-seq.mjs [gsoc|lfx|sob ...] [--frames 40] [--theme dark|light]
  *
  * Each frame is written at two widths (1600 and 960) as WebP. A manifest.json per scene and theme
  * lists the frames and the data state at each frame (for example the term or year shown).
@@ -18,7 +18,7 @@ const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) +
 const FRAMES = Number(opt("--frames", 40));
 const themes = opt("--theme") ? [opt("--theme")] : ["dark", "light"];
 const scenes = args.filter((a) => !a.startsWith("--") && !/^\d+$/.test(a) && !["dark", "light"].includes(a));
-const wanted = scenes.length ? scenes : ["lfx", "gsoc"];
+const wanted = scenes.length ? scenes : ["lfx", "gsoc", "sob"];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json" };
 
 const server = http.createServer((req, res) => {
@@ -27,9 +27,9 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
 });
-await new Promise((r) => server.listen(0, r));
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const port = server.address().port;
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
 for (const scene of wanted) {
   for (const theme of themes) {
@@ -39,7 +39,7 @@ for (const scene of wanted) {
     const W = 1600, H = 1000;
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     page.on("pageerror", (e) => console.error(`${scene}/${theme} error:`, e.message));
-    await page.goto(`http://localhost:${port}/scripts/art/seq-scene.html?scene=${scene}&theme=${theme}&w=${W}&h=${H}`);
+    await page.goto(`http://127.0.0.1:${port}/scripts/art/seq-scene.html?scene=${scene}&theme=${theme}&w=${W}&h=${H}`);
     await page.waitForFunction(() => window.__done === true, null, { timeout: 600_000 });
     const states = [];
     let bytes = 0;

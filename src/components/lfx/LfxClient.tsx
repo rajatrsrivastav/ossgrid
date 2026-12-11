@@ -45,20 +45,20 @@ export default function LfxClient({ initialOrganizations = [] }: LfxClientProps)
       masthead={() => (
         <PageMasthead
           art="lfx"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/#programs" }, { label: "LFX Mentorship" }]}
-          title="LFX Mentorship dashboard"
+          crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/programs" }, { label: "LFX Mentorship" }]}
+          title="LFX Mentorship."
           lede={<p>Every organization that has offered an LFX Mentorship project{yearMin < 9999 ? ` since ${yearMin}` : ""}, with its projects, mentors and technologies. Filter by what you already know, then read the org page before you apply.</p>}
           aside={
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-4 lg:min-w-[520px]">
+            <dl className="cine-numbers grid-cols-2 border-y border-[var(--cine-line)] py-5">
               {[
                 { label: "Organizations", value: loading ? "…" : String(dtos.length) },
                 { label: "Projects", value: loading ? "…" : String(totalProjects) },
                 { label: "Years of data", value: loading || yearMin > 9999 ? "…" : `${yearMin}–${String(yearMax).slice(2)}` },
                 { label: "Stipend", value: `${usd(lfxCalendar.stipend.minUsd / 1000)}k–${(lfxCalendar.stipend.maxUsd / 1000).toFixed(1)}k` },
               ].map((s) => (
-                <div key={s.label} className="bg-[var(--bg-card)] px-4 py-3">
+                <div key={s.label} className="min-w-0">
                   <dt className="text-sm text-[var(--text-secondary)]">{s.label}</dt>
-                  <dd className="font-display mt-1 whitespace-nowrap text-2xl font-bold leading-none tracking-[-0.01em] text-[var(--text-primary)]">{s.value}</dd>
+                  <dd className="font-display mt-1">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -85,13 +85,13 @@ export default function LfxClient({ initialOrganizations = [] }: LfxClientProps)
                 <a href={lfxCalendar.docsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--text-primary)]">LFX docs</a>
               </p>
             </div>
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <ul className="grid grid-cols-1 border-y border-[var(--og-line)] md:grid-cols-3 md:divide-x md:divide-[var(--og-line-soft)]">
               {lfxCalendar.terms.map((t) => {
                 const upcoming = t.status === "upcoming";
                 return (
                   <li
                     key={t.id}
-                    className={cn("card flex flex-col gap-2 p-5", upcoming && "card-selected")}
+                    className={cn("flex flex-col gap-2 p-4", upcoming && "card-selected")}
                     style={{ "--program-color": "var(--program-lfx)" } as React.CSSProperties}
                   >
                     <div className="flex items-center justify-between gap-2">

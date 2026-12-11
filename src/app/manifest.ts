@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { siteDescription } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "OSSGrid: open-source mentorship organizations",
+    name: "OSSGrid",
     short_name: "OSSGrid",
-    description: "Google Summer of Code and LFX Mentorship organizations, projects and mentors in one place.",
+    description: siteDescription,
     start_url: "/",
     display: "standalone",
     background_color: "#050506",

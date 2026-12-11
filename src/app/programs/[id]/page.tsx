@@ -46,15 +46,15 @@ export default async function ProgramPreviewPage({ params }: { params: Promise<{
       <Header variant="simple" />
       <main id="main" className="flex w-full flex-1 flex-col">
       <PageMasthead
-        crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/#programs" }, { label: program.name }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/programs" }, { label: program.name }]}
         label={`Coming soon · run by ${program.runBy}`}
         title={program.name}
         lede={<p>{program.oneLiner}</p>}
       />
-      <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
+      <div className="og-wrap py-10">
+        <dl className="max-w-3xl divide-y divide-[var(--og-line-soft)] border-y border-[var(--og-line)]">
           {factRows(program).map((f) => (
-            <div key={f.id} className="bg-[var(--bg-card)] px-4 py-3">
+            <div key={f.id} className="py-4">
               <dt className="text-xs text-[var(--text-muted)]">{f.label}</dt>
               <dd className="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">{f.value}</dd>
               <dd className="mt-1 text-xs text-[var(--text-muted)]">
@@ -73,24 +73,6 @@ export default async function ProgramPreviewPage({ params }: { params: Promise<{
           </a>
         </div>
 
-        <section className="card mt-10 p-5" aria-labelledby="plan-heading">
-          <h2 id="plan-heading" className="text-lg font-semibold text-[var(--text-primary)]">What a dashboard needs</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Every OSSGrid dashboard is built from public data that a script can read on a schedule, with a source link on every record. For {program.name} the plan starts from:
-          </p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {program.dataSources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[var(--text-primary)] underline underline-offset-4">
-                  {s.label} <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-xs text-[var(--text-muted)]">
-            Know a better source, or want to build it? Open the tracking issue above. The checklist in it is the same for every program: registry entry, pipeline with fixtures, scheduled sync, route on the shared explorer, flip to live.
-          </p>
-        </section>
 
         <section className="mt-10" aria-labelledby="live-heading">
           <h2 id="live-heading" className="eyebrow mb-3">Indexed today</h2>

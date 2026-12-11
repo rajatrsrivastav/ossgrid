@@ -9,11 +9,16 @@ import { cn } from "@/lib/utils";
 const nf = new Intl.NumberFormat("en-US");
 const FRAMES = 40;
 
-interface FrameState { t: number; year?: number; term?: string; lit?: number; explode?: number }
+interface FrameState { t: number; year?: number; term?: string; stage?: string; lit?: number; explode?: number }
 interface Manifest { frames: number; width: number; height: number; states: FrameState[] }
 
 /** Short captions that change with scroll, like annotations beside the object. */
-const CAPTIONS: Record<"gsoc" | "lfx", { until: number; text: string }[]> = {
+const CAPTIONS: Record<Exhibit["id"], { until: number; text: string }[]> = {
+  sob: [
+    { until: 0.5, text: "Students applied to build Bitcoin software or design better experiences for its users." },
+    { until: 0.75, text: "Applicants who advanced chose an organization and proposed a project to its mentors." },
+    { until: 1.01, text: "The 2026 cohort brought developers and designers together across 26 organizations." },
+  ],
   gsoc: [
     { until: 0.34, text: "Each stone is one summer. Its height is the number of organizations Google accepted that year." },
     { until: 0.7, text: "The light moves year by year. The lit stone is the year shown on the left." },
@@ -26,6 +31,8 @@ const CAPTIONS: Record<"gsoc" | "lfx", { until: number; text: string }[]> = {
   ],
 };
 
+const stepKeyFor = (state?: FrameState) => state?.stage ?? state?.term ?? String(state?.year ?? "");
+
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -34,7 +41,7 @@ const smooth = (a: number, b: number, x: number) => {
 interface ProgramChapterProps {
   exhibit: Exhibit;
   steps: ChapterStep[];
-  /** Mirrors the layout so the two chapters alternate sides. */
+  /** Mirrors the layout so successive chapters alternate sides. */
   flip?: boolean;
 }
 
@@ -148,7 +155,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
         draw(i);
         // React only when the year/term or caption band changes — avoids re-render every frame.
         const st = manifestRef.current?.states[i];
-        const stepKey = scene === "gsoc" ? String(st?.year ?? "") : (st?.term ?? "");
+        const stepKey = stepKeyFor(st);
         const captionBand = CAPTIONS[scene].findIndex((c) => (st?.t ?? 1) < c.until);
         const reactKey = `${stepKey}:${captionBand}:${(st?.t ?? 1) > 0.45 ? 1 : 0}`;
         if (reactKey !== lastReactKey) {
@@ -182,10 +189,10 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
   const t = state?.t ?? 1;
   const stepIndex = useMemo(() => {
     if (!state) return steps.length - 1;
-    const key = scene === "gsoc" ? String(state.year) : state.term;
+    const key = stepKeyFor(state);
     const i = steps.findIndex((s) => s.key === key);
     return i === -1 ? steps.length - 1 : i;
-  }, [state, steps, scene]);
+  }, [state, steps]);
   const step = steps[stepIndex];
   const caption = CAPTIONS[scene].find((c) => t < c.until)?.text ?? CAPTIONS[scene][CAPTIONS[scene].length - 1].text;
   const max = Math.max(...steps.map((s) => s.value));
@@ -219,6 +226,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
           </div>
         ))}
       </dl>
+      {exhibit.cohortSource && <a href={exhibit.cohortSource} className="cine-link mt-4 inline-block text-sm">2026 cohort announcement</a>}
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link href={exhibit.href} className="cine-btn cine-btn--solid">{exhibit.ctaLabel}</Link>
         <a href={exhibit.officialUrl} target="_blank" rel="noopener noreferrer" className="cine-btn cine-btn--line">Official site</a>
@@ -226,62 +234,69 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
     </>
   );
 
+  const artwork = (
+    <>
+      <div className="chapter__still">
+        {scene !== "sob" && <picture className="chapter__still-mobile">
+          <source
+            type="image/avif"
+            srcSet={`/art/exhibit-${scene}-mobile-780.avif 780w, /art/exhibit-${scene}-mobile-1170.avif 1170w`}
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={`/art/exhibit-${scene}-mobile-780.webp 780w, /art/exhibit-${scene}-mobile-1170.webp 1170w`}
+            sizes="100vw"
+          />
+          <img
+            src={`/art/exhibit-${scene}-mobile-780.webp`}
+            alt=""
+            width={1170}
+            height={1462}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>}
+        <img
+          className={cn("art-dark", scene !== "sob" && "chapter__still-desktop")}
+          src={`/art/seq/${scene}-dark/${last}-960.webp`}
+          srcSet={`/art/seq/${scene}-dark/${last}-960.webp 960w, /art/seq/${scene}-dark/${last}-1600.webp 1600w`}
+          sizes="100vw"
+          alt=""
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className={cn("art-light", scene !== "sob" && "chapter__still-desktop")}
+          src={`/art/seq/${scene}-light/${last}-960.webp`}
+          srcSet={`/art/seq/${scene}-light/${last}-960.webp 960w, /art/seq/${scene}-light/${last}-1600.webp 1600w`}
+          sizes="100vw"
+          alt=""
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      {active && <canvas ref={canvasRef} className="chapter__canvas" aria-hidden="true" />}
+    </>
+  );
+
   return (
     <article
       aria-labelledby={`chapter-${scene}`}
-      className={cn("chapter", active && "chapter--live")}
+      className={cn("chapter", scene === "sob" && "chapter--bitcoin", active && "chapter--live")}
       style={{ "--program-color": `var(--program-${scene})` } as React.CSSProperties}
     >
       <div ref={trackRef} className="chapter__track">
         <div className="chapter__stage">
           {/* Still: mobile static uses exhibit art (#18); live scrub uses sequence posters under the canvas. */}
-          <div className="chapter__still">
-            <picture className="chapter__still-mobile">
-              <source
-                type="image/avif"
-                srcSet={`/art/exhibit-${scene}-mobile-780.avif 780w, /art/exhibit-${scene}-mobile-1170.avif 1170w`}
-                sizes="100vw"
-              />
-              <source
-                type="image/webp"
-                srcSet={`/art/exhibit-${scene}-mobile-780.webp 780w, /art/exhibit-${scene}-mobile-1170.webp 1170w`}
-                sizes="100vw"
-              />
-              <img
-                src={`/art/exhibit-${scene}-mobile-780.webp`}
-                alt=""
-                width={1170}
-                height={1462}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <img
-              className="art-dark chapter__still-desktop"
-              src={`/art/seq/${scene}-dark/${last}-960.webp`}
-              srcSet={`/art/seq/${scene}-dark/${last}-960.webp 960w, /art/seq/${scene}-dark/${last}-1600.webp 1600w`}
-              sizes="100vw"
-              alt=""
-              width={1600}
-              height={1000}
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              className="art-light chapter__still-desktop"
-              src={`/art/seq/${scene}-light/${last}-960.webp`}
-              srcSet={`/art/seq/${scene}-light/${last}-960.webp 960w, /art/seq/${scene}-light/${last}-1600.webp 1600w`}
-              sizes="100vw"
-              alt=""
-              width={1600}
-              height={1000}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          {active && <canvas ref={canvasRef} className="chapter__canvas" aria-hidden="true" />}
+          {scene !== "sob" && artwork}
 
           <div className={cn("chapter__overlay cine-wrap font-ui", flip && "chapter__overlay--flip")}>
+            {scene === "sob" && <div className="chapter__bitcoin-film" aria-hidden="true">{artwork}</div>}
             <div className="chapter__copy">
               <p className="text-sm text-[var(--cine-fg-2)]">Run by {exhibit.runBy}</p>
               <h3 id={`chapter-${scene}`} className="font-display cine-h2 mt-3">{exhibit.name}</h3>
@@ -289,7 +304,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
 
               {/* Readout: the year or term in the current frame, with its real count. */}
               <div className="chapter__readout mt-8" aria-live="off">
-                <p className="text-sm text-[var(--cine-fg-3)]">{step.label}</p>
+                <p className="text-sm text-[var(--cine-fg-3)]">{scene === "sob" && "2026 · "}{step.label}</p>
                 <p className="mt-1 flex items-baseline gap-3">
                   <strong className="font-display text-[clamp(2.6rem,4.4vw,4.25rem)] font-bold leading-none tracking-[-0.02em] text-[var(--cine-fg)]">{nf.format(step.value)}</strong>
                   <span className="text-base text-[var(--cine-fg-2)]">{step.unit}</span>
@@ -297,7 +312,7 @@ export default function ProgramChapter({ exhibit, steps, flip }: ProgramChapterP
                 <div
                   className="chapter__bars mt-5"
                   role="img"
-                  aria-label={`${step.unit} per ${scene === "gsoc" ? "year" : "term"}: ${steps.map((s) => `${s.label} ${s.value}`).join(", ")}`}
+                  aria-label={steps.map((s) => `${s.label}: ${s.value} ${s.unit}`).join(", ")}
                 >
                   {steps.map((s, i) => (
                     <span key={s.key} data-on={i <= stepIndex} data-now={i === stepIndex} style={{ height: `${12 + (s.value / max) * 88}%` }} />

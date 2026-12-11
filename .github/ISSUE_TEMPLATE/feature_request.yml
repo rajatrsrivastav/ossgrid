@@ -1,16 +1,20 @@
 name: Feature or task
-description: A new feature, UI change or task for an existing program.
+description: Suggest a project, resource, event, or improvement for OSSGrid.
 title: "feat: "
 labels: ["enhancement"]
 body:
   - type: dropdown
-    id: program
+    id: area
     attributes:
-      label: Program
+      label: Area
       options:
         - All / landing page
+        - Open-source projects
+        - Community / events
+        - Resources / tools
         - LFX
         - GSoC
+        - Summer of Bitcoin
         - Proposals
         - Playbook
         - Tooling / CI
@@ -19,28 +23,24 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: Who is stuck, and on what?
+      label: What would you like to see on OSSGrid?
+      description: Tell us what you’re suggesting, who it would help, and where we can learn more.
     validations:
       required: true
   - type: textarea
     id: tasks
     attributes:
-      label: Tasks
+      label: Possible implementation
       placeholder: |
         - [ ] ...
         - [ ] ...
-    validations:
-      required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Testable statements. CodeRabbit reviews linked PRs against these.
+      description: What would a successful result look like?
       placeholder: |
         - [ ] ...
-    validations:
-      required: true
   - type: textarea
     id: out-of-scope
     attributes:

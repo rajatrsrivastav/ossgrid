@@ -37,7 +37,7 @@ interface EventDetailProps {
 
 export default function EventDetail({ event, announcements }: EventDetailProps) {
   return (
-    <div className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+    <div className="og-wrap flex-1 py-12">
       <nav aria-label="On this page" className="mb-10 flex flex-wrap gap-2">
         {SECTIONS.map((s) => (
           <a key={s.id} href={`#${s.id}`} className="chip text-xs hover:bg-[var(--bg-card-hover)]">

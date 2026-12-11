@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import SiteSearchButton from "./SiteSearchButton";
 import { Coffee, Menu, X, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoMark from "./LogoMark";
@@ -33,6 +35,8 @@ export default function Header({
   overlay = false,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const current = (href: string) => !overlay && !href.startsWith("/#") && (pathname === href || pathname.startsWith(href + "/"));
   const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
@@ -44,10 +48,10 @@ export default function Header({
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeMobileNav = () => { if (desktop.matches) setNavOpen(false); };
+    const closeMobileNav = () => { if (desktop.matches && variant !== "full") setNavOpen(false); };
     desktop.addEventListener("change", closeMobileNav);
     return () => desktop.removeEventListener("change", closeMobileNav);
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     if (!navOpen) return;
@@ -94,12 +98,13 @@ export default function Header({
 
           {/* Marketing nav */}
           {!isExplorer && (
-            <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
+            <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex xl:ml-4">
               {links.map((l) => (
                 <Link
                   key={l.href}
-                  href={l.href}
-                  className="rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                  href={overlay ? l.href : l.href.replace(/^\/#(programs|faq)$/, "/$1")}
+                  aria-current={current(l.href.replace(/^\/#(programs|faq)$/, "/$1")) ? "page" : undefined}
+                  className="rounded-[var(--radius-control)] px-2 py-2 text-sm font-medium xl:px-3 aria-[current=page]:underline aria-[current=page]:underline-offset-8 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   {l.label}
                 </Link>
@@ -121,6 +126,7 @@ export default function Header({
           )}
 
           <div className="ml-auto flex items-center gap-2">
+            {!overlay && <SiteSearchButton compact />}
             <ThemeToggle />
             <a
               href="https://x.com/rajatrsrivastav"
@@ -141,14 +147,14 @@ export default function Header({
               className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border border-transparent px-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               <Coffee size={15} aria-hidden="true" />
-              <span className="hidden lg:inline">Support</span>
+              <span className="hidden xl:inline">Support</span>
             </a>
             {!isExplorer && (
-              <div className="hidden lg:block">
-                <Link href="/#programs" className={onArt ? "cine-btn cine-btn--line !h-9 !px-4 !text-sm" : "btn btn-primary btn-sm"}>Explore programs</Link>
+              <div className="hidden xl:block">
+                <Link href="/#explore" className={onArt ? "cine-btn cine-btn--line !h-9 !px-4 !text-sm" : "btn btn-primary btn-sm"}>Find a project</Link>
               </div>
             )}
-            <div className="lg:hidden">
+            <div className={cn(!isExplorer && "lg:hidden")}>
               <button
                 type="button"
                 id="mobile-nav-toggle"
@@ -176,13 +182,13 @@ export default function Header({
           <nav
             id="mobile-nav"
             aria-label="Primary"
-            className="border-t border-[var(--border)] bg-[var(--bg-base)] max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-3 lg:hidden"
+            className={cn("border-t border-[var(--border)] bg-[var(--bg-base)] max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-3", isExplorer ? "absolute inset-x-0 shadow-[var(--shadow-modal)] sm:inset-x-auto sm:right-0 sm:w-72" : "lg:hidden")}
           >
             <ul className="flex flex-col gap-1">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link
-                    href={l.href}
+                    href={overlay ? l.href : l.href.replace(/^\/#(programs|faq)$/, "/$1")}
                     onClick={() => setNavOpen(false)}
                     className="block rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
                   >
@@ -191,8 +197,8 @@ export default function Header({
                 </li>
               ))}
               <li className="pt-2">
-                <Link href="/#programs" className="btn btn-primary w-full" onClick={() => setNavOpen(false)}>
-                  <Search size={15} /> Explore programs
+                <Link href="/#explore" className="btn btn-primary w-full" onClick={() => setNavOpen(false)}>
+                  <Search size={15} aria-hidden="true" /> Find a project
                 </Link>
               </li>
             </ul>

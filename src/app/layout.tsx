@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Newsreader, Manrope } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import Footer from "@/components/Footer";
+import SiteSearch from "@/components/SiteSearch";
 import Analytics from "@/components/Analytics";
 import { safeJsonLd } from "@/lib/seo";
+import { siteDescription, siteTitle } from "@/data/site";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -37,19 +39,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ossgrid.tech"),
   title: {
-    default: "OSSGrid: GSoC, LFX and open-source mentorship orgs in one place",
+    default: siteTitle,
     template: "%s | OSSGrid",
   },
-  description:
-    "A free index of open-source mentorship programs. Browse LFX Mentorship and Google Summer of Code organizations by technology, year and project history.",
+  description: siteDescription,
   keywords: [
     "OSSGrid",
     "LFX Mentorship",
     "Google Summer of Code",
     "GSoC",
+    "Summer of Bitcoin",
     "Linux Foundation",
     "CNCF",
     "open source",
+    "open source community",
+    "open source events",
     "mentorship",
     "cloud native",
     "Kubernetes",
@@ -68,15 +72,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.ossgrid.tech",
     siteName: "OSSGrid",
-    title: "OSSGrid: GSoC, LFX and open-source mentorship orgs in one place",
-    description:
-      "A free index of open-source mentorship programs. Browse LFX Mentorship and Google Summer of Code organizations by technology, year and project history.",
+    title: siteTitle,
+    description: siteDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "OSSGrid: GSoC, LFX and open-source mentorship orgs in one place",
-    description:
-      "A free index of open-source mentorship programs. Browse LFX Mentorship and Google Summer of Code organizations by technology, year and project history.",
+    title: siteTitle,
+    description: siteDescription,
   },
   robots: {
     index: true,
@@ -109,16 +111,10 @@ const globalJsonLd = {
       "@id": "https://www.ossgrid.tech/#website",
       "url": "https://www.ossgrid.tech",
       "name": "OSSGrid",
-      "alternateName": ["OSS Grid", "GSoC Dashboard", "LFX Mentorship Dashboard"],
-      "description": "Open Source Mentorship & Ecosystem Explorer",
+      "alternateName": "OSS Grid",
+      "description": siteDescription,
       "inLanguage": "en-US",
       "publisher": { "@id": "https://www.ossgrid.tech/#organization" },
-      // Lets search engines offer a search box for the site; the GSoC dashboard reads ?q=.
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": { "@type": "EntryPoint", "urlTemplate": "https://www.ossgrid.tech/gsoc?q={search_term_string}" },
-        "query-input": "required name=search_term_string",
-      },
     },
     {
       "@type": "Organization",
@@ -152,6 +148,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
           <Footer />
+          <SiteSearch />
         </ThemeProvider>
         <Analytics />
       </body>

@@ -1,6 +1,6 @@
 # OSSGrid
 
-> A free, no-login index of open-source mentorship programs. Browse Google Summer of Code and LFX Mentorship organizations, their past projects, mentors and public proposals in one place.
+> For open source. By open source. OSSGrid is a community-built home for open-source projects, contributor guides, events, and mentorship opportunities.
 
 [![Verify project data](https://github.com/rajatrsrivastav/ossgrid/actions/workflows/verify-data.yml/badge.svg)](https://github.com/rajatrsrivastav/ossgrid/actions/workflows/verify-data.yml)
 [![Sync LFX](https://github.com/rajatrsrivastav/ossgrid/actions/workflows/sync-data.yml/badge.svg)](https://github.com/rajatrsrivastav/ossgrid/actions/workflows/sync-data.yml)
@@ -25,20 +25,22 @@
 
 ## What OSSGrid does
 
-Students preparing for a mentorship program usually juggle a dozen GitHub repos, spreadsheets and blog posts. OSSGrid puts the official program data in one searchable site.
+Find a project to contribute to, learn how to get started, or meet other contributors through community events. Explore the mentorship archives when you want to see what organizations have worked on and how to apply.
 
 | Route | What you find there |
 |---|---|
-| `/` | Landing page: the programs, what the data shows, the contributor playbook and FAQ |
+| `/` | Starting points for projects, contribution guides, mentorship, and community events |
 | `/gsoc` | Every Google Summer of Code organization since 2016, with projects per year and ideas lists |
 | `/gsoc/<slug>` | One GSoC organization: projects by year, CNCF ideas, public proposals |
 | `/lfx` | Every LFX Mentorship organization since 2019, with projects per term and mentors |
 | `/organization/<slug>` | One LFX organization: projects by term, mentors, participation history |
+| `/summer-of-bitcoin` | Summer of Bitcoin organizations, published ideas, and the applicant guide |
 | `/proposals` | Public GSoC proposals indexed from community archives (links only, nothing rehosted) |
 | `/guide` | The contributor playbook with a checklist per program |
 | `/contribute` | How to contribute to OSSGrid and to the indexed projects |
-| `/contributors` | People who have contributed to OSSGrid |
-| `/programs/<id>` | Preview pages for programs that are not indexed yet (Outreachy, GSSoC, MLH Fellowship, Summer of Bitcoin) |
+| `/community` | Contributor profiles, partner communities, and announcements |
+| `/events` | Community events and buildathons |
+| `/programs/<id>` | Program previews and links to available dashboards |
 
 OSSGrid never takes applications. Every record links back to its official source.
 

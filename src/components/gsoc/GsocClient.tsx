@@ -18,7 +18,7 @@ interface GsocClientProps {
   /** Server-loaded organizations make the complete dashboard and its links available in initial HTML. */
   initialOrganizations?: GsocOrganization[];
   /** Counts rendered on the server so the intro never shows placeholders. */
-  stats: { orgCount: number; projectCount: number; yearMin: number; yearMax: number };
+  stats: { orgCount: number; projectCount: number; yearMin: number; yearMax: number; currentOrganizations: number; newOrganizations: number };
 }
 
 /**
@@ -31,14 +31,19 @@ export default function GsocClient({ initialOrganizations = [], stats }: GsocCli
   const [prebuilt, setPrebuilt] = useState<unknown>(undefined);
   const [proposalCounts, setProposalCounts] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(initialOrganizations.length === 0);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      initialOrganizations.length
+      initialOrganizations.length === stats.orgCount
         ? Promise.resolve(initialOrganizations)
-        : fetch("/data/gsoc/organizations.json").then((r) => r.json()),
+        : fetch("/data/gsoc/organizations.json").then((r) => {
+            if (!r.ok) throw new Error("Could not load organizations");
+            return r.json();
+          }),
       fetch("/data/gsoc/search-index.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("/data/proposals/by-org.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     ])
@@ -48,10 +53,15 @@ export default function GsocClient({ initialOrganizations = [], stats }: GsocCli
         setPrebuilt(index);
         setProposalCounts(counts || {});
         setLoading(false);
+        setLoadError(false);
       })
-      .catch(() => { if (!cancelled) setLoading(false); });
+      .catch(() => {
+        if (cancelled) return;
+        setLoading(false);
+        setLoadError(true);
+      });
     return () => { cancelled = true; };
-  }, [initialOrganizations]);
+  }, [initialOrganizations, stats.orgCount, loadAttempt]);
 
   const currentYear = useMemo(() => (dtos.length ? gsocCurrentYear(dtos) : stats.yearMax), [dtos, stats.yearMax]);
   const config = useMemo(() => makeGsocConfig(currentYear), [currentYear]);
@@ -61,33 +71,33 @@ export default function GsocClient({ initialOrganizations = [], stats }: GsocCli
     return prebuilt ? createExplorerIndexFromPrebuilt(organizations, config.searchKeys, prebuilt) : createExplorerIndex(organizations, config.searchKeys);
   }, [organizations, prebuilt, config.searchKeys]);
 
-  const thisYearOrgs = useMemo(() => dtos.filter((o) => o.latestYear === currentYear).length, [dtos, currentYear]);
-  const newThisYear = useMemo(() => dtos.filter((o) => o.firstYear === currentYear).length, [dtos, currentYear]);
-
   return (
     <ExplorerShell
       config={config}
       organizations={organizations}
       loading={loading}
+      totalOrganizations={stats.orgCount}
+      loadError={loadError}
+      onRetry={() => { setLoadError(false); setLoadAttempt((attempt) => attempt + 1); }}
       searchIndex={searchIndex}
       overlays={<GsocAboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />}
       masthead={() => (
         <PageMasthead
           art="gsoc"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/#programs" }, { label: "Google Summer of Code" }]}
-          title={`GSoC ${stats.yearMax} dashboard`}
+          crumbs={[{ label: "Home", href: "/" }, { label: "Programs", href: "/programs" }, { label: "Google Summer of Code" }]}
+          title={`GSoC ${stats.yearMax}.`}
           lede={<p>Every organization accepted into GSoC from {stats.yearMin} to {stats.yearMax}, with the projects it ran each year, its technologies and its ideas list. Pick orgs that keep coming back, read their past projects, then start contributing before applications open.</p>}
           aside={
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-4 lg:min-w-[520px]">
+            <dl className="cine-numbers grid-cols-2 border-y border-[var(--cine-line)] py-5">
               {[
                 { label: "Organizations", value: String(stats.orgCount) },
                 { label: "Projects", value: stats.projectCount.toLocaleString("en-US") },
-                { label: newThisYear ? `In ${currentYear}, ${newThisYear} new` : `Orgs in ${currentYear}`, value: loading ? "…" : String(thisYearOrgs) },
+                { label: stats.newOrganizations ? `In ${currentYear}, ${stats.newOrganizations} new` : `Orgs in ${currentYear}`, value: String(stats.currentOrganizations) },
                 { label: "Stipend", value: `${usd(gsocCalendar.stipend.minUsd)}–${(gsocCalendar.stipend.maxUsd / 1000).toFixed(1)}k` },
               ].map((s) => (
-                <div key={s.label} className="bg-[var(--bg-card)] px-4 py-3">
+                <div key={s.label} className="min-w-0">
                   <dt className="text-sm text-[var(--text-secondary)]">{s.label}</dt>
-                  <dd className="font-display mt-1 whitespace-nowrap text-2xl font-bold leading-none tracking-[-0.01em] text-[var(--text-primary)]">{s.value}</dd>
+                  <dd className="font-display mt-1">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -114,9 +124,9 @@ export default function GsocClient({ initialOrganizations = [], stats }: GsocCli
                 <a href={gsocCalendar.timelineUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--text-primary)]">Official timeline</a>
               </p>
             </div>
-            <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="grid grid-cols-1 border-y border-[var(--og-line)] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--og-line-soft)]">
               {gsocCalendar.phases.map((phase, i) => (
-                <li key={phase.id} className="card flex flex-col gap-2 p-5" style={{ "--program-color": "var(--program-gsoc)" } as React.CSSProperties}>
+                <li key={phase.id} className="flex flex-col gap-2 p-4" style={{ "--program-color": "var(--program-gsoc)" } as React.CSSProperties}>
                   <div className="flex items-center justify-between gap-2">
                     <span className="num text-xs text-[var(--text-muted)]">Step {i + 1}</span>
                     <span className="num text-xs font-medium text-[var(--program-color)]">{phase.when}</span>

@@ -101,6 +101,11 @@ if (sceneName === "lfx") {
     camera.lookAt(0, 2.2 + explode * (top * 0.5 - 2.2), 0);
     window.__state = { lit, explode, term: terms[Math.min(n - 1, Math.floor(lit * n))] };
   };
+} else if (sceneName === "sob") {
+  const { bitcoinScene } = await import("/scripts/art/bitcoin-scene.js");
+  const bitcoin = bitcoinScene(renderer, scene, light);
+  camera = bitcoin.camera;
+  update = (t) => { window.__state = bitcoin.update(t); };
 } else {
   const orgs = await fetch("/public/data/gsoc/organizations.json").then((r) => r.json());
   const perYear = new Map();

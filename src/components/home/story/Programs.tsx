@@ -8,21 +8,17 @@ const NEW_PROGRAM_ISSUE = "https://github.com/rajatrsrivastav/ossgrid/issues/new
 
 interface ProgramsProps {
   exhibits: Exhibit[];
-  chapters: { gsoc: ChapterStep[]; lfx: ChapterStep[] };
+  chapters: Record<Exhibit["id"], ChapterStep[]>;
 }
 
-/**
- * The two indexed programs as pinned chapters, then the programs whose dashboards are on the way.
- * This replaces the earlier exhibits plus directory pair, which said the same thing twice.
- */
 export default function Programs({ exhibits, chapters }: ProgramsProps) {
   const soon = PROGRAMS.filter((p) => p.status !== "live");
   return (
     <section id="programs" aria-labelledby="programs-title" className="cine cine-section !px-0 !pb-0">
       <div className="cine-wrap mb-[clamp(40px,8vh,96px)] grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-        <h2 id="programs-title" className="font-display cine-h2">two programs, indexed in full.</h2>
+        <h2 id="programs-title" className="font-display cine-h2">Explore mentorship.</h2>
         <p className="font-ui cine-lede">
-          Every organization and project from Google Summer of Code and LFX Mentorship, read from the official archives. Scroll through each one to see how it grew.
+          Compare mentorship programs, browse past project work, and see which organizations took part.
         </p>
       </div>
 

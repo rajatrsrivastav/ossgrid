@@ -102,7 +102,7 @@ export default function FacetSidebar({ facets, quickFilters = [], quickFilterCou
   };
 
   return (
-    <div className="flex h-full flex-col text-[var(--text-primary)]">
+    <div className="flex min-h-0 flex-1 flex-col text-[var(--text-primary)]">
       <div className="mb-2 flex items-center justify-between border-b border-[var(--border)] px-2 pb-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           Filters

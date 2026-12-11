@@ -34,7 +34,7 @@ export default function Explore({ insights, topTech, showcase, span }: ExplorePr
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <h2 id="explore-title" className="font-display cine-h2">explore organizations.</h2>
           <p className="cine-lede">
-            Search both indexes by name, language or topic. Every result opens a page with the organization&rsquo;s years, projects and links.
+            Choose a program and search for an organization. Open a result to explore its work and find the original sources.
           </p>
         </div>
 

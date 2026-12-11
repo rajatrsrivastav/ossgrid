@@ -43,10 +43,9 @@ export default function ExplorerToolbar({
   const allTabs: CategoryTab[] = [{ id: "all", label: "All" }, ...tabs];
 
   return (
-    <div className="panel mb-4 flex flex-col gap-3 p-3">
-      {/* Row 1: category pills + view toggle */}
-      <div className="flex w-full items-center justify-between gap-3">
-        <div className="scrollbar-none flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" role="tablist" aria-label="Category">
+    <div className="flex flex-col gap-2 pb-3">
+      {tabs.length > 0 && (
+        <div className="scrollbar-none flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" role="group" aria-label="Category or track">
           {allTabs.map((cat) => {
             const Icon = cat.icon;
             const isActive = cat.id === "all" ? !selectedCategory : selectedCategory === cat.id;
@@ -54,14 +53,13 @@ export default function ExplorerToolbar({
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => onSelectCategory(cat.id === "all" ? null : cat.id)}
                 className={cn(
-                  "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3 text-xs font-medium transition-colors",
+                  "flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors",
                   isActive
-                    ? "border-[var(--accent-ring)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--og-fg)] bg-[var(--og-fg)] text-[var(--og-bg)]"
+                    : "border-[var(--og-line)] text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
                 )}
               >
                 {Icon && <Icon size={13} aria-hidden="true" className={isActive ? "" : "text-[var(--text-muted)]"} />}
@@ -70,36 +68,10 @@ export default function ExplorerToolbar({
             );
           })}
         </div>
+      )}
 
-        <div
-          className="hidden shrink-0 items-center rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-base)] p-0.5 sm:flex"
-          role="group"
-          aria-label="View"
-        >
-          {(["grid", "list"] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => onViewModeChange(mode)}
-              className={cn(
-                "flex h-7 w-8 items-center justify-center rounded-[6px] transition-colors",
-                viewMode === mode
-                  ? "bg-[var(--bg-card-hover)] text-[var(--text-primary)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              )}
-              title={mode === "grid" ? "Grid view" : "List view"}
-              aria-label={mode === "grid" ? "Grid view" : "List view"}
-              aria-pressed={viewMode === mode}
-            >
-              {mode === "grid" ? <LayoutGrid size={14} /> : <List size={14} />}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Row 2: result count + sort + reset */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--text-secondary)]" aria-live="polite">
+      <div className={cn("flex flex-wrap items-center justify-between gap-3", tabs.length > 0 && "border-t border-[var(--border)] pt-3")}>
+        <p className="flex min-w-0 flex-wrap items-center [overflow-wrap:anywhere] gap-x-2 gap-y-1 text-sm text-[var(--text-secondary)]" aria-live="polite">
           {resultCount !== undefined && (
             <span className="num font-semibold text-[var(--text-primary)]">
               {resultCount} {resultCount === 1 ? "organization" : "organizations"}
@@ -113,9 +85,9 @@ export default function ExplorerToolbar({
           {selectedCategory && <span className="chip"><span>{selectedCategory}</span></span>}
         </p>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center gap-2 sm:ml-auto sm:justify-end">
           {onOpenMobileFilters && (
-            <button type="button" onClick={onOpenMobileFilters} className="btn btn-secondary btn-sm lg:hidden">
+            <button type="button" onClick={onOpenMobileFilters} className="btn btn-secondary btn-sm min-h-11">
               <SlidersHorizontal size={13} />
               Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
             </button>
@@ -160,6 +132,31 @@ export default function ExplorerToolbar({
                 </ul>
               </>
             )}
+          </div>
+
+          <div
+            className="flex shrink-0 items-center rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-base)] p-0.5"
+            role="group"
+            aria-label="View"
+          >
+            {(["grid", "list"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => onViewModeChange(mode)}
+                className={cn(
+                  "flex h-7 w-8 items-center justify-center rounded-[6px] transition-colors",
+                  viewMode === mode
+                    ? "bg-[var(--bg-card-hover)] text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                )}
+                title={mode === "grid" ? "Grid view" : "List view"}
+                aria-label={mode === "grid" ? "Grid view" : "List view"}
+                aria-pressed={viewMode === mode}
+              >
+                {mode === "grid" ? <LayoutGrid size={14} /> : <List size={14} />}
+              </button>
+            ))}
           </div>
 
           {activeFilterCount > 0 && onResetFilters && (

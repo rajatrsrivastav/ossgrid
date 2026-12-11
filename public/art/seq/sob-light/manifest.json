@@ -1,0 +1,169 @@
+{
+  "scene": "sob",
+  "theme": "light",
+  "frames": 40,
+  "width": 1600,
+  "height": 1000,
+  "states": [
+    {
+      "t": 0,
+      "stage": "applications"
+    },
+    {
+      "t": 0.0256,
+      "stage": "applications"
+    },
+    {
+      "t": 0.0513,
+      "stage": "applications"
+    },
+    {
+      "t": 0.0769,
+      "stage": "applications"
+    },
+    {
+      "t": 0.1026,
+      "stage": "applications"
+    },
+    {
+      "t": 0.1282,
+      "stage": "applications"
+    },
+    {
+      "t": 0.1538,
+      "stage": "applications"
+    },
+    {
+      "t": 0.1795,
+      "stage": "applications"
+    },
+    {
+      "t": 0.2051,
+      "stage": "applications"
+    },
+    {
+      "t": 0.2308,
+      "stage": "applications"
+    },
+    {
+      "t": 0.2564,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.2821,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.3077,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.3333,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.359,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.3846,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.4103,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.4359,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.4615,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.4872,
+      "stage": "challenge"
+    },
+    {
+      "t": 0.5128,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.5385,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.5641,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.5897,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.6154,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.641,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.6667,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.6923,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.7179,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.7436,
+      "stage": "proposal"
+    },
+    {
+      "t": 0.7692,
+      "stage": "selected"
+    },
+    {
+      "t": 0.7949,
+      "stage": "selected"
+    },
+    {
+      "t": 0.8205,
+      "stage": "selected"
+    },
+    {
+      "t": 0.8462,
+      "stage": "selected"
+    },
+    {
+      "t": 0.8718,
+      "stage": "selected"
+    },
+    {
+      "t": 0.8974,
+      "stage": "selected"
+    },
+    {
+      "t": 0.9231,
+      "stage": "selected"
+    },
+    {
+      "t": 0.9487,
+      "stage": "selected"
+    },
+    {
+      "t": 0.9744,
+      "stage": "selected"
+    },
+    {
+      "t": 1,
+      "stage": "selected"
+    }
+  ]
+}

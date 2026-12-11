@@ -136,7 +136,7 @@ export default function Ecosystem({ width: W, height: H, nodes, links, filters, 
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <h2 id="ecosystem-title" className="font-display cine-h2">linked by the tools they share.</h2>
           <p className="cine-lede">
-            Each sphere is one of the {nodes.length} largest of {nf.format(orgCount)} organizations, sized by the projects it has run. A line joins two organizations that list four or more of the same technologies. If you can work in one, you can read the code of its neighbours.
+            Explore {nodes.length} of the {nf.format(orgCount)} organization listings in the GSoC and LFX archives. The spheres are sized by project count. A line joins organizations that list at least four of the same technologies.
           </p>
         </div>
 
@@ -152,7 +152,7 @@ export default function Ecosystem({ width: W, height: H, nodes, links, filters, 
                 onClick={() => setProgram(p)}
                 className={cn("whitespace-nowrap rounded-[2px] px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[var(--cine-accent)]", program === p ? "bg-[var(--cine-fg)] text-[var(--cine-bg)]" : "text-[var(--cine-fg-2)] hover:text-[var(--cine-fg)]")}
               >
-                {p === "all" ? "Both programs" : p === "gsoc" ? "GSoC" : "LFX"}
+                {p === "all" ? "All shown" : p === "gsoc" ? "GSoC" : "LFX"}
               </button>
             ))}
           </div>

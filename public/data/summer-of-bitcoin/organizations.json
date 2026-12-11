@@ -1,0 +1,701 @@
+[
+  {
+    "slug": "asmap",
+    "name": "asmap",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=reckostNrzYA5HCpx",
+    "technologies": [
+      "Python",
+      "Networking"
+    ],
+    "ideas": [
+      {
+        "title": "ASmap Data Analysis Dashboard",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://asmap.org",
+    "repositoryUrl": "https://github.com/bitcoin-core/asmap-data/",
+    "summary": "Maps internet address ranges to network operators for use in Bitcoin Core.",
+    "logoUrl": "/logos/summer-of-bitcoin/asmap.webp"
+  },
+  {
+    "slug": "bdk",
+    "name": "BDK",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recJ7vM4c80aWxhJD",
+    "technologies": [
+      "Rust",
+      "SQLite",
+      "MCP"
+    ],
+    "ideas": [
+      {
+        "title": "Improve CI persistence and MSRV testing, automate issue triage",
+        "track": "Developer"
+      },
+      {
+        "title": "Improve BDK Wallet Balance Interface and Related Methods",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://bitcoindevkit.org/",
+    "repositoryUrl": "https://github.com/bitcoindevkit",
+    "summary": "Provides libraries for building Bitcoin wallets across platforms.",
+    "logoUrl": "/logos/summer-of-bitcoin/bdk.webp"
+  },
+  {
+    "slug": "bitcoin-core",
+    "name": "Bitcoin Core",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recQOe7FvHYSrk6Ix",
+    "technologies": [
+      "C++",
+      "Bitcoin P2P"
+    ],
+    "ideas": [
+      {
+        "title": "Eliminate backdating in the replacements of Replace-by-fee in Bitcoin Core.",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://bitcoincore.org/",
+    "repositoryUrl": "https://github.com/bitcoin/bitcoin",
+    "summary": "Develops Bitcoin node and wallet software and implements the peer-to-peer protocol.",
+    "logoUrl": "/logos/summer-of-bitcoin/bitcoin-core.webp"
+  },
+  {
+    "slug": "bitcoin-design",
+    "name": "Bitcoin Design",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rechjnSJvdD5Poo8K",
+    "technologies": [
+      "Design",
+      "UX research",
+      "Copywriting"
+    ],
+    "ideas": [
+      {
+        "title": "AI-Age Refresh of Bitcoin.Design: UXR, Agent-Ready Content, and Builder Workflow Research",
+        "track": "Designer"
+      }
+    ],
+    "websiteUrl": "https://bitcoin.design",
+    "repositoryUrl": "https://github.com/BitcoinDesign",
+    "summary": "Brings designers together to improve the experience of using Bitcoin.",
+    "logoUrl": "/logos/summer-of-bitcoin/bitcoin-design.webp"
+  },
+  {
+    "slug": "bitcoin-fuzz",
+    "name": "Bitcoin-Fuzz",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recRa9aW6e8h5lklz",
+    "technologies": [
+      "C++",
+      "Python",
+      "Docker"
+    ],
+    "ideas": [
+      {
+        "title": "\"Module Contributor Kit\" — A First-Class Onboarding System for Adding New Bitcoin Library Integrations to bitcoinfuzz",
+        "track": "Developer"
+      },
+      {
+        "title": "MCP Server for bitcoinfuzz — Agent-Queryable Interface for Differential Fuzzing Targets, Module Coverage, and Bug Discovery",
+        "track": "Developer"
+      },
+      {
+        "title": "Driver Correctness Harness + Custom Mutator Test Suite",
+        "track": "Developer"
+      },
+      {
+        "title": "Infrastructure Automation & Monitoring Dashboard",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/brunoerg/bitcoinfuzz",
+    "repositoryUrl": "https://github.com/brunoerg/bitcoinfuzz",
+    "summary": "Compares how Bitcoin libraries handle test inputs to find differences in behavior.",
+    "logoUrl": "/logos/summer-of-bitcoin/bitcoin-fuzz.webp"
+  },
+  {
+    "slug": "braidpool",
+    "name": "Braidpool",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec7nnl5CsMXRfEx6",
+    "technologies": [
+      "Javascript",
+      "Typescript",
+      "Rust",
+      "React",
+      "Python",
+      "NodeJS"
+    ],
+    "ideas": [
+      {
+        "title": "Functional Testing Infrastructure for Braidpool",
+        "track": "Developer"
+      },
+      {
+        "title": "Genesis_KB",
+        "track": "Developer"
+      },
+      {
+        "title": "Dashboard Monitoring System Improvements for Braidpool",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/braidpool/braidpool",
+    "repositoryUrl": "https://github.com/braidpool/braidpool",
+    "summary": "Develops a peer-to-peer Bitcoin mining pool.",
+    "logoUrl": "/logos/summer-of-bitcoin/braidpool.webp"
+  },
+  {
+    "slug": "coinswap",
+    "name": "Coinswap",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recgZYutTRRQwP3Ci",
+    "technologies": [
+      "Rust"
+    ],
+    "ideas": [
+      {
+        "title": "Encrypted Coinswap Transport with BIP324",
+        "track": "Developer"
+      },
+      {
+        "title": "Kotlin Wallet & Electrum Sync & Address-Pool Privacy Layer for Taker",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/citadel-tech/coinswap",
+    "repositoryUrl": "https://github.com/citadel-tech/coinswap",
+    "summary": "Builds software for peer-to-peer coin swaps.",
+    "logoUrl": "/logos/summer-of-bitcoin/coinswap.webp"
+  },
+  {
+    "slug": "contextvm",
+    "name": "ContextVM",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recWfSFhrkwCapzD9",
+    "technologies": [
+      "Rust",
+      "TypeScript",
+      "Nostr",
+      "Design",
+      "UX research"
+    ],
+    "ideas": [
+      {
+        "title": "CEP for Server Identity, Profiles, and Public Communication",
+        "track": "Designer"
+      },
+      {
+        "title": "Rust SDK for ContextVM",
+        "track": "Developer"
+      },
+      {
+        "title": "CEP for Common Tool Schemas",
+        "track": "Developer"
+      },
+      {
+        "title": "Website Chat Interface for ContextVM Servers",
+        "track": "Designer"
+      },
+      {
+        "title": "Design Track: Website UX and Self-Hosting Experience",
+        "track": "Designer"
+      },
+      {
+        "title": "CEP for Server Reviews",
+        "track": "Designer"
+      },
+      {
+        "title": "CEP for Payloads Larger Than Relay Limits",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://contextvm.org/",
+    "repositoryUrl": "https://github.com/ContextVM",
+    "summary": "Carries Model Context Protocol messages over Nostr.",
+    "logoUrl": "/logos/summer-of-bitcoin/contextvm.webp"
+  },
+  {
+    "slug": "cove",
+    "name": "Cove",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recohpy6ltCMOg203",
+    "technologies": [
+      "Rust"
+    ],
+    "ideas": [
+      {
+        "title": "Watch-Only Multisig Descriptor Support",
+        "track": "Developer"
+      },
+      {
+        "title": "SATSCARD Support in Cove",
+        "track": "Developer"
+      },
+      {
+        "title": "RBF and CPFP Fee Bumping Support (NEEDS DESIGN)",
+        "track": "Developer"
+      },
+      {
+        "title": "Sender-Side PayJoin Support",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://covebitcoinwallet.com/",
+    "repositoryUrl": "https://github.com/bitcoinppl/cove",
+    "summary": "Builds a mobile Bitcoin wallet using BDK.",
+    "logoUrl": "/logos/summer-of-bitcoin/cove.webp"
+  },
+  {
+    "slug": "demand",
+    "name": "Demand",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recj8Esnt1dxg39IA",
+    "technologies": [
+      "Figma",
+      "React",
+      "TypeScript",
+      "Design"
+    ],
+    "ideas": [
+      {
+        "title": "DMND Miner Dashboard - UI/UX Designer",
+        "track": "Designer"
+      },
+      {
+        "title": "DMND Miner Dashboard - Frontend Developer",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://www.dmnd.work/",
+    "repositoryUrl": "https://github.com/demand-open-source/demand-cli/",
+    "summary": "Operates a Bitcoin mining pool using Stratum V2.",
+    "logoUrl": "/logos/summer-of-bitcoin/demand.webp"
+  },
+  {
+    "slug": "fedimint",
+    "name": "Fedimint",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recFhnUsF9oD69Avh",
+    "technologies": [
+      "Rust",
+      "Android",
+      "Swift"
+    ],
+    "ideas": [
+      {
+        "title": "Native Android (Kotlin) & Swift Bindings for Fedimint SDK",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://fedimint.org/",
+    "repositoryUrl": "https://github.com/fedimint/fedimint",
+    "summary": "Develops a federated electronic cash protocol and tools for private Bitcoin applications.",
+    "logoUrl": "/logos/summer-of-bitcoin/fedimint.webp"
+  },
+  {
+    "slug": "floresta",
+    "name": "Floresta",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec8kxSsKA12LeXha",
+    "technologies": [
+      "Rust",
+      "Bitcoin P2P",
+      "property testing"
+    ],
+    "ideas": [
+      {
+        "title": "Transaction Relay Policy Enforcement for floresta-mempool: Fee and size guards with a full verification harness",
+        "track": "Developer"
+      },
+      {
+        "title": "Failpoint-Driven Resilience Testing for Floresta: OS Failure Injection + Simulated Adversarial Peers",
+        "track": "Developer"
+      },
+      {
+        "title": "Systematic Error Handling Overhaul: Granular Propagation, unwrap Removal, and Layered API Boundaries",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/getfloresta/Floresta",
+    "repositoryUrl": "https://github.com/getfloresta/Floresta",
+    "summary": "Builds a lightweight Bitcoin node in Rust using Utreexo.",
+    "logoUrl": "/logos/summer-of-bitcoin/floresta.webp"
+  },
+  {
+    "slug": "flotilla",
+    "name": "Flotilla",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=reckQdzfi9LNEYUZp",
+    "technologies": [
+      "TypeScript",
+      "Svelte",
+      "Tailwind CSS",
+      "Design",
+      "UX research"
+    ],
+    "ideas": [
+      {
+        "title": "Feature Development",
+        "track": "Developer"
+      },
+      {
+        "title": "Usability Testing and UX Research",
+        "track": "Designer"
+      }
+    ],
+    "websiteUrl": "https://flotilla.social/",
+    "repositoryUrl": "https://gitea.coracle.social/coracle/flotilla",
+    "summary": "Builds a group-chat client that uses Nostr relays.",
+    "logoUrl": "/logos/summer-of-bitcoin/flotilla.webp"
+  },
+  {
+    "slug": "formstr",
+    "name": "Formstr",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recXlScc4bc4MDhbZ",
+    "technologies": [
+      "WebAssembly",
+      "Nostr",
+      "Yggdrasil"
+    ],
+    "ideas": [
+      {
+        "title": "Formstr Super App - Book calendar events, make private notes, file management, create forms, view responses and analytics - all from one app, with AI as the interface",
+        "track": "Developer"
+      },
+      {
+        "title": "Embedding a small llm runner inside all our web-apps.",
+        "track": "Developer"
+      },
+      {
+        "title": "Setting up distributed backend storage over yggdrasil mesh network. (Nostr Relay + Blossom Server)",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://formstr.app/",
+    "repositoryUrl": "https://github.com/formstr-hq",
+    "summary": "Builds forms on the Nostr network.",
+    "logoUrl": "/logos/summer-of-bitcoin/formstr.webp"
+  },
+  {
+    "slug": "jam",
+    "name": "Jam",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec5WneNpyyMsZtUR",
+    "technologies": [
+      "Typescript",
+      "React"
+    ],
+    "ideas": [
+      {
+        "title": "Comprehensive Test Coverage for the Core Send & Earn Flows, with CI Coverage Enforcement",
+        "track": "Developer"
+      },
+      {
+        "title": "Contextual Wallet Guidance - State-Aware 'What's Next' UI and Enhanced Onboarding Flow",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://jamapp.org",
+    "repositoryUrl": "https://github.com/joinmarket-webui/jam",
+    "summary": "Provides a user interface for collaborative Bitcoin transactions through JoinMarket.",
+    "logoUrl": "/logos/summer-of-bitcoin/jam.webp"
+  },
+  {
+    "slug": "kern",
+    "name": "Kern",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recjKf6mYGXX5iths",
+    "technologies": [
+      "Design",
+      "C"
+    ],
+    "ideas": [
+      {
+        "title": "Kern - Adaptive UI: Multi-Resolution, Multi-Theme Layout System",
+        "track": "Developer"
+      },
+      {
+        "title": "Kern - Icon & Visual Language System",
+        "track": "Designer"
+      }
+    ],
+    "websiteUrl": "https://github.com/odudex/Kern",
+    "repositoryUrl": "https://github.com/odudex/Kern",
+    "summary": "Explores offline Bitcoin signing on ESP32-P4 hardware.",
+    "logoUrl": "/logos/summer-of-bitcoin/kern.webp"
+  },
+  {
+    "slug": "krux",
+    "name": "Krux",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec2yFtD7D80xOFio",
+    "technologies": [
+      "Design",
+      "UX research"
+    ],
+    "ideas": [
+      {
+        "title": "Krux - Accessibility & Readability Audit with Targeted Improvements",
+        "track": "Designer"
+      }
+    ],
+    "websiteUrl": "https://selfcustody.github.io/krux/",
+    "repositoryUrl": "https://github.com/selfcustody/krux",
+    "summary": "Develops open-source firmware for Bitcoin signing devices.",
+    "logoUrl": "/logos/summer-of-bitcoin/krux.webp"
+  },
+  {
+    "slug": "mostro",
+    "name": "Mostro",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "websiteUrl": "https://mostro.network/",
+    "repositoryUrl": "https://github.com/MostroP2P/mostro",
+    "summary": "Builds a peer-to-peer Bitcoin exchange on the Lightning Network and Nostr.",
+    "logoUrl": "/logos/summer-of-bitcoin/mostro.webp"
+  },
+  {
+    "slug": "nostr-components",
+    "name": "Nostr Components",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec2rWDkLRl2e4vKt",
+    "technologies": [
+      "Next.js",
+      "Firebase",
+      "browser extensions"
+    ],
+    "ideas": [
+      {
+        "title": "Like & Zap Buttons on x.com and YouTube",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://nostr-components.web.app/",
+    "repositoryUrl": "https://github.com/saiy2k/nostr-components",
+    "summary": "Builds components for embedding Nostr content on websites.",
+    "logoUrl": "/logos/summer-of-bitcoin/nostr-components.webp"
+  },
+  {
+    "slug": "nostream",
+    "name": "Nostream",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec83ONqZW5nz0c3E",
+    "technologies": [
+      "Typescript"
+    ],
+    "ideas": [
+      {
+        "title": "Local-First Sync & Performance Engine",
+        "track": "Developer"
+      },
+      {
+        "title": "Enterprise Provisioning & Access Engine",
+        "track": "Developer"
+      },
+      {
+        "title": "Moderation & Discovery Engine",
+        "track": "Developer"
+      },
+      {
+        "title": "Autonomous DVM Orchestrator & Billing Gateway",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/cameri/nostream",
+    "repositoryUrl": "https://github.com/cameri/nostream",
+    "summary": "Implements a Nostr relay in TypeScript.",
+    "logoUrl": "/logos/summer-of-bitcoin/nostream.webp"
+  },
+  {
+    "slug": "seedsigner",
+    "name": "SeedSigner",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recEv7XbVcg3h75qT",
+    "technologies": [
+      "Python",
+      "C",
+      "MicroPython"
+    ],
+    "ideas": [
+      {
+        "title": "MicroPython Port R&D for Secure Boot and Removable Storage",
+        "track": "Developer"
+      },
+      {
+        "title": "Meta-Intelligence Library and AI Project Manager for Contributors",
+        "track": "Developer"
+      },
+      {
+        "title": "Property-Based Testing + CI Harness for the PSBT Parser and QR Decode Pipeline",
+        "track": "Developer"
+      },
+      {
+        "title": "Localization Contributor Pipeline: CI Automation, Public Screenshot Gallery, and Translator Quickstart",
+        "track": "Developer"
+      },
+      {
+        "title": "Alternative SeedSigner UIs Across Display Constraints and Accessibility Modes",
+        "track": "Developer"
+      },
+      {
+        "title": "AI-Assisted FlowTest Navigation Graph Analyzer and Scaffold Generator",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://seedsigner.com/",
+    "repositoryUrl": "https://github.com/SeedSigner",
+    "summary": "Develops a do-it-yourself Bitcoin signing device that operates offline.",
+    "logoUrl": "/logos/summer-of-bitcoin/seedsigner.webp"
+  },
+  {
+    "slug": "shopstr",
+    "name": "Shopstr",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rectcqBkZ730Gv0K1",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Design",
+      "Figma"
+    ],
+    "ideas": [
+      {
+        "title": "Mobile-First Buyer Experience: Responsive Checkout, Accessible Onboarding & UI Component Test Coverage",
+        "track": "Designer"
+      },
+      {
+        "title": "Search and Reporting for the Decentralized Bitcoin Marketplace",
+        "track": "Developer"
+      },
+      {
+        "title": "Close the CI Test Gap — Enforce, Harden, and Measure the Shopstr Test Suite Across Every Hot Path",
+        "track": "Developer"
+      },
+      {
+        "title": "Shopstr MCP Server — A Read-Only Agent Interface for the Decentralized Bitcoin Marketplace",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://shopstr.store/",
+    "repositoryUrl": "https://github.com/shopstr-eng/shopstr",
+    "summary": "Builds a Nostr marketplace where people can buy and sell using bitcoin.",
+    "logoUrl": "/logos/summer-of-bitcoin/shopstr.webp"
+  },
+  {
+    "slug": "smite",
+    "name": "smite",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=rechPrxYorYuYZikK",
+    "technologies": [
+      "Rust",
+      "AFL++",
+      "Docker"
+    ],
+    "ideas": [
+      {
+        "title": "Comprehensive Documentation",
+        "track": "Developer"
+      },
+      {
+        "title": "Gossip Message Fuzzing",
+        "track": "Developer"
+      },
+      {
+        "title": "Smitebot: Automated Fuzzing Campaign Manager",
+        "track": "Developer"
+      },
+      {
+        "title": "Advanced IR Mutators with Effectiveness Evaluation",
+        "track": "Developer"
+      },
+      {
+        "title": "Interactive Transaction (Dual Funding) Fuzzing",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/morehouse/smite",
+    "repositoryUrl": "https://github.com/morehouse/smite",
+    "summary": "Tests Lightning Network implementations with generated inputs guided by code coverage.",
+    "logoUrl": "/logos/summer-of-bitcoin/smite.webp"
+  },
+  {
+    "slug": "stable-channels",
+    "name": "Stable Channels",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recZnSrEoll97poLo",
+    "technologies": [
+      "Rust",
+      "Android",
+      "Swift"
+    ],
+    "ideas": [
+      {
+        "title": "Stable Channels: BTC/USD Lightning Wallet - iOS Development",
+        "track": "Developer"
+      },
+      {
+        "title": "Stable Channels: BTC/USD Lightning Wallet - Android Development",
+        "track": "Developer"
+      },
+      {
+        "title": "Stable Channels: BTC/USD Lightning Wallet - Server and LSP Development",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/toneloc/stable-channels",
+    "repositoryUrl": "https://github.com/toneloc/stable-channels",
+    "summary": "Develops peer-to-peer stable channels on the Lightning Network.",
+    "logoUrl": "/logos/summer-of-bitcoin/stable-channels.webp"
+  },
+  {
+    "slug": "strfry",
+    "name": "strfry",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recaMNCoo65acWGWx",
+    "technologies": [
+      "C++"
+    ],
+    "ideas": [
+      {
+        "title": "Enhance AUTH Support",
+        "track": "Developer"
+      },
+      {
+        "title": "Performance Optimisation",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://github.com/hoytech/strfry",
+    "repositoryUrl": "https://github.com/hoytech/strfry",
+    "summary": "Develops relay software for the Nostr protocol.",
+    "logoUrl": "/logos/summer-of-bitcoin/strfry.webp"
+  },
+  {
+    "slug": "vls",
+    "name": "VLS",
+    "sourceUrl": "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/",
+    "profileUrl": "https://www.summerofbitcoin.org/2026-org-details?recordId=recEbLI3P52EkOT11",
+    "technologies": [
+      "Rust",
+      "AWS",
+      "Nitro Enclave"
+    ],
+    "ideas": [
+      {
+        "title": "Running a Lightning signer inside an AWS Nitro Enclave",
+        "track": "Developer"
+      }
+    ],
+    "websiteUrl": "https://vls.tech/",
+    "repositoryUrl": "https://github.com/lightning-signer",
+    "summary": "Works on remote signing that validates Lightning Network operations.",
+    "logoUrl": "/logos/summer-of-bitcoin/vls.webp"
+  }
+]

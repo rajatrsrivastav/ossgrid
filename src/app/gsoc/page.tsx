@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import GsocClient from "@/components/gsoc/GsocClient";
 import { safeJsonLd } from "@/lib/seo";
 import { getGsocStats } from "@/lib/stats";
@@ -50,25 +49,10 @@ export default function GsocPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionJsonLd) }} />
       <GsocClient
-        initialOrganizations={organizations}
-        stats={{ orgCount: stats.orgCount, projectCount: stats.projectCount, yearMin: stats.yearMin, yearMax: stats.yearMax }}
+        initialOrganizations={organizations.slice(0, 40)}
+        stats={{ orgCount: stats.orgCount, projectCount: stats.projectCount, yearMin: stats.yearMin, yearMax: stats.yearMax, currentOrganizations: organizations.filter((org) => org.latestYear === stats.yearMax).length, newOrganizations: organizations.filter((org) => org.firstYear === stats.yearMax).length }}
       />
 
-      {/* Static crawler index for search engines without JavaScript */}
-      <noscript>
-        <div className="sr-only p-4">
-          <h2>All Google Summer of Code organizations</h2>
-          <ul>
-            {organizations.map((org) => (
-              <li key={org.slug}>
-                <Link href={`/gsoc/${org.slug}`}>
-                  {org.name} ({org.projectCount} projects, {org.firstYear} to {org.latestYear})
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </noscript>
     </>
   );
 }

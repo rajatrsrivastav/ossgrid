@@ -7,19 +7,22 @@ import { Search, X, ArrowRight } from "lucide-react";
 import type { ExplorerOrg } from "@/lib/explorer/types";
 import { cn } from "@/lib/utils";
 
-type CommandPaletteOrg = Pick<ExplorerOrg, "id" | "name" | "href" | "logoUrl" | "category" | "technologies" | "projectCount">;
+export type CommandPaletteOrg = Pick<ExplorerOrg, "id" | "name" | "href" | "logoUrl" | "category" | "technologies" | "projectCount" | "showCount"> & { ideas?: string[] };
 
 interface CommandPaletteProps {
   organizations: CommandPaletteOrg[];
   open: boolean;
+  unit?: string;
+  searchStatus?: string;
   onClose: () => void;
 }
 
-export default function CommandPalette({ organizations, open, onClose }: CommandPaletteProps) {
+export default function CommandPalette({ organizations, open, onClose, unit = "project", searchStatus }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const [prevOpen, setPrevOpen] = useState(open);
   const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -32,22 +35,20 @@ export default function CommandPalette({ organizations, open, onClose }: Command
   }
 
   const q = query.trim().toLowerCase();
-  const filtered = q
-    ? organizations
-        .filter(
-          (o) =>
-            o.name.toLowerCase().includes(q) ||
-            o.category.toLowerCase().includes(q) ||
-            o.technologies.some((t) => t.toLowerCase().includes(q))
-        )
-        .slice(0, 8)
-    : organizations.slice(0, 8);
+  const filtered = q ? organizations.map((org) => {
+    const name = org.name.toLowerCase();
+    const terms = q.split(/\s+/);
+    const related = [name, org.category, ...org.technologies, ...(org.ideas ?? [])].join(" ").toLowerCase();
+    const score = name === q ? 4 : name.startsWith(q) ? 3 : name.split(/[^a-z0-9]+/).some((word) => word.startsWith(q)) ? 2 : terms.every((term) => related.includes(term)) ? 1 : 0;
+    return { org, score };
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 8).map(({ org }) => org) : organizations.slice(0, 8);
 
   useEffect(() => {
-    if (open) {
-      const t = setTimeout(() => inputRef.current?.focus(), 30);
-      return () => clearTimeout(t);
-    }
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    inputRef.current?.focus();
+    return () => dialog.close();
   }, [open]);
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export default function CommandPalette({ organizations, open, onClose }: Command
     (e: React.KeyboardEvent) => {
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setSelected((s) => Math.min(s + 1, filtered.length - 1));
+        setSelected((s) => Math.max(0, Math.min(s + 1, filtered.length - 1)));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setSelected((s) => Math.max(s - 1, 0));
@@ -83,9 +84,10 @@ export default function CommandPalette({ organizations, open, onClose }: Command
   if (!open) return null;
 
   return (
-    <div className="cmd-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label="Quick search">
+    <dialog ref={dialogRef} onCancel={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="fixed inset-x-0 top-[12vh] mx-auto max-h-[80dvh] w-[min(calc(100%-2rem),640px)] max-w-none bg-transparent p-0 text-[var(--og-fg)] backdrop:bg-black/60" aria-label="Quick search">
       <div
-        className="cmd-palette mx-4"
+        className="cmd-palette"
         onClick={(e) => e.stopPropagation()}
         role="combobox"
         aria-expanded={true}
@@ -100,10 +102,10 @@ export default function CommandPalette({ organizations, open, onClose }: Command
             value={query}
             onChange={(e) => { setQuery(e.target.value); setSelected(0); }}
             onKeyDown={handleKey}
-            placeholder="Jump to an organization"
-            aria-label="Search organizations"
+            placeholder="Search pages, organizations, or technologies"
+            aria-label="Search OSSGrid"
             aria-autocomplete="list"
-            className="flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
+            className="min-w-0 flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
           />
           <kbd className="key hidden sm:inline-flex">esc</kbd>
           <button type="button" onClick={onClose} className="icon-btn h-8 w-8" aria-label="Close quick search">
@@ -111,10 +113,10 @@ export default function CommandPalette({ organizations, open, onClose }: Command
           </button>
         </div>
 
-        <div id="cmd-listbox" ref={listRef} role="listbox" aria-label="Organizations" className="max-h-[min(60vh,420px)] overflow-y-auto p-1.5">
+        <div id="cmd-listbox" ref={listRef} role="listbox" aria-label="Search results" className="max-h-[min(60vh,420px)] overflow-y-auto p-1.5">
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-1 py-10 text-center">
-              <p className="text-sm text-[var(--text-primary)]">No organization matches &ldquo;{query}&rdquo;.</p>
+              <p className="text-sm text-[var(--text-primary)]">No results match &ldquo;{query}&rdquo;.</p>
               <p className="text-xs text-[var(--text-muted)]">Try a technology like Rust, or a category like Security.</p>
             </div>
           ) : (
@@ -137,7 +139,7 @@ export default function CommandPalette({ organizations, open, onClose }: Command
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-[var(--text-primary)]">{org.name}</span>
                   <span className="num block truncate text-xs text-[var(--text-muted)]">
-                    {org.category} · {org.projectCount} {org.projectCount === 1 ? "project" : "projects"}
+                    {org.category}{org.showCount !== false && <> · {org.projectCount} {org.projectCount === 1 ? unit : `${unit}s`}</>}
                   </span>
                 </span>
                 <ArrowRight size={14} className={cn("shrink-0 text-[var(--text-muted)]", i === selected ? "opacity-100" : "opacity-0")} aria-hidden="true" />
@@ -146,12 +148,13 @@ export default function CommandPalette({ organizations, open, onClose }: Command
           )}
         </div>
 
+        {searchStatus && <p role="status" className="px-4 py-2 text-xs text-[var(--text-muted)]">{searchStatus}</p>}
         <div className="flex items-center gap-4 border-t border-[var(--border)] px-4 py-2 text-xs text-[var(--text-muted)]">
           <span className="flex items-center gap-1.5"><kbd className="key">↑↓</kbd> Move</span>
           <span className="flex items-center gap-1.5"><kbd className="key">↵</kbd> Open</span>
           <span className="ml-auto flex items-center gap-1.5"><kbd className="key">⌘K</kbd> Toggle</span>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

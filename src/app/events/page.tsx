@@ -23,6 +23,8 @@ const breadcrumbJsonLd = {
 
 export default function EventsPage() {
   const all = getAllEvents();
+  const upcoming = all.filter((event) => event.status !== "past");
+  const past = all.filter((event) => event.status === "past").reverse();
 
   return (
     <>
@@ -35,16 +37,16 @@ export default function EventsPage() {
           title="Community events and hackathons"
           lede={<p>Official OSS Grid events, schedules, and announcements.</p>}
         />
-        <div className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="og-wrap flex-1 py-12">
           <section aria-labelledby="events-all">
             <h2 id="events-all" className="display text-2xl font-semibold text-[var(--text-primary)] md:text-3xl">
               Events
             </h2>
-            {all.length === 0 ? (
-              <p className="mt-4 text-sm text-[var(--text-secondary)]">No events listed yet.</p>
+            {upcoming.length === 0 ? (
+              <p className="mt-4 text-sm text-[var(--text-secondary)]">No upcoming events are listed.</p>
             ) : (
-              <ul className="mt-6 grid gap-4 md:grid-cols-2">
-                {all.map((event) => (
+              <ul className="og-inner-rows mt-6 border-t border-[var(--og-line)]">
+                {upcoming.map((event) => (
                   <li key={event.slug}>
                     <EventCard event={event} />
                   </li>
@@ -52,6 +54,14 @@ export default function EventsPage() {
               </ul>
             )}
           </section>
+          {past.length > 0 && (
+            <details className="mt-10 border-y border-[var(--og-line)]">
+              <summary className="cursor-pointer py-4 font-display text-2xl font-semibold">Past events ({past.length})</summary>
+              <ul className="og-inner-rows">
+                {past.map((event) => <li key={event.slug}><EventCard event={event} /></li>)}
+              </ul>
+            </details>
+          )}
         </div>
       </main>
     </>

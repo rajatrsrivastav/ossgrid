@@ -9,7 +9,7 @@ interface PageMastheadProps {
   label?: string;
   crumbs?: Crumb[];
   /** Fades the program's exhibit art in behind the copy. */
-  art?: "gsoc" | "lfx";
+  art?: "gsoc" | "lfx" | "sob";
   /** Actions, facts or anything else under the lede. */
   children?: React.ReactNode;
   /** Right-hand column (for example a facts strip). */
@@ -20,9 +20,9 @@ interface PageMastheadProps {
 export default function PageMasthead({ title, lede, label, crumbs, art, children, aside }: PageMastheadProps) {
   return (
     <div className="cine cine-masthead font-ui" data-art={art}>
-      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
+      <div className="og-wrap">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-[var(--cine-fg-3)]">
+          <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-[var(--cine-fg-3)]">
             <ol className="flex flex-wrap items-center gap-2">
               {crumbs.map((c, i) => (
                 <li key={`${c.label}-${i}`} className="flex items-center gap-2">
@@ -33,9 +33,9 @@ export default function PageMasthead({ title, lede, label, crumbs, art, children
             </ol>
           </nav>
         )}
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            {label && <p className="mb-4 text-sm text-[var(--cine-fg-2)]">{label}</p>}
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] xl:items-end">
+          <div className={aside ? "min-w-0" : "min-w-0 xl:col-span-2"}>
+            {label && <p className="mb-4 flex items-center gap-2 text-sm text-[var(--cine-fg-2)]">{art && <span className="size-1.5 rounded-full bg-[var(--program-color,var(--cine-accent))]" aria-hidden="true" />}{label}</p>}
             <h1 className="masthead-title">{title}</h1>
             {lede && <div className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--cine-fg-2)] md:text-[1.075rem]">{lede}</div>}
             {children && <div className="mt-7">{children}</div>}

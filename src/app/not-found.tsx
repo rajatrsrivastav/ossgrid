@@ -1,5 +1,9 @@
 import Link from "next/link";
-import LogoMark from "@/components/LogoMark";
+import { ArrowRight } from "lucide-react";
+import Header from "@/components/Header";
+import PageMasthead from "@/components/PageMasthead";
+import SiteSearchButton from "@/components/SiteSearchButton";
+import { livePrograms } from "@/data/programs";
 
 export const metadata = {
   title: "Page not found",
@@ -7,23 +11,27 @@ export const metadata = {
 };
 
 export default function NotFound() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-base)] px-4 text-center">
-      <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-[var(--radius-card)] bg-[var(--text-primary)] text-[var(--bg-base)]">
-        <LogoMark size={28} />
-      </span>
-      <p className="eyebrow mb-2">404</p>
-      <h1 className="display text-3xl font-semibold text-[var(--text-primary)]">Page not found</h1>
-      <p className="mt-3 max-w-md text-base text-[var(--text-secondary)]">
-        That organization or page does not exist. The slug may have changed when the data was refreshed.
-      </p>
-      <Link href="/#programs" className="btn btn-primary mt-8">Browse programs</Link>
-      <p className="mt-10 text-xs text-[var(--text-muted)]">
-        Data from{" "}
-        <a href="https://github.com/cncf/mentoring" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--text-primary)]">
-          cncf/mentoring on GitHub
-        </a>
-      </p>
+  return <>
+    <Header />
+    <main id="main" className="flex-1">
+      <PageMasthead label="404" title="Page not found." lede={<p>Search OSSGrid or browse one of the program directories.</p>}>
+        <div className="flex flex-wrap gap-3">
+          <SiteSearchButton />
+          <Link href="/programs" className="btn btn-secondary">Browse programs</Link>
+        </div>
+      </PageMasthead>
+      <section className="og-wrap py-10" aria-labelledby="directories">
+        <h2 id="directories">Organizations by program.</h2>
+        <ul className="og-inner-rows mt-4 max-w-xl border-t border-[var(--og-line)]">
+          {livePrograms().map((program) => (
+            <li key={program.id}>
+              <Link href={program.dashboardPath!} className="group flex items-center justify-between gap-3 py-4 hover:bg-[var(--og-hover)]">
+                <span className="og-row-title">{program.name}</span><ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
-  );
+  </>;
 }

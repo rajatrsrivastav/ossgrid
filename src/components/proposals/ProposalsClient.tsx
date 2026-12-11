@@ -8,10 +8,15 @@ import type { ProposalRecord } from "@/lib/types";
 import type { ExplorerFilterState, FacetDefinition } from "@/lib/explorer/types";
 import { activeFilterCount, allFacetOptions, filterOrgs } from "@/lib/explorer/filter";
 import { useFilterState } from "@/hooks/useFilterState";
+import ExplorerFilterDrawer from "@/components/explorer/ExplorerFilterDrawer";
+import ExplorerOverview from "@/components/explorer/ExplorerOverview";
 import Header from "@/components/Header";
+import SearchBar from "@/components/SearchBar";
+import { openSiteSearch } from "@/components/SiteSearch";
 import PageMasthead from "@/components/PageMasthead";
 import FacetSidebar from "@/components/explorer/FacetSidebar";
-import { cn } from "@/lib/utils";
+
+type ProposalItem = ProposalRecord & { orgLabel: string };
 
 interface ProposalsClientProps {
   proposals: ProposalRecord[];
@@ -62,14 +67,9 @@ export default function ProposalsClient({ proposals, orgNames }: ProposalsClient
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-base)] text-[var(--text-primary)]">
-      <Header
-        variant="full"
-        searchQuery={filters.search}
-        onSearchChange={(q) => setFilters((prev: ExplorerFilterState) => ({ ...prev, search: q }))}
-        searchPlaceholder="Search proposals by title, org or author"
-        searchAriaLabel="Search proposals by title, organization or author"
-      />
+      <Header />
       <main id="main" className="flex w-full flex-1 flex-col">
+      <ExplorerOverview title="Public GSoC proposals">
       <PageMasthead
         art="gsoc"
         crumbs={[{ label: "Home", href: "/" }, { label: "Proposals library" }]}
@@ -81,19 +81,23 @@ export default function ProposalsClient({ proposals, orgNames }: ProposalsClient
           Read these to learn structure: how a problem is framed, how a schedule is laid out, what a mentor could check each week. Do not copy them. Programs screen for it, and your own merged work matters more.
         </p>
       </PageMasthead>
-      <div className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      </ExplorerOverview>
+      <div className="og-wrap flex-1 py-8">
 
         <div className="flex flex-col items-start gap-4 lg:flex-row">
-          <aside className="panel sticky top-20 hidden w-[280px] shrink-0 overflow-y-auto p-3 lg:block" style={{ maxHeight: "calc(100vh - 6rem)" }} aria-label="Filters">
-            {sidebar(false)}
-          </aside>
           <div className="w-full min-w-0 flex-1">
-            <div className="panel mb-4 flex flex-wrap items-center justify-between gap-3 p-3">
-              <p className="num text-sm font-semibold" aria-live="polite">{results.length} {results.length === 1 ? "proposal" : "proposals"}{filters.search ? <span className="font-normal text-[var(--text-secondary)]"> matching &ldquo;{filters.search}&rdquo;</span> : null}</p>
+            <div className="og-directory-toolbar mb-6 border-y border-[var(--og-line)] py-3">
+              <div className="mb-3 max-w-xl">
+                <SearchBar value={filters.search} onChange={(search) => setFilters((prev: ExplorerFilterState) => ({ ...prev, search }))} onCommandPaletteOpen={openSiteSearch} placeholder="Search proposals by title, org or author" ariaLabel="Search proposals by title, organization or author" />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="num min-w-0 text-sm font-semibold [overflow-wrap:anywhere]" aria-live="polite">{results.length} {results.length === 1 ? "proposal" : "proposals"}{filters.search ? <span className="font-normal text-[var(--text-secondary)]"> matching &ldquo;{filters.search}&rdquo;</span> : null}</p>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setFiltersOpen(true)} className="btn btn-secondary btn-sm lg:hidden">Filters{active ? ` (${active})` : ""}</button>
+                <button type="button" onClick={() => setFiltersOpen(true)} className="btn btn-secondary btn-sm min-h-11">Filters{active ? ` (${active})` : ""}</button>
                 {active > 0 && <button type="button" onClick={clearFilters} className="btn btn-ghost btn-sm">Clear ({active})</button>}
               </div>
+            </div>
+
             </div>
 
             {results.length === 0 ? (
@@ -104,24 +108,7 @@ export default function ProposalsClient({ proposals, orgNames }: ProposalsClient
                 <button type="button" onClick={clearFilters} className="btn btn-secondary mt-5">Clear all filters</button>
               </div>
             ) : (
-              <ul className="flex flex-col gap-2">
-                {results.map((p) => (
-                  <li key={p.id} className="card relative flex items-start gap-3 px-4 py-3 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-[var(--accent)]">
-                    <FileText size={16} className="mt-0.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
-                    <span className="min-w-0 flex-1">
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="block min-h-6 py-0.5 text-sm font-semibold text-[var(--text-primary)] hover:underline">
-                        {p.title} <ExternalLink size={12} className="ml-0.5 inline text-[var(--text-muted)]" aria-hidden="true" />
-                      </a>
-                      <span className="num mt-0.5 block text-xs text-[var(--text-muted)]">
-                        {p.year ?? "Year not recorded"} · {p.orgId ? <Link href={`/gsoc/${p.orgId}`} className="underline underline-offset-4 hover:text-[var(--text-primary)]">{p.orgLabel}</Link> : p.orgLabel}{p.author ? ` · ${p.author}` : ""} · {FORMAT_LABEL[p.format]} · from {p.sourceRepo}{p.license !== "unknown" ? ` (${p.license})` : ""}
-                      </span>
-                    </span>
-                    <span className={cn("pill shrink-0", p.status === "accepted" ? "pill-success" : p.status === "rejected" ? "pill-warning" : "pill-muted")}>
-                      {p.status === "accepted" ? "Accepted" : p.status === "rejected" ? "Rejected" : "Not recorded"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <ProposalGroups key={JSON.stringify(filters)} results={results} />
             )}
 
             <p className="mt-8 text-center text-xs text-[var(--text-muted)]">
@@ -134,14 +121,53 @@ export default function ProposalsClient({ proposals, orgNames }: ProposalsClient
       </main>
 
       {filtersOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <div className="absolute inset-0 bg-black/60 animate-fade-in" onClick={() => setFiltersOpen(false)} aria-hidden="true" />
-          <div className="absolute inset-y-0 left-0 w-[min(100%,360px)] overflow-y-auto bg-[var(--bg-raised)] p-4 shadow-[var(--shadow-modal)]">
-            {sidebar(true)}
-            <button type="button" onClick={() => setFiltersOpen(false)} className="btn btn-primary mt-4 w-full">Show {results.length} {results.length === 1 ? "proposal" : "proposals"}</button>
-          </div>
-        </div>
+        <ExplorerFilterDrawer
+          onClose={() => setFiltersOpen(false)}
+          resultLabel={`${results.length} ${results.length === 1 ? "proposal" : "proposals"}`}
+        >
+          {sidebar(true)}
+        </ExplorerFilterDrawer>
       )}
     </div>
+  );
+}
+
+
+const pageSize = 50;
+
+function ProposalGroups({ results }: { results: ProposalItem[] }) {
+  const [limit, setLimit] = useState(pageSize);
+  const groups = new Map<number, ProposalItem[]>();
+  for (const proposal of [...results].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).slice(0, limit)) {
+    const year = proposal.year ?? 0;
+    const group = groups.get(year) ?? [];
+    group.push(proposal);
+    groups.set(year, group);
+  }
+  return (
+    <>
+      {[...groups].map(([year, group]) => (
+        <section key={year} className="mt-7">
+          <h2>{year || "Year unavailable"}</h2>
+              <ul className="og-inner-rows mt-3 border-t border-[var(--og-line)]">
+                {group.map((p) => (
+                  <li key={p.id} className="relative flex items-start gap-3 py-3 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-[var(--accent)]">
+                    <FileText size={16} className="mt-0.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="block min-h-6 py-0.5 text-sm font-semibold text-[var(--text-primary)] hover:underline">
+                        {p.title} <ExternalLink size={12} className="ml-0.5 inline text-[var(--text-muted)]" aria-hidden="true" />
+                      </a>
+                      <span className="mt-0.5 block text-xs text-[var(--text-muted)]">
+                        {p.orgId ? <Link href={`/gsoc/${p.orgId}`} className="underline underline-offset-4 hover:text-[var(--text-primary)]">{p.orgLabel}</Link> : p.orgLabel}{p.author ? ` · ${p.author}` : ""} · {FORMAT_LABEL[p.format]}
+                      </span>
+                    </span>
+                    {p.status !== "accepted" && <span className="shrink-0 text-xs text-[var(--og-fg-3)]">{p.status === "rejected" ? "Rejected" : "Status unavailable"}</span>}
+                  </li>
+                ))}
+              </ul>
+        </section>
+      ))}
+      {limit < results.length && <button type="button" onClick={() => setLimit(limit + pageSize)} className="btn btn-secondary mt-6">Show more proposals</button>}
+    </>
   );
 }

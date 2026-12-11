@@ -63,9 +63,9 @@ export default function GuidePage() {
           </p>
         }
       />
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="og-wrap py-10">
 
-        <div className="mt-2 flex flex-col items-start gap-10 lg:flex-row">
+        <div className="mt-2 flex flex-col gap-10 lg:flex-row lg:items-start">
           <nav aria-label="On this page" className="panel top-24 w-full shrink-0 p-3 lg:sticky lg:w-[240px]">
             <p className="eyebrow mb-2 px-2">On this page</p>
             <ol className="flex flex-wrap gap-1 lg:flex-col">

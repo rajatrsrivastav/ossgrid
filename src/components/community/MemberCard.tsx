@@ -10,7 +10,7 @@ export default function MemberCard({ member }: MemberCardProps) {
   return (
     <Link
       href={`/community/members/${member.slug}`}
-      className="card group flex flex-col p-5 transition-colors duration-200 hover:bg-[var(--bg-card-hover)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+      className="group flex flex-col py-5 transition-colors duration-200 hover:bg-[var(--bg-card-hover)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
     >
       <div className="flex items-center gap-3">
         {member.avatarUrl ? (

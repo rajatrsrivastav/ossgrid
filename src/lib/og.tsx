@@ -6,6 +6,7 @@ interface OgCardProps {
   /** Small line above the title, e.g. the program name. */
   eyebrow: string;
   title: string;
+  summary?: string;
   /** Up to three headline numbers. */
   stats: { value: string; label: string }[];
   /** Optional bars, oldest first, e.g. projects per year. */
@@ -18,7 +19,7 @@ interface OgCardProps {
  * Shared social preview card: graphite background, large title, real numbers and, where
  * available, a bar per year. Rendered at build time with next/og.
  */
-export function ogCard({ eyebrow, title, stats, bars, accent = "#1ac66e" }: OgCardProps) {
+export function ogCard({ eyebrow, title, summary, stats, bars, accent = "#1ac66e" }: OgCardProps) {
   const max = Math.max(1, ...(bars ?? []).map((b) => b.value));
   const size = title.length > 34 ? 64 : title.length > 22 ? 76 : 92;
   return new ImageResponse(
@@ -40,6 +41,7 @@ export function ogCard({ eyebrow, title, stats, bars, accent = "#1ac66e" }: OgCa
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 40 }}>
+          {summary && <div style={{ maxWidth: 880, fontSize: 30, color: "#a3a7b0" }}>{summary}</div>}
           <div style={{ display: "flex", gap: 56 }}>
             {stats.map((s) => (
               <div key={s.label} style={{ display: "flex", flexDirection: "column" }}>

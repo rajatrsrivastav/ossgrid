@@ -1,4 +1,5 @@
 import fs from "fs";
+import { bitcoinOrganizations, bitcoinYear, bitcoinAnnouncement } from "./summer-of-bitcoin";
 import path from "path";
 import type { GsocOrganization, GsocYearFile, Organization } from "./types";
 import { getProgramStats, getCombinedStats } from "./stats";
@@ -35,7 +36,8 @@ export interface ShowcaseOrg extends StagedOrg {
 }
 
 export interface Exhibit {
-  id: "gsoc" | "lfx";
+  id: "gsoc" | "lfx" | "sob";
+  cohortSource?: string;
   name: string;
   runBy: string;
   oneLiner: string;
@@ -103,8 +105,6 @@ function buildEcosystem(gsoc: GsocOrganization[], lfx: Organization[]) {
   return { width: W, height: H, nodes, links: kept, filters };
 }
 
-const nf = new Intl.NumberFormat("en-US");
-
 export function getHomeData() {
   const programStats = getProgramStats();
   const combined = getCombinedStats();
@@ -122,10 +122,10 @@ export function getHomeData() {
   const stageFromGsoc = (o: GsocOrganization): StagedOrg => ({ id: o.slug, name: o.name, href: `/gsoc/${o.slug}`, logoUrl: o.logoUrl, program: "gsoc", projectCount: o.projectCount, years: o.years.length });
   const stageFromLfx = (o: Organization): StagedOrg => ({ id: o.id, name: o.name, href: `/organization/${o.id}`, logoUrl: o.logoUrl, program: "lfx", projectCount: o.projectCount, years: o.years.length });
 
-  // Hero: the largest org from each live program plus the next GSoC org.
+  // Hero samples long-running organizations from the GSoC and LFX archives.
   const staged = [stageFromGsoc(gsocTop[0]), stageFromLfx(lfxTop[0]), stageFromGsoc(gsocTop[1])];
 
-  // Showcase: long-running orgs from both programs, plus the newest GSoC arrival with projects this year.
+  // Showcase: long-running GSoC and LFX organizations, plus a recent GSoC arrival.
   const gsocRecent = (slug: string) => gsocYearFile.projects.filter((p) => p.orgSlug === slug && p.origin === "gsoc").slice(0, 3).map((p) => ({ title: p.title, year: p.year }));
   const lfxRecent = (o: Organization) => o.projects.slice(0, 3).map((p) => ({ title: p.title, year: p.year }));
   const veteran = gsocTop.find((o) => o.years.length === Math.max(...gsoc.map((g) => g.years.length)))!;
@@ -138,9 +138,16 @@ export function getHomeData() {
     ...(newcomer ? [{ ...stageFromGsoc(newcomer), category: newcomer.category, description: newcomer.description, activeYears: newcomer.years, technologies: newcomer.technologies.slice(0, 5), recentProjects: gsocRecent(newcomer.slug), note: `New in ${latestGsocYear}.` }] : []),
   ];
 
-  const facts = (id: "gsoc" | "lfx") => factRows(getProgram(id)!).map((f) => ({ label: f.label, value: f.value, sourceUrl: f.sourceUrl }));
+  const facts = (id: "gsoc" | "lfx" | "summer-of-bitcoin") => factRows(getProgram(id)!).map((f) => ({ label: f.label, value: f.value, sourceUrl: f.sourceUrl }));
   const gsocThisYear = gsoc.filter((o) => o.years.includes(latestGsocYear)).length;
   const gsocNew = gsoc.filter((o) => o.firstYear === latestGsocYear).length;
+  const bitcoinProgram = getProgram("summer-of-bitcoin")!;
+  const bitcoinSteps: ChapterStep[] = [
+    { key: "applications", label: "Applications", value: 3272, unit: "applicants" },
+    { key: "challenge", label: "Challenge round", value: 992, unit: "students reached screening and challenges" },
+    { key: "proposal", label: "Proposal round", value: 295, unit: "students reached proposals" },
+    { key: "selected", label: "Selection", value: 50, unit: "selected contributors" },
+  ];
   const exhibits: Exhibit[] = [
     {
       id: "gsoc", name: getProgram("gsoc")!.name, runBy: getProgram("gsoc")!.runBy, oneLiner: getProgram("gsoc")!.oneLiner, href: "/gsoc", officialUrl: getProgram("gsoc")!.officialUrl, art: "exhibit-gsoc",
@@ -163,6 +170,19 @@ export function getHomeData() {
         { label: "first term", value: lfxStats.yearMin },
       ],
       ctaLabel: "Browse LFX organizations",
+    },
+    {
+      id: "sob", name: bitcoinProgram.name, runBy: bitcoinProgram.runBy,
+      oneLiner: bitcoinProgram.oneLiner, href: bitcoinProgram.dashboardPath!,
+      officialUrl: bitcoinProgram.officialUrl, art: "exhibit-sob", cohortSource: bitcoinAnnouncement,
+      facts: facts("summer-of-bitcoin"),
+      numbers: [
+        { label: `organizations in ${bitcoinYear}`, value: bitcoinOrganizations.length },
+        { label: "published ideas indexed", value: bitcoinOrganizations.reduce((sum, org) => sum + (org.ideas?.length ?? 0), 0) },
+        { label: "developer placements", value: 44 },
+        { label: "designer placements", value: 6 },
+      ],
+      ctaLabel: "Browse SoB organizations",
     },
   ];
 
@@ -194,15 +214,13 @@ export function getHomeData() {
     combined,
     proposals,
     hero: {
-      counts: { gsocOrgs: gsocStats.orgCount, gsocSince: gsocStats.yearMin, lfxOrgs: lfxStats.orgCount, lfxSince: lfxStats.yearMin, projects: combined.projectCount },
       staged,
       lqip: { desktop: readText("art/hero-grid-desktop-lqip.txt"), mobile: readText("art/hero-grid-mobile-lqip.txt"), lightDesktop: readText("art/hero-grid-light-desktop-lqip.txt"), lightMobile: readText("art/hero-grid-light-mobile-lqip.txt") },
     },
-    mission: { orgs: nf.format(combined.orgCount), projects: nf.format(combined.projectCount), since: combined.yearMin },
     exhibits,
     showcase,
     ecosystem,
-    chapters: { gsoc: gsocSteps, lfx: lfxSteps },
+    chapters: { gsoc: gsocSteps, lfx: lfxSteps, sob: bitcoinSteps },
     explore: { insights, topTech },
     programCount: PROGRAMS.length,
     liveCount: livePrograms().length,

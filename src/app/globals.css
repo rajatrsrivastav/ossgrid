@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./inner.css";
 
 /* ============================================================================
    OSSGrid design tokens (DESIGN.md v3)
@@ -403,6 +404,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   max-width: 100%;
 }
 .chip > span { overflow: hidden; text-overflow: ellipsis; }
+.chip-skill { height: auto; min-height: 24px; white-space: normal; overflow-wrap: anywhere; }
 .chip-mono { font-family: var(--font-mono); letter-spacing: 0.01em; }
 .chip-active {
   color: var(--program-color, var(--accent));
@@ -905,6 +907,31 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
   [data-theme="light"] .cine-masthead[data-art="lfx"] { --masthead-art: url("/art/seq/lfx-light/039-960.webp"); }
 }
 
+/* Keep the brightest part of the Bitcoin scene on the right, clear of the title. */
+.cine-masthead[data-art="sob"] {
+  --masthead-art: url("/art/seq/sob-dark/039-960.webp");
+}
+[data-theme="light"] .cine-masthead[data-art="sob"] {
+  --masthead-art: url("/art/seq/sob-light/039-960.webp");
+}
+.cine-masthead[data-art="sob"]::before {
+  inset: 0 max(0px, calc((100% - 1600px) / 2)) 0 auto;
+  width: min(57%, 860px);
+  background: var(--masthead-art) no-repeat center 47% / cover;
+  opacity: 0.74;
+  mask-image: linear-gradient(90deg, transparent, black 28%, black 76%, transparent),
+    linear-gradient(180deg, transparent, black 16%, black 67%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {
+  .cine-masthead[data-art="sob"]::before {
+    inset: 0 0 auto auto;
+    width: min(78%, 580px);
+    height: clamp(15rem, 70vw, 24rem);
+    opacity: 0.34;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Program chapters: pinned scroll-scrub when motion is allowed; still + stacked text otherwise.
    Desktop (≥1280) keeps the three-column overlay. Phones/tablets use a full-bleed sticky scrub
@@ -1009,6 +1036,58 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
   .chapter--live .chapter__facts { transition: opacity 120ms linear, transform 120ms linear; }
 }
 @media (min-width: 1800px) { .chapter__overlay { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr) minmax(0, 28rem); } }
+
+/* Give the Bitcoin film a grid cell of its own throughout the scroll. */
+.chapter--bitcoin .chapter__stage::after { content: none; }
+.chapter--bitcoin .chapter__overlay {
+  grid-template-areas: "film" "copy" "facts";
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(16px, 3vh, 36px);
+  padding-block: clamp(68px, 10vh, 100px) clamp(24px, 5vh, 60px);
+}
+.chapter--bitcoin .chapter__copy { grid-area: copy; min-width: 0; }
+.chapter--bitcoin .chapter__facts--stage { grid-area: facts; min-width: 0; }
+.chapter__bitcoin-film {
+  grid-area: film;
+  position: relative;
+  width: 100%;
+  height: clamp(140px, 36svh, 420px);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent),
+    linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  mask-composite: intersect;
+}
+.chapter--bitcoin .chapter__bitcoin-film .chapter__still {
+  position: absolute; inset: 0; aspect-ratio: auto;
+}
+.chapter--bitcoin.chapter--live .chapter__stage { align-items: center; }
+@media (min-width: 760px) {
+  .chapter--bitcoin .chapter__overlay {
+    grid-template-areas: "copy film" "facts facts";
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+  }
+  .chapter__bitcoin-film { height: auto; aspect-ratio: 1; max-height: min(61svh, 640px); }
+}
+@media (min-width: 760px) and (max-width: 1279px) {
+  .chapter--bitcoin.chapter--live .chapter__facts--stage { display: none; }
+  .chapter--bitcoin.chapter--live .chapter__facts--after { display: block; padding-block: 3rem; }
+}
+@media (min-width: 1280px) {
+  .chapter--bitcoin .chapter__overlay {
+    grid-template-areas: "copy film facts";
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 36px);
+  }
+  .chapter--bitcoin .cine-facts > div { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .chapter--bitcoin .cine-h2 { font-size: clamp(3.25rem, 4.8vw, 5rem); }
+}
+@media (max-height: 650px) {
+  .chapter--bitcoin.chapter--live .chapter__stage { height: auto; min-height: 100svh; overflow: visible; }
+  .chapter--bitcoin .chapter__overlay { padding-block: 4.5rem 1.5rem; }
+}
+
 
 /* Chips: technology shortcuts and filters. */
 .cine-chip {

@@ -76,8 +76,14 @@ export default function OrgSectionNav({ projectCount, mentorCount }: OrgSectionN
   }, [tabs]);
 
   useEffect(() => {
-    const btn = scrollContainerRef.current?.querySelector<HTMLElement>(`[data-section-id="${activeSection}"]`);
-    btn?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const strip = scrollContainerRef.current;
+    const tab = strip?.querySelector<HTMLElement>(`[data-section-id="${activeSection}"]`);
+    if (!strip || !tab) return;
+    const bounds = strip.getBoundingClientRect();
+    const active = tab.getBoundingClientRect();
+    // Reveal a tab inside its strip without moving the reader down the page.
+    if (active.left < bounds.left) strip.scrollLeft += active.left - bounds.left;
+    else if (active.right > bounds.right) strip.scrollLeft += active.right - bounds.right;
   }, [activeSection]);
 
   useEffect(() => {
@@ -89,8 +95,8 @@ export default function OrgSectionNav({ projectCount, mentorCount }: OrgSectionN
   }, [tabs]);
 
   return (
-    <nav aria-label="Sections" className="sticky top-16 z-30 w-full border-b border-[var(--border)] bg-[var(--bg-base)]/85 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Sections" className="sticky top-16 z-30 w-full border-b border-[var(--border)] bg-[var(--bg-base)]">
+      <div className="og-wrap">
         <div ref={scrollContainerRef} className="scrollbar-none -mx-1 flex items-center gap-1 overflow-x-auto px-1 py-2">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -103,9 +109,9 @@ export default function OrgSectionNav({ projectCount, mentorCount }: OrgSectionN
                 onClick={(e) => { e.preventDefault(); scrollToSection(tab.id); }}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3 text-xs font-medium transition-colors",
+                  "flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap border-b px-3 text-xs font-medium transition-colors",
                   isActive
-                    ? "border-[var(--accent-ring)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    ? "border-[var(--og-fg)] text-[var(--og-fg)]"
                     : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
                 )}
               >

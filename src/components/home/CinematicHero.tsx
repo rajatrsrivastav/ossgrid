@@ -7,25 +7,13 @@ import { useTheme } from "next-themes";
 import type { StagedOrg } from "@/lib/home-data";
 import { getProgram } from "@/data/programs";
 
-export interface HeroCounts {
-  gsocOrgs: number;
-  gsocSince: number;
-  lfxOrgs: number;
-  lfxSince: number;
-  projects: number;
-}
-
 interface CinematicHeroProps {
-  counts: HeroCounts;
-  /** The mission statement that rises over the city as the hero scrolls. */
-  mission: { orgs: string; projects: string; since: number };
   /** Real organizations staged in the scene, already ordered. */
   staged: StagedOrg[];
   /** Blurred inline placeholders shown until the artwork loads. */
   lqip: { desktop: string; mobile: string; lightDesktop: string; lightMobile: string };
 }
 
-const nf = new Intl.NumberFormat("en-US");
 const FRAMES = { desktop: 48, mobile: 32 } as const;
 /** Share of the sequence the intro plays on load, before any scrolling. */
 const INTRO = 0.1;
@@ -42,7 +30,7 @@ const smooth = (a: number, b: number, x: number) => {
  * contributions light up from near to far (pre-rendered frames on a canvas). The headline lifts
  * away and the mission statement rises over the city, word by word. With reduced motion it is the still poster, which is frame 0.
  */
-export default function CinematicHero({ counts, staged, lqip, mission }: CinematicHeroProps) {
+export default function CinematicHero({ staged, lqip }: CinematicHeroProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -192,7 +180,6 @@ export default function CinematicHero({ counts, staged, lqip, mission }: Cinemat
     };
   }, [live, theme]);
 
-  const total = counts.gsocOrgs + counts.lfxOrgs;
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="hero" data-live={live}>
@@ -220,18 +207,18 @@ export default function CinematicHero({ counts, staged, lqip, mission }: Cinemat
           <div className="hero__content relative mx-auto flex w-full max-w-[1320px] flex-1 flex-col items-center px-5 pt-28 text-center sm:px-8 md:pt-40 lg:pt-[24vh]">
             <div className="cine-scrim flex flex-col items-center">
               <h1 id="hero-title" className="font-display cine-title">
-                <span className="line">find your place</span>
-                <span className="line">in open source.</span>
+                <span className="line">for open source.</span>
+                <span className="line">by open source.</span>
               </h1>
 
               <p className="font-ui cine-in-1 mt-7 max-w-[31rem] text-base leading-relaxed text-[var(--cine-fg)] md:text-[1.15rem] md:leading-[1.65]">
-                {nf.format(total)} organizations and {nf.format(counts.projects)} projects from Google Summer of Code and LFX Mentorship, since {Math.min(counts.gsocSince, counts.lfxSince)}.
+                Discover projects, find ways to contribute, and meet the people building open source.
               </p>
             </div>
 
             <div className="cine-in-2 mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <Link href="/#programs" className="cine-btn cine-btn--solid">Explore programs</Link>
-              <Link href="/#explore" className="cine-btn cine-btn--line">Discover organizations</Link>
+              <Link href="/#explore" className="cine-btn cine-btn--solid">Discover organizations</Link>
+              <Link href="/community" className="cine-btn cine-btn--line">Explore the community</Link>
             </div>
 
             {/* Staged explorer: three real organizations from the index, sitting in the scene. */}
@@ -264,7 +251,7 @@ export default function CinematicHero({ counts, staged, lqip, mission }: Cinemat
           </div>
 
           {/* Mid-scroll: the mission rises over the city. With reduced motion it is a normal section below. */}
-          {live && <MissionBlock {...mission} live />}
+          {live && <MissionBlock live />}
 
           {live && (
             <div className="hero__cue font-ui" aria-hidden="true">
@@ -275,14 +262,14 @@ export default function CinematicHero({ counts, staged, lqip, mission }: Cinemat
           {live && <div className="hero__progress" aria-hidden="true" />}
         </div>
       </div>
-      {!live && <MissionBlock {...mission} live={false} />}
+      {!live && <MissionBlock live={false} />}
     </section>
   );
 }
 
 /** Text-led statement. In the live hero each word brightens with scroll (--hero-words). */
-function MissionBlock({ orgs, projects, since, live }: CinematicHeroProps["mission"] & { live: boolean }) {
-  const story = `Every project here was proposed in public, mentored in public and merged in public. OSSGrid keeps ${orgs} organizations and ${projects} projects since ${since} in one place, so you can see who keeps coming back, what they built and where you could start.`;
+function MissionBlock({ live }: { live: boolean }) {
+  const story = "Find an issue worth fixing, meet other contributors at an event, or learn from a project that has been there before. OSSGrid is built by contributors who share what they learn and make it easier for the next person to get involved.";
   const words = story.split(" ");
   return (
     <div id="mission" role="region" aria-labelledby="mission-title" className={live ? "hero__mission" : "cine cine-section"}>
@@ -299,7 +286,7 @@ function MissionBlock({ orgs, projects, since, live }: CinematicHeroProps["missi
             ))}
           </p>
           <p className="font-ui">
-            <Link href="/guide" className="cine-link text-base">Read how people actually get selected</Link>
+            <Link href="/#get-involved" className="cine-link text-base">Find your next step</Link>
           </p>
         </div>
       </div>

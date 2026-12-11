@@ -10,7 +10,7 @@ interface ShowcaseProps {
   span: number[];
 }
 
-/** Long-running organizations from both programs, as editorial tiles with real history. */
+/** Featured organizations from the GSoC and LFX archives. */
 export default function Showcase({ orgs, span }: ShowcaseProps) {
   return (
         <ul className="cine-showcase font-ui" aria-label="Organizations that keep coming back">

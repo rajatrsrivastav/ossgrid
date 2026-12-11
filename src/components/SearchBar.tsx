@@ -21,9 +21,10 @@ export default function SearchBar({
   ariaLabel = "Search organizations, projects, technologies and mentors",
 }: SearchBarProps) {
   return (
-    <div className={cn("field w-full", compact && "field-sm")} role="search">
+    <div className={cn("field w-full", compact && "min-h-11")} role="search">
       <Search size={15} className="shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
       <input
+        className="max-lg:text-[16px]!"
         type="search"
         inputMode="search"
         placeholder={placeholder}

@@ -1,11 +1,10 @@
 "use client";
 
-import GitHubRepoActions from "./GitHubRepoActions";
 import ActivityStrip from "./ActivityStrip";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import OrganizationLogo from "./OrganizationLogo";
+import { ArrowUpRight } from "lucide-react";
 import type { ExplorerOrg } from "@/lib/explorer/types";
 import { truncate, sanitizeDescription, cn } from "@/lib/utils";
 
@@ -22,13 +21,6 @@ interface OrganizationCardProps {
   isSelected?: boolean;
 }
 
-function getInitials(name: string): string {
-  const clean = name.replace(/[^a-zA-Z0-9\s]/g, "").trim();
-  const words = clean.split(/\s+/);
-  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-  return clean.slice(0, 2).toUpperCase() || name.slice(0, 1).toUpperCase();
-}
-
 const NOISE = ["understanding", "familiarity", "experience", "knowledge", "ability", "optional", "concepts", "basic", "e2e", "pipelines", "http", ".md"];
 
 function getListingTechnologies(technologies: string[], maxCount: number) {
@@ -43,9 +35,6 @@ function getListingTechnologies(technologies: string[], maxCount: number) {
 }
 
 export default function OrganizationCard({ org, years, accentVar = "--program-lfx", Root = "article" as unknown as NonNullable<OrganizationCardProps["Root"]>, unit = "project", isSelected = false }: OrganizationCardProps) {
-  const [imgError, setImgError] = useState(false);
-  const showFallback = !org.logoUrl || imgError;
-
   const { visible: visibleTech, extraCount } = useMemo(() => getListingTechnologies(org.technologies, 3), [org.technologies]);
 
   const plotYears = useMemo(() => {
@@ -59,7 +48,7 @@ export default function OrganizationCard({ org, years, accentVar = "--program-lf
     plotYears.forEach((y) => (counts[y] = org.yearlyCounts[y] || 0));
     return counts;
   }, [org.yearlyCounts, plotYears]);
-  const yearSpan = org.years.length ? `${Math.min(...org.years)}–${Math.max(...org.years)}` : "";
+  const yearSpan = org.years.length === 1 ? String(org.years[0]) : org.years.length ? `${Math.min(...org.years)}–${Math.max(...org.years)}` : "";
 
   const description = truncate(sanitizeDescription(org.description, org.name), 140);
   const plural = `${unit}s`;
@@ -75,28 +64,12 @@ export default function OrganizationCard({ org, years, accentVar = "--program-lf
     <>
       {/* Identity */}
       <div className="flex items-center gap-3">
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-control)] border border-[var(--border)] bg-white"
-          aria-hidden="true"
-        >
-          {showFallback ? (
-            <span className="num text-xs font-semibold text-[#1a1917]">{getInitials(org.name)}</span>
-          ) : (
-            <Image
-              src={org.logoUrl}
-              alt=""
-              width={40}
-              height={40}
-              className="h-full w-full object-contain p-1.5"
-              onError={() => setImgError(true)}
-              unoptimized
-            />
-          )}
-        </div>
+        <OrganizationLogo name={org.name} src={org.logoUrl} />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-base font-semibold leading-tight text-[var(--text-primary)]">
             <Link
               href={org.href}
+              prefetch={false}
               className="after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none"
             >
               {org.name}
@@ -127,35 +100,27 @@ export default function OrganizationCard({ org, years, accentVar = "--program-lf
       </ul>
 
       {/* Activity strip: projects per year, interactive. */}
-      <ActivityStrip years={plotYears} counts={yearlyCounts} total={org.projectCount} activeYears={org.years.length} unit={unit} />
+      {org.showCount !== false && plotYears.length > 1 && <ActivityStrip years={plotYears} counts={yearlyCounts} total={org.projectCount} activeYears={org.years.length} unit={unit} />}
 
-      {/* Footer */}
-      <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
-        <span className="num text-[var(--text-secondary)]">
-          <strong className="font-semibold text-[var(--text-primary)]">{org.projectCount}</strong>{" "}
-          {org.projectCount === 1 ? unit : plural}
-          <span className="text-[var(--text-muted)]"> · {org.years.length} {org.years.length === 1 ? "year" : "years"}</span>
-        </span>
-        <span className="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]">
-          View details <ArrowUpRight size={13} aria-hidden="true" />
-        </span>
+      <div className="mt-auto pt-4">
+        {/* Footer */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs">
+          <span className="text-[var(--text-secondary)]">
+            {org.showCount !== false && (
+              <>
+                <strong className="font-semibold text-[var(--text-primary)]">{org.projectCount}</strong>{" "}
+                {org.projectCount === 1 ? unit : plural}{plotYears.length > 1 && " · "}
+              </>
+            )}
+            {plotYears.length > 1 && <span className="text-[var(--text-muted)]">{org.years.length} {org.years.length === 1 ? "year" : "years"}</span>}
+          </span>
+          <span className="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]">
+            View details <ArrowUpRight size={13} aria-hidden="true" />
+          </span>
+        </div>
+
+
       </div>
-
-      {org.repositoryUrl && <div className="mt-3"><GitHubRepoActions url={org.repositoryUrl} compact /></div>}
-
-      {/* Outbound links sit above the stretched card link so they stay clickable. */}
-      {org.links && org.links.length > 0 && (
-        <ul className="relative z-10 mt-3 flex flex-wrap gap-1.5" aria-label="Links">
-          {org.links.map((l) => (
-            <li key={`${l.label}-${l.href}`}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" className="chip h-7 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">
-                <span>{l.label}</span>
-                <ExternalLink size={11} className="text-[var(--text-muted)]" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </>
   );
 

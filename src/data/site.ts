@@ -1,5 +1,9 @@
 import { livePrograms, type Program } from "./programs";
 
+export const siteTagline = "For open source. By open source.";
+export const siteTitle = `OSSGrid | ${siteTagline}`;
+export const siteDescription = "A community-built home for open-source projects, contributor guides, events, and mentorship opportunities.";
+
 /** Tool pages that are not programs. `enabled` flips when the route ships. */
 export interface ToolPage { id: "proposals" | "guide"; label: string; href: string; verb: string; enabled: boolean }
 
