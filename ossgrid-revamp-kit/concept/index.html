@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSSGrid inner-page concept: Summer of Bitcoin directory + org detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,760&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied 1:1 from the live landing page `.cine` scope (ossgrid.tech) */
+:root{
+  --cine-shade:5 5 6; --cine-ink:245 243 239;
+  --bg:#050506; --raised:#121315; --fg:#f5f3ef; --fg-2:#c9c7c2; --fg-3:#8f8e94;
+  --line:rgb(var(--cine-ink)/.16); --line-strong:rgb(var(--cine-ink)/.34); --line-soft:rgb(var(--cine-ink)/.08);
+  --hover:rgb(var(--cine-ink)/.06); --accent:#1ac66e; --program:#fb923c; /* --program-sob */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:'Newsreader',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1600px;margin-inline:auto;padding-inline:clamp(20px,4.5vw,80px)}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif)}
+.muted{color:var(--fg-3)} .soft{color:var(--fg-2)}
+.link{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:6px}
+
+/* ---------- Nav: identical to landing ---------- */
+.nav{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;border-bottom:1px solid var(--line-soft);background:rgb(var(--cine-shade)/.72);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:28px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.logo i{width:26px;height:26px;background:var(--fg);border-radius:3px;display:grid;place-items:center}
+.logo i b{width:10px;height:10px;background:var(--bg);border-radius:1px;box-shadow:0 0 0 2px var(--fg) inset}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--fg-2)}
+.navlinks a.on{color:var(--fg)}
+.navlinks a.on::after{content:"";display:block;height:1px;background:var(--fg);margin-top:4px}
+.nav .sp{flex:1}
+.kbar{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:2px;color:var(--fg-3);font-size:13px;width:240px}
+.kbar span{flex:1}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:2px;padding:1px 5px;color:var(--fg-2)}
+.btn{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:2px;font-weight:600;font-size:14px;letter-spacing:.01em}
+.btn--solid{background:var(--fg);color:var(--bg)}
+.btn--line{border:1px solid var(--line-strong);color:var(--fg);background:rgb(var(--cine-shade)/.35)}
+.btn--lg{height:52px;padding:0 26px;font-size:15px}
+
+/* ---------- Masthead ---------- */
+.mast{position:relative;isolation:isolate;border-bottom:1px solid var(--line);padding:64px 0 56px;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:
+   radial-gradient(60% 90% at 78% 70%, rgb(251 146 60/.22), transparent 60%),
+   radial-gradient(30% 40% at 82% 85%, rgb(251 146 60/.25), transparent 70%)}
+.stones{position:absolute;z-index:-1;right:2.5%;bottom:0;display:flex;align-items:flex-end;gap:12px;height:72%;opacity:.8}
+.stones i{width:64px;background:linear-gradient(180deg,#1a1512,#0b0a09);border:1px solid rgb(var(--cine-ink)/.06);border-bottom:0;box-shadow:inset 0 1px 0 rgb(251 146 60/.35)}
+.stones i.lit{background:linear-gradient(180deg,#3a2210,#120b06);box-shadow:inset 0 1px 0 rgb(251 146 60/.9),0 0 60px rgb(251 146 60/.25)}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(var(--cine-shade)/.97) 0%,rgb(var(--cine-shade)/.75) 45%,rgb(var(--cine-shade)/.15) 100%),linear-gradient(to top,rgb(var(--cine-shade)/1),transparent 35%)}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--fg-3);display:flex;gap:10px;letter-spacing:.02em}
+.crumb b{font-weight:400;color:var(--fg-2)}
+.eyebrow{font-size:13px;color:var(--fg-2);margin-top:34px;display:flex;align-items:center;gap:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--program);box-shadow:0 0 12px var(--program)}
+.title{font-family:var(--serif);font-weight:760;letter-spacing:-.026em;line-height:.96;font-size:104px;margin-top:14px;text-wrap:balance}
+.mastgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:end}
+.lede{color:var(--fg-2);max-width:36rem;font-size:18px;line-height:1.7;margin-top:22px}
+.cta{display:flex;gap:12px;margin-top:30px;align-items:center}
+.cta .tl{margin-left:12px;font-size:14px}
+.numbers{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px}
+.numbers dd{font-family:var(--serif);font-weight:700;font-size:46px;letter-spacing:-.02em;line-height:1}
+.numbers dt{color:var(--fg-2);font-size:14px;margin-top:6px}
+.facts{position:relative;margin-top:26px;background:rgb(var(--cine-shade)/.55);backdrop-filter:blur(2px);border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:9rem 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--fg-2)} .facts dd a{color:var(--fg-3)}
+.years{display:flex;gap:4px;align-items:center}
+.years i{width:14px;height:14px;border-radius:2px;background:rgb(var(--cine-ink)/.08)}
+.years i.on{background:var(--program)}
+
+/* ---------- Applicant brief (one hairline strip, not an accordion wall) ---------- */
+.brief{border-bottom:1px solid var(--line)}
+.brief .wrap{display:grid;grid-template-columns:200px repeat(4,1fr) auto;align-items:stretch}
+.brief .lab{padding:22px 0;display:flex;flex-direction:column;justify-content:center}
+.brief .lab b{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.brief .step{padding:22px 24px;border-left:1px solid var(--line-soft)}
+.brief .step span{font-family:var(--mono);font-size:12px;color:var(--program)}
+.brief .step p{font-size:14px;color:var(--fg-2);margin-top:4px;line-height:1.5}
+.brief .step p b{color:var(--fg);font-weight:600}
+.brief .more{display:flex;align-items:center;padding-left:24px;border-left:1px solid var(--line-soft);font-size:14px}
+
+/* ---------- Directory ---------- */
+.dir{padding:44px 0 72px}
+.dirhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+.h2{font-family:var(--serif);font-weight:720;letter-spacing:-.024em;line-height:.98;font-size:56px}
+.dirhead p{color:var(--fg-2);max-width:30rem;font-size:15px}
+.toolbar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.search{display:flex;align-items:center;gap:10px;height:38px;width:300px;padding:0 10px 0 12px;border:1px solid var(--line-strong);border-radius:2px;color:var(--fg-3);font-size:14px}
+.search span{flex:1}
+.chips{display:flex;gap:8px}
+.chip{min-height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border:1px solid var(--line-strong);border-radius:999px;font-size:14px;font-weight:500}
+.chip small{font-family:var(--mono);font-size:11px;color:var(--fg-3)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip.on small{color:#55524d}
+.toolbar .sp{flex:1}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:2px;height:34px}
+.seg a{display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--fg-3)}
+.seg a.on{background:rgb(var(--cine-ink)/.1);color:var(--fg)}
+.sort{font-size:13px;color:var(--fg-3)} .sort b{color:var(--fg);font-weight:600}
+.active{display:flex;gap:10px;align-items:center;padding:12px 0;font-size:13px;color:var(--fg-3);border-bottom:1px solid var(--line-soft)}
+.tag{font-family:var(--mono);font-size:12px;color:var(--fg);border:1px solid var(--line);padding:2px 8px;border-radius:2px}
+.tag em{font-style:normal;color:var(--fg-3);margin-left:6px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;margin-top:6px}
+.thead,.row{display:grid;grid-template-columns:44px minmax(0,1fr) 170px 120px 64px 20px;gap:18px;align-items:center}
+.thead{padding:12px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);border-bottom:1px solid var(--line)}
+.row{padding:16px 14px;border-bottom:1px solid var(--line-soft);position:relative;transition:background .18s var(--ease)}
+.row.sel{background:var(--hover)}
+.row.sel::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--program)}
+.mono-logo{width:44px;height:44px;border-radius:3px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:500;background:#f5f3ef;color:#050506}
+.mono-logo.d{background:var(--raised);color:var(--fg);border:1px solid var(--line)}
+.oname{font-family:var(--serif);font-weight:700;font-size:23px;letter-spacing:-.015em;line-height:1.05;display:flex;align-items:center;gap:10px}
+.new{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--accent);border:1px solid rgb(26 198 110/.4);border-radius:999px;padding:1px 8px}
+.odesc{color:var(--fg-2);font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otech{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-top:5px}
+.otech b{font-weight:400;color:var(--fg-2)}
+.track{font-size:13px;color:var(--fg-2)}
+.pc{font-family:var(--serif);font-weight:700;font-size:28px;text-align:right;line-height:1}
+.pc small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;color:var(--fg-3);margin-top:3px}
+.arrow{color:var(--fg-3);font-size:16px}
+.foot{display:flex;justify-content:space-between;padding:16px 14px;font-size:13px;color:var(--fg-3)}
+
+/* Preview panel (org detail peek) */
+.peek{position:sticky;top:140px;align-self:start;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,var(--raised),var(--bg));overflow:hidden}
+.peek::before{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,rgb(251 146 60/.8),transparent)}
+.peek .ph{padding:22px 24px 18px;border-bottom:1px solid var(--line-soft)}
+.peek .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--fg-3);letter-spacing:.05em;text-transform:uppercase}
+.peek h3{font-family:var(--serif);font-weight:760;font-size:48px;letter-spacing:-.025em;line-height:1;margin-top:14px}
+.peek .ph p{color:var(--fg-2);font-size:14px;margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-soft)}
+.strip div{padding:14px 24px;border-left:1px solid var(--line-soft)}
+.strip div:first-child{border-left:0}
+.strip dd{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1}
+.strip dt{font-size:12px;color:var(--fg-3);margin-top:4px}
+.sec{padding:16px 24px;border-bottom:1px solid var(--line-soft)}
+.sec h4{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px;display:flex;justify-content:space-between}
+.idea{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:14px}
+.idea:first-of-type{border-top:0}
+.idea span{font-family:var(--mono);font-size:12px;color:var(--fg-3);padding-top:2px}
+.idea em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--fg-3);padding-top:3px}
+.peek .acts{display:flex;gap:10px;padding:16px 24px}
+.peek .acts .btn{height:40px;flex:1;justify-content:center}
+
+/* ---------- Org detail page band ---------- */
+.band{border-top:1px solid var(--line);padding:72px 0 88px;position:relative}
+.bandlabel{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.bandlabel::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.ohead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.ohead .title{font-size:120px;margin-top:10px}
+.otabs{display:flex;gap:30px;border-bottom:1px solid var(--line);font-size:14px;color:var(--fg-3)}
+.otabs a{padding:16px 0}
+.otabs a.on{color:var(--fg);box-shadow:inset 0 -1px 0 var(--fg)}
+.otabs a small{font-family:var(--mono);font-size:11px;margin-left:6px}
+.ogrid{display:grid;grid-template-columns:240px minmax(0,1fr) 340px;gap:48px;margin-top:40px}
+.toc{position:sticky;top:90px;align-self:start;font-size:14px}
+.toc a{display:flex;gap:12px;padding:7px 0;color:var(--fg-3);border-left:1px solid var(--line-soft);padding-left:14px}
+.toc a.on{color:var(--fg);border-left-color:var(--fg)}
+.toc a span{font-family:var(--mono);font-size:11px;padding-top:3px}
+.yr{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.yr b{font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:-.02em}
+.yr span{font-family:var(--mono);font-size:12px;color:var(--fg-3)}
+.proj{display:grid;grid-template-columns:40px minmax(0,1fr) 150px;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.proj .n{font-family:var(--mono);font-size:12px;color:var(--fg-3);padding-top:5px}
+.proj h5{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.012em;line-height:1.15}
+.proj p{color:var(--fg-2);font-size:14px;margin-top:6px;max-width:58ch}
+.proj .meta{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-top:8px}
+.proj .r{text-align:right;font-size:13px;color:var(--fg-2)}
+.proj .r div{margin-top:6px}
+.side .blk{border-top:1px solid var(--line);padding:16px 0 22px}
+.side h6{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px}
+.bars i{flex:1;background:rgb(var(--cine-ink)/.12);border-radius:1px}
+.bars i.on{background:var(--program)}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--fg-3);margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr auto;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.kv span{color:var(--fg-2)}
+.techlist{font-family:var(--mono);font-size:12.5px;color:var(--fg-2);line-height:2}
+.caption{font-family:var(--mono);font-size:11px;color:var(--fg-3);text-align:center;padding:26px 0 40px;border-top:1px solid var(--line-soft)}
+.mastgrid>div:last-child{position:relative}.mastgrid>div:last-child::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgb(var(--cine-shade)/.7),transparent)}
+.band::before{content:"";position:absolute;inset:0 0 auto 0;height:520px;z-index:-1;background:radial-gradient(40% 70% at 85% 30%,rgb(251 146 60/.10),transparent 70%)}.band{isolation:isolate}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><i><b></b></i>OSSGrid</a>
+  <nav class="navlinks"><a class="on">Programs</a><a>GSoC</a><a>LFX</a><a>Proposals</a><a>Playbook</a><a>FAQ</a><a>Community</a><a>Events</a></nav>
+  <div class="sp"></div>
+  <div class="kbar">⌕ <span>Search orgs, tech, ideas</span><kbd>⌘K</kbd></div>
+  <span class="muted" style="font-size:14px">☼</span><span class="muted" style="font-size:14px">𝕏</span>
+  <a class="btn btn--line">Explore programs</a>
+</div></header>
+
+<!-- MASTHEAD -->
+<section class="mast">
+  <div class="stones"><i style="height:34%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:70%"></i><i class="lit" style="height:86%"></i></div>
+  <div class="wrap">
+    <div class="crumb"><span>Home</span>/<span>Programs</span>/<b>Summer of Bitcoin</b></div>
+    <div class="mastgrid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Run by Summer of Bitcoin · 2026 cohort announced</div>
+        <h1 class="title">Summer of<br>Bitcoin.</h1>
+        <p class="lede">A summer program that pays university students to write Bitcoin open-source code and design. Every organization and project idea, indexed from the official site.</p>
+        <div class="cta">
+          <a class="btn btn--solid btn--lg">Browse organizations ↓</a>
+          <a class="btn btn--line btn--lg">Student guide</a>
+          <a class="link tl">Past cohorts</a>
+        </div>
+      </div>
+      <div>
+        <dl class="numbers">
+          <div><dd>26</dd><dt>participating organizations</dt></div>
+          <div><dd>50</dd><dt>selected contributors</dt></div>
+        </dl>
+        <dl class="facts">
+          <div><dt>Who can apply</dt><dd>University students, worldwide</dd></div>
+          <div><dt>Stipend · length</dt><dd>See official site <a class="link">source</a></dd></div>
+          <div><dt>Cohorts</dt><dd class="years"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span class="mono muted" style="font-size:11px;margin-left:8px">2021 → 2026</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICANT BRIEF -->
+<section class="brief"><div class="wrap">
+  <div class="lab"><span class="mono muted" style="font-size:11px;letter-spacing:.06em">APPLICANT BRIEF</span><b>Four steps.</b></div>
+  <div class="step"><span>01</span><p><b>Pick one org</b> that matches the code you already write.</p></div>
+  <div class="step"><span>02</span><p><b>Solve the skill test</b> before the proposal window opens.</p></div>
+  <div class="step"><span>03</span><p><b>Read last year's ideas</b> and land one small PR.</p></div>
+  <div class="step"><span>04</span><p><b>Write the proposal</b> with a week-by-week plan.</p></div>
+  <a class="more link">Full guide →</a>
+</div></section>
+
+<!-- DIRECTORY -->
+<section class="dir"><div class="wrap">
+  <div class="dirhead">
+    <h2 class="h2">26 organizations.</h2>
+    <p>Sorted by how many ideas they posted this year. Click a row to preview, press <kbd>Enter</kbd> to open the full page.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">⌕ <span>Filter organizations or tech…</span><kbd>/</kbd></div>
+    <div class="chips">
+      <a class="chip on">All <small>26</small></a>
+      <a class="chip">Protocol <small>9</small></a>
+      <a class="chip">Wallets <small>6</small></a>
+      <a class="chip">Lightning <small>5</small></a>
+      <a class="chip">Infra <small>4</small></a>
+      <a class="chip">Design <small>2</small></a>
+    </div>
+    <div class="sp"></div>
+    <span class="sort">Sort <b>Most ideas ▾</b></span>
+    <div class="seg"><a class="on">Rows</a><a>Grid</a></div>
+    <a class="btn btn--line" style="height:34px;font-size:13px">Filters · 1</a>
+  </div>
+  <div class="active"><span>Showing 8 of 26</span><span class="tag">Rust<em>×</em></span><a class="link" style="font-size:13px">Clear</a></div>
+
+  <div class="split">
+    <div>
+      <div class="thead"><span></span><span>Organization</span><span>Track</span><span>Cohorts</span><span style="text-align:right">Ideas</span><span></span></div>
+
+      <div class="row sel"><span class="mono-logo">BDK</span>
+        <div><div class="oname">BDK</div><div class="odesc">Rust libraries for building cross-platform Bitcoin wallets</div><div class="otech"><b>Rust</b> · Kotlin · Swift · Python</div></div>
+        <span class="track">Wallets</span><span class="years"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">4<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo">LDK</span>
+        <div><div class="oname">LDK</div><div class="odesc">Lightning Development Kit, a flexible Lightning implementation</div><div class="otech"><b>Rust</b> · C · Lightning</div></div>
+        <span class="track">Lightning</span><span class="years"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">3<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo d">BC</span>
+        <div><div class="oname">Bitcoin Core</div><div class="odesc">Reference implementation of the Bitcoin protocol</div><div class="otech">C++ · Python · <b>Rust</b> (kernel bindings)</div></div>
+        <span class="track">Protocol</span><span class="years"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">3<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo">FL</span>
+        <div><div class="oname">Floresta <span class="new">NEW</span></div><div class="odesc">Lightweight Utreexo-powered Bitcoin full node</div><div class="otech"><b>Rust</b> · Utreexo · P2P</div></div>
+        <span class="track">Protocol</span><span class="years"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span>
+        <span class="pc">2<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo d">SV2</span>
+        <div><div class="oname">Stratum V2</div><div class="odesc">Reference implementation of the next-gen mining protocol</div><div class="otech"><b>Rust</b> · Networking · Mining</div></div>
+        <span class="track">Infra</span><span class="years"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">2<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo">FM</span>
+        <div><div class="oname">Fedimint</div><div class="odesc">Federated Chaumian e-cash on Bitcoin and Lightning</div><div class="otech"><b>Rust</b> · TypeScript · Lightning</div></div>
+        <span class="track">Lightning</span><span class="years"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">2<small>ideas</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo d">as</span>
+        <div><div class="oname">asmap</div><div class="odesc">ASN-based peer bucketing data for Bitcoin nodes</div><div class="otech">Python · <b>Rust</b> · BGP data</div></div>
+        <span class="track">Protocol</span><span class="years"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">1<small>idea</small></span><span class="arrow">→</span></div>
+
+      <div class="row"><span class="mono-logo">RB</span>
+        <div><div class="oname">rust-bitcoin</div><div class="odesc">Rust library for Bitcoin data structures and scripts</div><div class="otech"><b>Rust</b> · Miniscript</div></div>
+        <span class="track">Protocol</span><span class="years"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="pc">1<small>idea</small></span><span class="arrow">→</span></div>
+
+      <div class="foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close preview</span><a class="link">Show all 26</a></div>
+    </div>
+
+    <!-- PREVIEW -->
+    <aside class="peek">
+      <div class="ph">
+        <div class="top"><span>Preview</span><span>Wallets · 6 cohorts</span></div>
+        <h3>BDK.</h3>
+        <p>Rust libraries for building cross-platform Bitcoin wallets.</p>
+      </div>
+      <dl class="strip">
+        <div><dd>4</dd><dt>ideas in 2026</dt></div>
+        <div><dd>6</dd><dt>cohorts</dt></div>
+        <div><dd>3</dd><dt>mentors</dt></div>
+      </dl>
+      <div class="sec">
+        <h4><span>2026 ideas</span><span>difficulty</span></h4>
+        <div class="idea"><span>01</span><b style="font-weight:500">Compact block filter sync for bdk_wallet</b><em>hard</em></div>
+        <div class="idea"><span>02</span><b style="font-weight:500">Silent payments receive support</b><em>hard</em></div>
+        <div class="idea"><span>03</span><b style="font-weight:500">Kotlin + Swift bindings test harness</b><em>medium</em></div>
+        <div class="idea"><span>04</span><b style="font-weight:500">Example wallet CLI and docs refresh</b><em>easy</em></div>
+      </div>
+      <div class="sec"><h4><span>Stack</span></h4><div class="techlist">Rust · Kotlin · Swift · Python · Esplora · Electrum</div></div>
+      <div class="acts"><a class="btn btn--solid">Open BDK →</a><a class="btn btn--line">Ideas list ↗</a></div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ORG DETAIL PAGE -->
+<section class="band"><div class="wrap">
+  <div class="bandlabel">Org detail page · /programs/summer-of-bitcoin/bdk</div>
+  <div class="ohead">
+    <div>
+      <div class="crumb"><span>Summer of Bitcoin</span>/<span>Organizations</span>/<b>BDK</b></div>
+      <h2 class="title">BDK.</h2>
+      <p class="lede" style="margin-top:14px">Rust libraries for building cross-platform Bitcoin wallets. Mentors review fast and most ideas build on last year's work.</p>
+      <div class="cta"><a class="btn btn--solid btn--lg">Read the ideas list ↗</a><a class="btn btn--line btn--lg">GitHub</a><a class="link tl">Chat on Discord</a></div>
+    </div>
+    <div>
+      <dl class="numbers">
+        <div><dd>19</dd><dt>projects since 2021</dt></div>
+        <div><dd>6</dd><dt>cohorts in a row</dt></div>
+      </dl>
+      <dl class="facts">
+        <div><dt>Track</dt><dd>Wallets</dd></div>
+        <div><dt>Language</dt><dd>Rust, with Kotlin and Swift bindings</dd></div>
+        <div><dt>Last checked</dt><dd class="mono" style="font-size:13px">2026-12-01 <a class="link">source</a></dd></div>
+      </dl>
+    </div>
+  </div>
+  <nav class="otabs"><a class="on">Projects<small>19</small></a><a>Ideas 2026<small>4</small></a><a>Mentors<small>3</small></a><a>Proposals<small>2</small></a></nav>
+
+  <div class="ogrid">
+    <nav class="toc">
+      <a class="on"><span>26</span>2026 · 4 projects</a>
+      <a><span>25</span>2025 · 4 projects</a>
+      <a><span>24</span>2024 · 3 projects</a>
+      <a><span>23</span>2023 · 3 projects</a>
+      <a><span>22</span>2022 · 3 projects</a>
+      <a><span>21</span>2021 · 2 projects</a>
+    </nav>
+    <div>
+      <div class="yr"><b>2026</b><span>4 projects · announced May</span></div>
+      <div class="proj"><span class="n">01</span><div><h5>Compact block filter sync for bdk_wallet</h5><p>Add BIP157/158 light-client sync so mobile wallets can scan the chain without trusting a server.</p><div class="meta">Rust · BIP157 · networking</div></div><div class="r">@mentor-a<div class="link">Repo ↗</div></div></div>
+      <div class="proj"><span class="n">02</span><div><h5>Silent payments receive support</h5><p>Implement BIP352 scanning and key derivation behind a feature flag, with test vectors.</p><div class="meta">Rust · BIP352 · cryptography</div></div><div class="r">@mentor-b<div class="link">Repo ↗</div></div></div>
+      <div class="proj"><span class="n">03</span><div><h5>Kotlin + Swift bindings test harness</h5><p>One shared test suite that runs against both language bindings in CI.</p><div class="meta">Kotlin · Swift · UniFFI · CI</div></div><div class="r">@mentor-c<div class="link">Repo ↗</div></div></div>
+    </div>
+    <aside class="side">
+      <div class="blk"><h6>Projects per cohort</h6>
+        <div class="bars"><i style="height:40%"></i><i style="height:60%"></i><i style="height:60%"></i><i style="height:60%"></i><i style="height:80%"></i><i class="on" style="height:80%"></i></div>
+        <div class="axis"><span>'21</span><span>'26</span></div></div>
+      <div class="blk"><h6>Before you apply</h6>
+        <div class="kv"><span>Read the last two cohorts</span><b>01</b></div>
+        <div class="kv"><span>Land one small PR</span><b>02</b></div>
+        <div class="kv"><span>Pick one idea, not three</span><b>03</b></div></div>
+      <div class="blk"><h6>Stack</h6><div class="techlist">Rust · Kotlin · Swift · Python<br>Esplora · Electrum · UniFFI</div></div>
+    </aside>
+  </div>
+</div></section>
+<div class="caption">OSSGrid inner-page concept · tokens from the live landing page (.cine) · org names real, counts and idea titles illustrative</div>
+</body></html>
