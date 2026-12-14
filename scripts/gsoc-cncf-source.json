@@ -1,6 +1,6 @@
 {
   "_comment": "Pinned cncf/mentoring revision for programs/summerofcode. --refresh moves it to main; everything else reads this SHA so builds are reproducible.",
-  "revision": "97525d8f004aa477c24f6ce2f34ce4d9b51bf75c",
+  "revision": "5daf1819cbb66fd40c7b9a05f147c29e4f8bbc84",
   "root": "programs/summerofcode/",
   "years": [
     2017,
