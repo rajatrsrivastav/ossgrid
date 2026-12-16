@@ -146,8 +146,6 @@ test("LFX explorer filters interactively and syncs the URL", async ({ page }) =>
 test("organization page renders projects and structured data", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  // src/proxy.ts rate-limits /organization/* per IP; parallel workers would otherwise share one.
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
   await page.goto(`/organization/${ORG_SLUG}`);
   await settle(page);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

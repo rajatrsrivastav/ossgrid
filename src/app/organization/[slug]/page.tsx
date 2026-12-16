@@ -31,6 +31,8 @@ function GitHubIcon({ size = 13, className = "" }: { size?: number; className?: 
 
 // ─── SSG ─────────────────────────────────────────────────────────────────────
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const orgs = await getOrganizationsCached();
   return orgs.map((org) => ({ slug: org.id }));

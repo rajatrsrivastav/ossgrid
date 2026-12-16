@@ -8,6 +8,8 @@ import { getAllMembers, getMemberBySlug } from "@/lib/community-data";
 import { getEventBySlug, formatEventDateRange } from "@/lib/events-data";
 import { safeJsonLd } from "@/lib/seo";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllMembers().map((member) => ({ slug: member.slug }));
 }

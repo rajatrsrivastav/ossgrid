@@ -5,6 +5,8 @@ export const alt = "Google Summer of Code organization on OSSGrid";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getGsocOrganizations().map((org) => ({ slug: org.slug }));
 }

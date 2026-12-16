@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import PageMasthead from "@/components/PageMasthead";
-import GitHubRepoActions from "@/components/GitHubRepoActions";
-import { githubRepo } from "@/lib/github-repos";
+import { Suspense } from "react";
+import SelectedRepository from "./SelectedRepository";
 
 export const metadata: Metadata = {
   title: "Start contributing",
@@ -38,13 +38,7 @@ const steps = [
   },
 ];
 
-export default async function ContributePage({ searchParams }: { searchParams: Promise<{ repo?: string }> }) {
-  const { repo: requestedRepo } = await searchParams;
-  const selectedRepo =
-    requestedRepo && /^[\w.-]+\/[\w.-]+$/.test(requestedRepo)
-      ? githubRepo(`https://github.com/${requestedRepo}`)
-      : null;
-
+export default function ContributePage() {
   return (
     <>
       <Header />
@@ -60,18 +54,9 @@ export default async function ContributePage({ searchParams }: { searchParams: P
           }
         />
         <div className="og-wrap flex-1 py-12">
-          {selectedRepo && (
-            <section className="panel mt-8 p-5" aria-label="Selected repository">
-              <p className="eyebrow mb-2">Your selected repository</p>
-              <p className="font-semibold text-[var(--text-primary)]">{selectedRepo.slug}</p>
-              <div className="mt-3">
-                <GitHubRepoActions url={selectedRepo.url} />
-              </div>
-              <p className="mt-3 text-xs text-[var(--text-muted)]">
-                Check this repository’s README and CONTRIBUTING file for its own rules. Issue tracking and contribution guides vary by project.
-              </p>
-            </section>
-          )}
+          <Suspense fallback={null}>
+            <SelectedRepository />
+          </Suspense>
 
           <ol aria-label="Contribution steps" className="grid gap-4 md:grid-cols-2">
             {steps.map((step, index) => (

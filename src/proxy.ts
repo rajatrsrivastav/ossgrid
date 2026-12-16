@@ -12,38 +12,15 @@ function isRateLimited(ip: string, maxRequests = 30, windowMs = 10000): boolean 
   return timestamps.length > maxRequests;
 }
 
-export async function proxy(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
 
-  // Rate limit API and dynamic organization routes
-  if (
-    request.nextUrl.pathname.startsWith("/api/") ||
-    request.nextUrl.pathname.startsWith("/organization/")
-  ) {
-    if (isRateLimited(ip)) {
-      return new NextResponse("Too Many Requests", { status: 429 });
-    }
-  }
-
-  // Validate organization slugs
-  if (request.nextUrl.pathname.startsWith("/organization/") || /^\/gsoc\/[^/]+/.test(request.nextUrl.pathname)) {
-    const slug = request.nextUrl.pathname.split("/").pop() || "";
-
-    if (slug.length > 100) {
-      return new NextResponse("Invalid Organization ID", { status: 400 });
-    }
-    if (slug && !/^[a-zA-Z0-9\-_]+$/.test(slug)) {
-      return new NextResponse("Invalid Organization ID Format", { status: 400 });
-    }
+  if (isRateLimited(ip)) {
+    return new NextResponse("Too Many Requests", { status: 429 });
   }
 
   return NextResponse.next();
 }
 
-export const config = {
-  matcher: [
-    "/api/:path*",
-    "/organization/:path*",
-    "/gsoc/:slug+",
-  ],
-};
+// Directory pages use the build-time slug list and need no request-time proxy.
+export const config = { matcher: ["/api/:path*"] };

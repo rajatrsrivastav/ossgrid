@@ -7,6 +7,8 @@ import { bitcoinOrganizations, bitcoinGuide } from "@/lib/summer-of-bitcoin";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return bitcoinOrganizations.map(({ slug }) => ({ slug }));
 }

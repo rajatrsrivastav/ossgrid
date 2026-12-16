@@ -30,13 +30,6 @@ try {
   }
   await writeFile(join(stage, "next.config.ts"), `import type { NextConfig } from "next";\nconst config: NextConfig = { output: "export", basePath: ${JSON.stringify(basePath)}, images: { unoptimized: true }, trailingSlash: true };\nexport default config;\n`);
 
-  // The contributor page's query-dependent server render cannot be exported.
-  const contribute = join(stage, "src/app/contribute/page.tsx");
-  let source = await readFile(contribute, "utf8");
-  source = source.replace(/export default async function ContributePage\([^)]*\) \{\n  const \{ repo: requestedRepo \} = await searchParams;\n  const selectedRepo = [^\n]+\n/, "export default function ContributePage() {\n  const selectedRepo = null;\n");
-  source = source.replace(/\n      \{selectedRepo && <section[\s\S]*?<\/section>\}\n/, "\n");
-  await writeFile(contribute, source);
-
   // Use system fonts in this optional preview so the build never depends on
   // Google's font endpoint being reachable from the Actions runner.
   const layout = join(stage, "src/app/layout.tsx");

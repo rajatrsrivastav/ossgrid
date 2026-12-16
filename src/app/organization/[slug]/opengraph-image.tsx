@@ -5,6 +5,8 @@ export const alt = "LFX Mentorship organization on OSSGrid";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getLfxOrganizations().map((org) => ({ slug: org.id }));
 }

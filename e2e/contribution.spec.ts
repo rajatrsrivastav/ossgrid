@@ -86,3 +86,26 @@ test("repository actions use matching repository and respect disabled issues", a
     "https://github.com/kubeedge/kubeedge#readme",
   );
 });
+
+test("footer reuses the visit count on reload within a session", async ({ page }) => {
+  const calls: unknown[] = [];
+  await page.route("**/api/views", (route) => {
+    calls.push(route.request().postDataJSON());
+    return route.fulfill({ json: { views: 123 } });
+  });
+  await page.goto("/contribute");
+  const count = page.locator("footer").getByText("123 views");
+  await expect(count).toBeVisible();
+  await page.reload();
+  await expect(count).toBeVisible();
+  expect(calls).toEqual([{ increment: true }]);
+});
+
+test("directory routes serve built pages and reject unknown slugs", async ({ request }) => {
+  for (const path of ["/gsoc/cncf", "/organization/kubeedge"]) {
+    expect((await request.get(path)).status()).toBe(200);
+    const image = await request.get(path + "/opengraph-image");
+    expect(image.headers()["content-type"]).toContain("image/");
+    expect((await request.get(path + "-unknown-ossgrid-test")).status()).toBe(404);
+  }
+});

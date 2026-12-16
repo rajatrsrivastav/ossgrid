@@ -19,6 +19,11 @@ export default function Footer() {
     let isNewSession = true;
     try {
       isNewSession = !sessionStorage.getItem(SESSION_KEY);
+      const cached = sessionStorage.getItem("ossgrid_view_count");
+      if (!isNewSession && cached && Number.isSafeInteger(Number(cached))) {
+        queueMicrotask(() => setViews(Number(cached)));
+        return;
+      }
     } catch {
       /* storage unavailable */
     }
@@ -39,12 +44,11 @@ export default function Footer() {
       .then((data) => {
         if (typeof data.views === "number") {
           setViews(data.views);
-          if (isNewSession) {
-            try {
-              sessionStorage.setItem(SESSION_KEY, "1");
-            } catch {
-              /* ignore */
-            }
+          try {
+            sessionStorage.setItem(SESSION_KEY, "1");
+            sessionStorage.setItem("ossgrid_view_count", String(data.views));
+          } catch {
+            /* storage unavailable */
           }
         } else {
           setHasError(true);

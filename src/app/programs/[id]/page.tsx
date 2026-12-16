@@ -11,6 +11,8 @@ import { safeJsonLd } from "@/lib/seo";
  * Preview page for a coming-soon program: facts, official links, data-source plan and
  * "Follow progress". Live programs redirect to their dashboard.
  */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PROGRAMS.map((p) => ({ id: p.id }));
 }

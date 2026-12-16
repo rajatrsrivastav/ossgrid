@@ -13,6 +13,8 @@ import { getProposals } from "@/lib/proposals-data";
 
 // ─── SSG ─────────────────────────────────────────────────────────────────────
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getGsocOrganizations().map((org) => ({ slug: org.slug }));
 }

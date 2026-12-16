@@ -6,6 +6,8 @@ import EventDetail from "@/components/events/EventDetail";
 import { getEventAnnouncements, getEventBySlug, getEventSlugsForBuild, formatEventDateRange } from "@/lib/events-data";
 import { safeJsonLd } from "@/lib/seo";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getEventSlugsForBuild().map((slug) => ({ slug }));
 }
