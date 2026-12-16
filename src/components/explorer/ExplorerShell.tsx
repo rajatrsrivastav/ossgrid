@@ -133,6 +133,7 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
   );
   const activeCount = activeFilterCount(filters);
   const categoryFacet = config.facets.find((f) => f.isCategory);
+  const tech = config.facets.find(f => f.urlKey === "tech");
   const total = totalOrganizations ?? organizations.length;
   const activeChips = [
     ...config.facets.flatMap((facet) => (filters.facets[facet.id] ?? []).map((value) => ({
@@ -183,9 +184,10 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
       <main id="main" data-program={config.id} className="og-directory flex w-full flex-1 flex-col">
       <ExplorerOverview title={config.name} label={overviewLabel}>
         {masthead?.({ organizations, loading, filters })}
-        <div className="og-wrap pt-6">
+        <details className="og-wrap pt-4">
+          <summary className="cursor-pointer text-sm font-medium text-[var(--text-secondary)]">Program dates and timeline</summary>
           {intro({ organizations, loading, filters })}
-        </div>
+        </details>
       </ExplorerOverview>
       <div className="og-wrap flex-1 py-8">
 
@@ -200,6 +202,18 @@ export default function ExplorerShell({ config, organizations, loading, intro, m
               <SearchBar value={searchInput} onChange={onSearchChange} onCommandPaletteOpen={openSiteSearch} placeholder={config.searchPlaceholder} ariaLabel={config.searchAriaLabel} />
             </div>
 
+            {tech && !filters.facets[tech.id]?.length && facetOptions[tech.id]?.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 py-3 text-xs">
+                <span className="mr-1 text-[var(--text-muted)]">Find your stack</span>
+                {facetOptions[tech.id].filter(option => option.count > 0).slice(0, 6).map(option => (
+                  <button key={option.value} type="button"
+                    className="rounded-full border border-[var(--og-line)] px-3 py-1.5 hover:border-current"
+                    onClick={() => setFilters(prev => ({ ...prev, facets: { ...prev.facets, [tech.id]: [option.value] } }))}>
+                    {option.label} <span className="num ml-1 text-[var(--text-muted)]">{option.count}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           <ExplorerToolbar
             tabs={config.categoryTabs}
             selectedCategory={selectedCategory}

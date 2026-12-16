@@ -1,3 +1,5 @@
+import RepoActivity from "@/components/RepoActivity";
+import { linkedRepos } from "@/lib/github-repos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -250,6 +252,7 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
       <div className="og-wrap py-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1 space-y-14">
+            <RepoActivity repos={linkedRepos([...byYear.flatMap(y => y.projects.flatMap(p => [...p.upstreamIssueUrls, p.codeUrl])), org.links.guide, org.links.ideas])} />
             <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-28">
               <SectionTitle icon={Layers} count={org.projectCount}><span id="projects-heading">Projects by year</span></SectionTitle>
               {byYear.length === 0 ? (
@@ -259,8 +262,8 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
                   {byYear.map(({ year, projects }, i) => {
                     const accepted = projects.filter((p) => p.origin === "gsoc");
                     const ideas = projects.filter((p) => p.origin === "cncf");
-                    const open = i < 2;
-                    const Item = open ? ProjectCard : ProjectRow;
+                    const open = i === 0;
+                    const Item = open && accepted.length <= 6 ? ProjectCard : ProjectRow;
                     return (
                       <details key={year} open={open} className="group">
                         <summary className="flex cursor-pointer list-none items-baseline gap-3 border-b border-[var(--border)] pb-2 [&::-webkit-details-marker]:hidden">
@@ -274,12 +277,13 @@ export default async function GsocOrganizationPage({ params }: { params: Promise
                         <div className="mt-4 space-y-6">
                           {accepted.length > 0 && <ul className="og-inner-rows border-t border-[var(--og-line)]">{accepted.map((p) => <Item key={p.id} project={p} />)}</ul>}
                           {ideas.length > 0 && (
-                            <div>
+                            <details>
+                              <summary className="cursor-pointer text-sm font-medium">Explore {ideas.length} project ideas</summary>
                               <p className="num mb-3 flex items-center gap-2 text-xs text-[var(--text-muted)]">
                                 <Lightbulb size={12} aria-hidden="true" /> Ideas list for {year}, as published in cncf/mentoring
                               </p>
-                              <ul className="og-inner-rows border-t border-[var(--og-line)]">{ideas.map((p) => <Item key={p.id} project={p} />)}</ul>
-                            </div>
+                              <ul className="og-inner-rows border-t border-[var(--og-line)]">{ideas.map((p) => <ProjectRow key={p.id} project={p} />)}</ul>
+                            </details>
                           )}
                         </div>
                       </details>

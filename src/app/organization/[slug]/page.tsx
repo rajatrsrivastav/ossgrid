@@ -1,3 +1,5 @@
+import RepoActivity from "@/components/RepoActivity";
+import { linkedRepos } from "@/lib/github-repos";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -272,6 +274,7 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1 space-y-14">
             {/* Projects */}
+            <RepoActivity repos={linkedRepos([org.github, ...org.projects.flatMap(p => [p.upstreamIssueUrl, ...p.upstreamIssueUrls, ...p.links])])} />
             <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-28">
               <SectionTitle icon={Layers} count={org.projectCount}><span id="projects-heading">Projects</span></SectionTitle>
 
@@ -280,11 +283,11 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
                   const termsForYear = Object.keys(projectsByYearTerm[year]).sort((a, b) => parseTerm(b).termNum - parseTerm(a).termNum);
                   const yearCount = Object.values(projectsByYearTerm[year]).flat().length;
                   return (
-                    <div key={year}>
-                      <div className="mb-4 flex items-baseline gap-3 border-b border-[var(--border)] pb-2">
+                    <details key={year} open={year === displayYears[0]}>
+                      <summary className="mb-4 cursor-pointer flex items-baseline gap-3 border-b border-[var(--border)] pb-2">
                         <h3 className="num text-lg font-semibold text-[var(--text-primary)]">{year}</h3>
                         <span className="num text-xs text-[var(--text-muted)]">{yearCount} {yearCount === 1 ? "project" : "projects"}</span>
-                      </div>
+                      <span className="ml-auto text-sm">View projects ▾</span></summary>
 
                       <div className="space-y-6">
                         {termsForYear.map((termLabel) => {
@@ -356,7 +359,7 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
                           );
                         })}
                       </div>
-                    </div>
+                    </details>
                   );
                 })}
               </div>

@@ -24,3 +24,12 @@ export function projectRepositoryUrl(project: { upstreamIssueUrl: string; links:
   }
   return undefined;
 }
+
+export function linkedRepos(links: (string | undefined)[]) {
+  const repos = new Set<string>();
+  for (const link of links) {
+    const repo = githubRepo(link);
+    if (repo && !repo.slug.endsWith("/mentoring")) repos.add(repo.slug);
+  }
+  return Array.from(repos);
+}

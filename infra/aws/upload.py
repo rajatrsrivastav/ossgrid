@@ -1,4 +1,5 @@
 """Publish the verified export to the private OSSGrid origin. Run from the repo root."""
+import os
 import hashlib
 import mimetypes
 import subprocess
@@ -8,8 +9,10 @@ from pathlib import Path
 import boto3
 
 subprocess.run(["node", "infra/aws/check.mjs"], check=True)
-session = boto3.Session(profile_name="personal", region_name="us-east-1")
+session = boto3.Session(profile_name=None if os.getenv("GITHUB_ACTIONS") else "personal", region_name="us-east-1")
 owner = session.client("sts").get_caller_identity()["Account"]
+if owner != "599128160997":
+    raise RuntimeError("Unexpected AWS account")
 bucket = f"ossgrid-static-{owner}"
 s3 = session.client("s3")
 target = dict(Bucket=bucket, ExpectedBucketOwner=owner)

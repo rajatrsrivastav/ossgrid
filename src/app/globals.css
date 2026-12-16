@@ -1234,3 +1234,10 @@ header.cine .icon-btn-bordered { border-color: transparent; background: transpar
 .activity__hint { opacity: 0; transition: opacity 160ms ease; }
 .card:hover .activity__hint, .activity:focus-visible .activity__hint { opacity: 1; }
 @media (hover: none) { .activity__hint { display: none; } }
+
+/* SearchBar provides its own accessible clear control. */
+.field[role="search"] input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
