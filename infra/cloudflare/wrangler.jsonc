@@ -3,6 +3,10 @@
   "main": "worker.js",
   "compatibility_date": "2026-05-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "ossgrid.tech/*", "zone_name": "ossgrid.tech" },
+    { "pattern": "www.ossgrid.tech/*", "zone_name": "ossgrid.tech" }
+  ],
   "preview_urls": false,
   "build": { "command": "node ../aws/check.mjs", "cwd": "." }
 }
