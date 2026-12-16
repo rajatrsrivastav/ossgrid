@@ -1,0 +1,8 @@
+{
+  "name": "ossgrid-cdn",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node ../aws/check.mjs", "cwd": "." }
+}

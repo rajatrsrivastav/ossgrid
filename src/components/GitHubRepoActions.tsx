@@ -8,9 +8,15 @@ const requests = new Map<string, Promise<Metadata | null>>();
 function loadMetadata(slug: string) {
   let request = requests.get(slug);
   if (!request) {
-    request = fetch(`/api/github-repository?repo=${encodeURIComponent(slug)}`)
-      .then((response) => response.ok ? response.json() as Promise<Metadata> : null)
-      .catch(() => null);
+    request = process.env.NEXT_PUBLIC_STATIC_EXPORT
+      ? fetch(`https://api.github.com/repos/${slug}`, { credentials: "omit" })
+          .then(async (response) => response.ok
+            ? { hasIssues: (await response.json()).has_issues === true, guideUrl: null }
+            : null)
+          .catch(() => null)
+      : fetch(`/api/github-repository?repo=${encodeURIComponent(slug)}`)
+          .then((response) => response.ok ? response.json() as Promise<Metadata> : null)
+          .catch(() => null);
     requests.set(slug, request);
   }
   return request;

@@ -55,3 +55,9 @@ next-env.d.ts
 /pages-preview-output/
 /pages-site/
 /published-previews.json
+/aws-output/
+
+/infra/cloudflare/node_modules/
+/infra/cloudflare/.wrangler/
+/infra/cloudflare/.dev.vars*
+/infra/cloudflare/keys.json

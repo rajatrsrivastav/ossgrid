@@ -12,7 +12,7 @@ export default function Footer() {
   const fetchedRef = useRef(false);
 
   useEffect(() => {
-    if (fetchedRef.current) return;
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT || fetchedRef.current) return;
     fetchedRef.current = true;
 
     const SESSION_KEY = "ossgrid_visited";
@@ -60,7 +60,7 @@ export default function Footer() {
       });
   }, []);
 
-  const viewsDisplay =
+  const viewsDisplay = process.env.NEXT_PUBLIC_STATIC_EXPORT ? null :
     views !== null ? `${views.toLocaleString()} views` : hasError ? null : "… views";
 
   return (

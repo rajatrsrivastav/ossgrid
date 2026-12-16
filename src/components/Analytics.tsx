@@ -17,8 +17,8 @@ export default function Analytics() {
         data-cf-beacon='{"token": "73186f75622247c0af91349af1f2e7a7"}'
         strategy="afterInteractive"
       />
-      <VercelAnalytics />
-      <SpeedInsights />
+      {!process.env.NEXT_PUBLIC_STATIC_EXPORT && <VercelAnalytics />}
+      {!process.env.NEXT_PUBLIC_STATIC_EXPORT && <SpeedInsights />}
     </>
   );
 }

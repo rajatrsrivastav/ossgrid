@@ -5,8 +5,9 @@ import { spawnSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
 const pr = process.argv[2];
-if (!/^\d+$/.test(pr || "")) throw new Error("Usage: node scripts/build-pages-preview.mjs <PR number>");
-const basePath = `/ossgrid/pr-${pr}`;
+const production = pr === "--aws";
+if (!production && !/^\d+$/.test(pr || "")) throw new Error("Usage: node scripts/build-pages-preview.mjs <PR number> | --aws");
+const basePath = production ? "" : `/ossgrid/pr-${pr}`;
 const stage = await mkdtemp(join(tmpdir(), "ossgrid-pages-"));
 try {
   for (const path of ["src", "public", "package.json", "package-lock.json", "tsconfig.json", "postcss.config.mjs"]) {
@@ -26,7 +27,7 @@ try {
     }
   }
   for await (const path of files(join(stage, "src/app"))) {
-    if (path.endsWith("/opengraph-image.tsx")) await rm(path);
+    if (!production && path.endsWith("/opengraph-image.tsx")) await rm(path);
   }
   await writeFile(join(stage, "next.config.ts"), `import type { NextConfig } from "next";\nconst config: NextConfig = { output: "export", basePath: ${JSON.stringify(basePath)}, images: { unoptimized: true }, trailingSlash: true };\nexport default config;\n`);
 
@@ -55,12 +56,17 @@ try {
     const after = before.replace(/"\/(logos|images|art|placeholder\.svg)(?=[/"])/g, `"${basePath}/$1`);
     if (after !== before) await writeFile(path, after);
   }
-  const result = spawnSync(join(root, "node_modules/.bin/next"), ["build", "--webpack"], { cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
-  if (result.status !== 0) throw new Error(`Static preview build failed (${result.status})`);
-  await rm(join(root, "pages-preview-output"), { recursive: true, force: true });
-  await cp(join(stage, "out"), join(root, "pages-preview-output"), { recursive: true, force: true });
-  await writeFile(join(root, "pages-preview-output/.nojekyll"), "");
-  await writeFile(join(root, "pages-preview-output/preview.json"), JSON.stringify({ pr: Number(pr), sha: process.env.PREVIEW_HEAD_SHA || "local" }));
+  const result = spawnSync(join(root, "node_modules/.bin/next"), ["build", "--webpack"], { cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_STATIC_EXPORT: "1" } });
+  if (result.status !== 0) throw new Error(`Static build failed (${result.status})`);
+  if (production) {
+    await rm(join(root, "aws-output"), { recursive: true, force: true });
+    await cp(join(stage, "out"), join(root, "aws-output"), { recursive: true });
+  } else {
+    await rm(join(root, "pages-preview-output"), { recursive: true, force: true });
+    await cp(join(stage, "out"), join(root, "pages-preview-output"), { recursive: true, force: true });
+    await writeFile(join(root, "pages-preview-output/.nojekyll"), "");
+    await writeFile(join(root, "pages-preview-output/preview.json"), JSON.stringify({ pr: Number(pr), sha: process.env.PREVIEW_HEAD_SHA || "local" }));
+  }
 } finally {
   await rm(stage, { recursive: true, force: true });
 }

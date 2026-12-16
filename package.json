@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "build:aws": "node scripts/build-pages-preview.mjs --aws",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
