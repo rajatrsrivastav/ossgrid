@@ -27,7 +27,7 @@ trust = {"Version": "2012-10-17", "Statement": [{
     "Action": "sts:AssumeRoleWithWebIdentity",
     "Condition": {"StringEquals": {
         host + ":aud": "sts.amazonaws.com",
-        host + ":sub": "repo:rajatrsrivastav/ossgrid:ref:refs/heads/main",
+        host + ":sub": "repo:rajatrsrivastav@205837121/ossgrid@1360111731:ref:refs/heads/main",
     }}
 }]}
 policy = {"Version": "2012-10-17", "Statement": [
