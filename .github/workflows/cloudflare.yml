@@ -35,7 +35,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN"; exit 1; }
-          WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/version.json" npx wrangler versions upload --keep-vars
+          # Cloudflare requires a full deploy for the first SQLite migration.
+          # Defer activation until this build's S3 objects have been uploaded.
+          if ! WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/version.json" npx wrangler versions upload --keep-vars >"$RUNNER_TEMP/stage.log" 2>&1; then
+            if grep -Fq 'pending Durable Object migration' "$RUNNER_TEMP/stage.log"; then
+              echo "MIGRATE_COUNTER=1" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/stage.log"
+            exit 1
+          fi
           version=$(jq -er 'select(.type=="version-upload") | .version_id' "$RUNNER_TEMP/version.json")
           [[ "$version" =~ ^[0-9a-f-]{36}$ ]]
           echo "VERSION=$version" >> "$GITHUB_ENV"
@@ -49,7 +58,23 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: aa4775e6a9edb85b3f94e11673c42669
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler versions deploy "$VERSION@100%" --yes
+        run: |
+          if [[ "$MIGRATE_COUNTER" == 1 ]]; then
+            # Keep DNS and existing zone routes managed outside CI.
+            jq 'del(.routes)' wrangler.jsonc > migration.json
+            npx wrangler deploy --config migration.json --keep-vars
+          else
+            npx wrangler versions deploy "$VERSION@100%" --yes
+          fi
+      - name: Check the public view total without adding a visit
+        run: |
+          for attempt in {1..10}; do
+            if curl -fsS --max-time 10 https://www.ossgrid.tech/api/views | jq -e '.views | type == "number" and . >= 9764'; then
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
       - name: Verify the live homepage after CDN propagation
         run: |
           for attempt in {1..24}; do

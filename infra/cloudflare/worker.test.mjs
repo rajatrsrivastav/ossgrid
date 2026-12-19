@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { objectKey } from "./worker.js";
+import { DatabaseSync } from "node:sqlite";
+import worker, { objectKey, VisitCounter } from "./worker.js";
 import keys from "./keys.json" with { type: "json" };
 
 test("every object and clean page URL maps to the export", () => {
@@ -30,29 +31,42 @@ function visit(increment, origin = "https://www.ossgrid.tech") {
   });
 }
 
-test("views keep the historical namespace and only increment on an explicit visit", async t => {
-  const upstream = t.mock.method(globalThis, "fetch", async () => Response.json({ value: 9764 }));
-  for (const request of [new Request(endpoint), visit(false), visit(true)]) {
-    const response = await worker.fetch(request);
+test("SQLite restores the previous total just once and does not increment reads", async t => {
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  const ctx = { storage: { sql: { exec(query) {
+    if (query.startsWith("CREATE") || query.startsWith("INSERT")) return db.exec(query);
+    return { one: () => db.prepare(query).get() };
+  } } } };
+  let counter = new VisitCounter(ctx);
+  const env = { VIEWS: {
+    idFromName: name => name,
+    get(name) {
+      assert.equal(name, "ossgrid-prod-visits");
+      return { fetch: (url, options) => counter.fetch(new Request(url, options)) };
+    },
+  } };
+  const read = async request => {
+    const response = await worker.fetch(request, env);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
-    assert.deepEqual(await response.json(), { views: 9764 });
-  }
-  assert.deepEqual(upstream.mock.calls.map(call => call.arguments[0]),
-    ["get", "get", "hit"].map(action => "https://abacus.jasoncameron.dev/" + action + "/ossgrid/prod_visits"));
+    return (await response.json()).views;
+  };
+  assert.equal(await read(new Request(endpoint)), 9764);
+  assert.equal(await read(visit(true)), 9765);
+  counter = new VisitCounter(ctx);
+  assert.equal(await read(visit(false)), 9765);
+  await Promise.all(Array.from({ length: 10 }, () => read(visit(true))));
+  assert.equal(await read(new Request(endpoint)), 9775);
 });
 
-test("cross-origin and malformed views cannot change the counter", async t => {
-  const upstream = t.mock.method(globalThis, "fetch", async () => Response.error());
+test("foreign or malformed visits never access storage", async () => {
   assert.equal((await worker.fetch(visit(true, "https://example.org"))).status, 403);
   assert.equal((await worker.fetch(visit("true"))).status, 400);
   assert.equal((await worker.fetch(new Request(endpoint, { method: "HEAD" }))).status, 200);
-  assert.equal(upstream.mock.callCount(), 0);
 });
 
-test("counter failures never display a fabricated number or retry a hit", async t => {
-  const upstream = t.mock.method(globalThis, "fetch", async () => Response.json({ value: null }));
-  const result = await worker.fetch(visit(true));
+test("counter failures do not display a fabricated total", async () => {
+  const result = await worker.fetch(visit(true), {});
   assert.equal(result.status, 503);
   assert.equal((await result.json()).views, undefined);
-  assert.equal(upstream.mock.callCount(), 1);
 });

@@ -12,8 +12,25 @@ export function objectKey(path) {
   return null;
 }
 
-// Reuse the original OSSGrid total. Never cache or retry a counter increment.
-async function views(request, url) {
+// This singleton persists across Worker releases. Only the first insert uses
+// the recovered Abacus ossgrid/prod_visits total (2026-12-19).
+export class VisitCounter {
+  constructor(ctx) {
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS visits (id INTEGER PRIMARY KEY, total INTEGER NOT NULL)");
+    this.sql.exec("INSERT OR IGNORE INTO visits (id, total) VALUES (1, 9764)");
+  }
+
+  async fetch(request) {
+    const query = request.method === "POST"
+      ? "UPDATE visits SET total = total + 1 WHERE id = 1 RETURNING total"
+      : "SELECT total FROM visits WHERE id = 1";
+    const { total } = this.sql.exec(query).one();
+    return Response.json({ views: total }, { headers: { "Cache-Control": "no-store" } });
+  }
+}
+
+async function views(request, url, env) {
   const headers = { "Cache-Control": "no-store" };
   let increment = false;
   if (request.method === "POST") {
@@ -25,15 +42,8 @@ async function views(request, url) {
     increment = body.increment;
   }
   try {
-    const response = await fetch("https://abacus.jasoncameron.dev/" +
-      (increment ? "hit" : "get") + "/ossgrid/prod_visits", {
-      headers: { Accept: "application/json", "User-Agent": "ossgrid/1.0 (+https://www.ossgrid.tech)" },
-      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) throw new Error();
-    const { value } = await response.json();
-    if (!Number.isSafeInteger(value) || value < 0) throw new Error();
-    return Response.json({ views: value }, { headers });
+    const counter = env.VIEWS.get(env.VIEWS.idFromName("ossgrid-prod-visits"));
+    return await counter.fetch("https://counter.internal/", { method: increment ? "POST" : "GET" });
   } catch {
     return Response.json({ error: "Counter unavailable" }, { status: 503, headers });
   }
@@ -43,7 +53,7 @@ const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const counter = url.pathname === "/api/views" && url.hostname === "www.ossgrid.tech" && url.protocol === "https:";
-    if (counter && ["GET", "POST"].includes(request.method)) return views(request, url);
+    if (counter && ["GET", "POST"].includes(request.method)) return views(request, url, env);
     if (counter && request.method === "HEAD") return new Response(null, { headers: { "Cache-Control": "no-store" } });
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });

@@ -3,6 +3,10 @@
   "main": "worker.js",
   "compatibility_date": "2026-05-01",
   "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "VIEWS", "class_name": "VisitCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitCounter"] }],
   "routes": [
     { "pattern": "ossgrid.tech/*", "zone_name": "ossgrid.tech" },
     { "pattern": "www.ossgrid.tech/*", "zone_name": "ossgrid.tech" }
