@@ -6,13 +6,15 @@ import { Eye } from "lucide-react";
 import { PROGRAMS, livePrograms } from "@/data/programs";
 import { footerGroups, siteDescription, trademarkLine } from "@/data/site";
 
+const counterEnabled = !process.env.NEXT_PUBLIC_STATIC_EXPORT || process.env.NEXT_PUBLIC_WORKER_VIEWS === "1";
+
 export default function Footer() {
   const [views, setViews] = useState<number | null>(null);
   const [hasError, setHasError] = useState(false);
   const fetchedRef = useRef(false);
 
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_STATIC_EXPORT || fetchedRef.current) return;
+    if (!counterEnabled || fetchedRef.current) return;
     fetchedRef.current = true;
 
     const SESSION_KEY = "ossgrid_visited";
@@ -22,7 +24,6 @@ export default function Footer() {
       const cached = sessionStorage.getItem("ossgrid_view_count");
       if (!isNewSession && cached && Number.isSafeInteger(Number(cached))) {
         queueMicrotask(() => setViews(Number(cached)));
-        return;
       }
     } catch {
       /* storage unavailable */
@@ -42,7 +43,7 @@ export default function Footer() {
         return res.json() as Promise<{ views?: number }>;
       })
       .then((data) => {
-        if (typeof data.views === "number") {
+        if (typeof data.views === "number" && Number.isSafeInteger(data.views) && data.views >= 0) {
           setViews(data.views);
           try {
             sessionStorage.setItem(SESSION_KEY, "1");
@@ -60,7 +61,7 @@ export default function Footer() {
       });
   }, []);
 
-  const viewsDisplay = process.env.NEXT_PUBLIC_STATIC_EXPORT ? null :
+  const viewsDisplay = !counterEnabled ? null :
     views !== null ? `${views.toLocaleString()} views` : hasError ? null : "… views";
 
   return (

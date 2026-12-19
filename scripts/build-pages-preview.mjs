@@ -56,7 +56,11 @@ try {
     const after = before.replace(/"\/(logos|images|art|placeholder\.svg)(?=[/"])/g, `"${basePath}/$1`);
     if (after !== before) await writeFile(path, after);
   }
-  const result = spawnSync(join(root, "node_modules/.bin/next"), ["build", "--webpack"], { cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_STATIC_EXPORT: "1" } });
+  const result = spawnSync(join(root, "node_modules/.bin/next"), ["build", "--webpack"], {
+    cwd: stage, stdio: "inherit",
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_STATIC_EXPORT: "1",
+      NEXT_PUBLIC_WORKER_VIEWS: production ? "1" : "0" },
+  });
   if (result.status !== 0) throw new Error(`Static build failed (${result.status})`);
   if (production) {
     await rm(join(root, "aws-output"), { recursive: true, force: true });
