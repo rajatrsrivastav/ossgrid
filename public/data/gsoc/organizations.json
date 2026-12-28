@@ -749,35 +749,48 @@
     "topics": [
       "applications",
       "community",
+      "diversity",
+      "games",
       "mobile",
       "mobile applications",
       "mobile programming",
+      "peace corps",
+      "systers",
       "web",
       "web apps",
       "web programming"
     ],
     "technologies": [
       "Android",
+      "Databases",
       "iOS",
+      "Java",
       "JavaScript",
       "Mobile",
+      "MySQL",
       "Python",
       "Ruby on Rails"
     ],
     "years": [
+      2016,
+      2017,
       2018,
       2020
     ],
     "projectsByYear": {
+      "2016": 19,
+      "2017": 11,
       "2018": 11,
       "2020": 4
     },
     "archiveByYear": {
+      "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5689792285114368/",
+      "2017": "https://summerofcode.withgoogle.com/archive/2017/organizations/5429781541683200/",
       "2018": "https://summerofcode.withgoogle.com/archive/2018/organizations/6321870005600256/",
       "2020": "https://summerofcode.withgoogle.com/archive/2020/organizations/5270382996619264/"
     },
-    "projectCount": 15,
-    "firstYear": 2018,
+    "projectCount": 45,
+    "firstYear": 2016,
     "latestYear": 2020,
     "links": {
       "ideas": "",
@@ -894,6 +907,7 @@
       "xcode"
     ],
     "years": [
+      2016,
       2017,
       2018,
       2019,
@@ -906,6 +920,7 @@
       2026
     ],
     "projectsByYear": {
+      "2016": 6,
       "2017": 13,
       "2018": 13,
       "2019": 18,
@@ -915,9 +930,10 @@
       "2023": 6,
       "2024": 18,
       "2025": 19,
-      "2026": 22
+      "2026": 21
     },
     "archiveByYear": {
+      "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5127141637226496/",
       "2017": "https://summerofcode.withgoogle.com/archive/2017/organizations/4780102642565120/",
       "2018": "https://summerofcode.withgoogle.com/archive/2018/organizations/6209824106741760/",
       "2019": "https://summerofcode.withgoogle.com/archive/2019/organizations/4551437139312640/",
@@ -929,8 +945,8 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/aossie",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/aossie"
     },
-    "projectCount": 137,
-    "firstYear": 2017,
+    "projectCount": 142,
+    "firstYear": 2016,
     "latestYear": 2026,
     "links": {
       "ideas": "https://github.com/AOSSIE-Org/Info/blob/main/GSoC-Ideas/2026/index.md",
@@ -951,16 +967,13 @@
     "website": "https://cecs.anu.edu.au/current-students/student-opportunities/google-summer-code-anu",
     "category": "Science and medicine",
     "topics": [
-      "data",
       "data analysis",
       "health",
       "live programming",
       "logic",
-      "privacy",
-      "security"
+      "privacy"
     ],
     "technologies": [
-      "Databases",
       "Lisp",
       "LLVM",
       "PostgreSQL",
@@ -1577,7 +1590,7 @@
       "2023": 4,
       "2024": 4,
       "2025": 5,
-      "2026": 3
+      "2026": 2
     },
     "archiveByYear": {
       "2017": "https://summerofcode.withgoogle.com/archive/2017/organizations/5801067908431872/",
@@ -1591,7 +1604,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/ardupilot",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/ardupilot"
     },
-    "projectCount": 41,
+    "projectCount": 40,
     "firstYear": 2017,
     "latestYear": 2026,
     "links": {
@@ -1664,6 +1677,7 @@
       "Go",
       "Java",
       "JavaScript",
+      "raml",
       "RAML",
       "TypeScript"
     ],
@@ -1716,6 +1730,7 @@
       "C++",
       "CMake",
       "Qt",
+      "vst",
       "VST",
       "wxwidgets"
     ],
@@ -2305,15 +2320,11 @@
     "topics": [
       "big data visualization",
       "cloud",
-      "data",
       "data fusion",
       "data integration",
       "distributed systems",
-      "health",
       "precision medicine",
-      "science",
       "science and medicine",
-      "web",
       "web platform and services"
     ],
     "technologies": [
@@ -2321,7 +2332,6 @@
       "Hadoop",
       "Healthcare",
       "Java",
-      "Machine learning",
       "Python",
       "TensorFlow"
     ],
@@ -2657,7 +2667,7 @@
       "2023": 5,
       "2024": 9,
       "2025": 6,
-      "2026": 8
+      "2026": 7
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6087583029264384/",
@@ -2672,7 +2682,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/brl-cad",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/brl-cad"
     },
-    "projectCount": 81,
+    "projectCount": 80,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -3025,6 +3035,7 @@
       "programming languages"
     ],
     "technologies": [
+      "bison",
       "Bison",
       "C++",
       "Clang",
@@ -3730,7 +3741,7 @@
       "2023": 16,
       "2024": 17,
       "2025": 25,
-      "2026": 26
+      "2026": 25
     },
     "archiveByYear": {
       "2017": "https://summerofcode.withgoogle.com/archive/2017/organizations/6360460286754816/",
@@ -3744,7 +3755,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/cern-hsf",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/cern-hsf"
     },
-    "projectCount": 239,
+    "projectCount": 238,
     "firstYear": 2017,
     "latestYear": 2026,
     "links": {
@@ -4123,6 +4134,7 @@
       "soc"
     ],
     "technologies": [
+      "asic",
       "ASIC",
       "chisel",
       "FPGA",
@@ -6009,9 +6021,11 @@
     ],
     "technologies": [
       "DevOps",
+      "distributed key-value store",
       "Distributed key-value store",
       "Fault tolerant",
       "Kubernetes",
+      "metadata management",
       "Metadata management",
       "Rust"
     ],
@@ -6193,7 +6207,7 @@
       "2022": 2,
       "2024": 7,
       "2025": 8,
-      "2026": 7
+      "2026": 5
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4808739873882112/",
@@ -6206,7 +6220,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/debian",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/debian"
     },
-    "projectCount": 84,
+    "projectCount": 82,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -6356,6 +6370,8 @@
       "workflows"
     ],
     "years": [
+      2016,
+      2019,
       2021,
       2022,
       2023,
@@ -6363,6 +6379,8 @@
       2025
     ],
     "projectsByYear": {
+      "2016": 5,
+      "2019": 4,
       "2021": 6,
       "2022": 8,
       "2023": 5,
@@ -6370,20 +6388,22 @@
       "2025": 3
     },
     "archiveByYear": {
+      "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6000473039437824/",
+      "2019": "https://summerofcode.withgoogle.com/archive/2019/organizations/4661625682919424/",
       "2021": "https://summerofcode.withgoogle.com/archive/2021/organizations/6515383720214528/",
       "2022": "https://summerofcode.withgoogle.com/archive/2022/organizations/department-of-biomedical-informatics-emory-university/",
       "2023": "https://summerofcode.withgoogle.com/programs/2023/organizations/department-of-biomedical-informatics-emory-university",
       "2024": "https://summerofcode.withgoogle.com/archive/2024/organizations/department-of-biomedical-informatics-emory-university/",
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/department-of-biomedical-informatics-emory-university"
     },
-    "projectCount": 27,
-    "firstYear": 2021,
+    "projectCount": 36,
+    "firstYear": 2016,
     "latestYear": 2025,
     "links": {
       "ideas": "https://github.com/NISYSLAB/Emory-BMI-GSoC/?tab=readme-ov-file#list-of-ideas",
       "guide": "https://github.com/NISYSLAB/Emory-BMI-GSoC/blob/main/CONTRIBUTOR-GUIDANCE.md",
       "chat": "http://bit.ly/emory-bmi",
-      "mailingList": "",
+      "mailingList": "https://gsoc2019-bmi.slack.com",
       "blog": "",
       "twitter": "https://twitter.com/emorybmi",
       "archive": "https://summerofcode.withgoogle.com/programs/2025/organizations/department-of-biomedical-informatics-emory-university"
@@ -6704,6 +6724,7 @@
       "robotics"
     ],
     "technologies": [
+      "autonomous drive",
       "Autonomous drive",
       "C++",
       "Python",
@@ -6802,7 +6823,7 @@
       "2023": 4,
       "2024": 6,
       "2025": 7,
-      "2026": 6
+      "2026": 5
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4644948074823680/",
@@ -6816,7 +6837,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/drupal-association",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/drupal-association"
     },
-    "projectCount": 45,
+    "projectCount": 44,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -7393,6 +7414,7 @@
       "Android",
       "C",
       "Containers",
+      "gvisor",
       "gVisor",
       "Linux",
       "Linux kernel",
@@ -7693,9 +7715,11 @@
       "reverse-engineering"
     ],
     "technologies": [
+      "ghidra",
       "Ghidra",
       "ida-pro",
       "Python",
+      "sandbox",
       "Sandbox"
     ],
     "years": [
@@ -8012,7 +8036,7 @@
       "2019": 14,
       "2024": 5,
       "2025": 16,
-      "2026": 24
+      "2026": 18
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4912324552949760/",
@@ -8023,7 +8047,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/fossasia-bg",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/fossasia-bg"
     },
-    "projectCount": 160,
+    "projectCount": 154,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -8346,7 +8370,9 @@
     ],
     "technologies": [
       "C++",
+      "opencascade",
       "OpenCASCADE",
+      "openinventor",
       "OpenInventor",
       "Python",
       "Qt"
@@ -8361,7 +8387,7 @@
       "2023": 4,
       "2024": 1,
       "2025": 3,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2023": "https://summerofcode.withgoogle.com/programs/2023/organizations/freecad",
@@ -8369,7 +8395,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/freecad",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/freecad"
     },
-    "projectCount": 13,
+    "projectCount": 12,
     "firstYear": 2023,
     "latestYear": 2026,
     "links": {
@@ -8835,12 +8861,14 @@
       "genai"
     ],
     "technologies": [
+      "a2a",
       "A2A",
       "Agents",
       "AI",
       "JavaScript",
       "LLMs",
       "Machine learning",
+      "software agent",
       "Software Agent",
       "TypeScript"
     ],
@@ -9625,6 +9653,7 @@
     ],
     "technologies": [
       "C",
+      "flatpak",
       "Flatpak",
       "gobject",
       "GTK",
@@ -9848,6 +9877,7 @@
     ],
     "technologies": [
       "C",
+      "gegl",
       "GEGL"
     ],
     "years": [
@@ -9922,7 +9952,7 @@
       "2016": 3,
       "2019": 1,
       "2021": 0,
-      "2026": 4
+      "2026": 3
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5729825406844928/",
@@ -9930,7 +9960,7 @@
       "2021": "https://summerofcode.withgoogle.com/archive/2021/organizations/5211080233582592/",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-mailman"
     },
-    "projectCount": 8,
+    "projectCount": 7,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -10051,6 +10081,7 @@
       "Compilers",
       "eiffel",
       "gcc",
+      "gnu",
       "GNU",
       "guile",
       "JavaScript",
@@ -10078,7 +10109,7 @@
       "2020": 7,
       "2023": 7,
       "2024": 3,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4828960579911680/",
@@ -10090,7 +10121,7 @@
       "2024": "https://summerofcode.withgoogle.com/archive/2024/organizations/gnu-project/",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-project-av"
     },
-    "projectCount": 64,
+    "projectCount": 63,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -10605,14 +10636,14 @@
     "projectsByYear": {
       "2024": 3,
       "2025": 4,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2024": "https://summerofcode.withgoogle.com/archive/2024/organizations/graphite/",
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/graphite",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/graphite"
     },
-    "projectCount": 12,
+    "projectCount": 11,
     "firstYear": 2024,
     "latestYear": 2026,
     "links": {
@@ -11050,7 +11081,7 @@
       "2022": 10,
       "2024": 4,
       "2025": 3,
-      "2026": 4
+      "2026": 3
     },
     "archiveByYear": {
       "2018": "https://summerofcode.withgoogle.com/archive/2018/organizations/5391116769689600/",
@@ -11062,7 +11093,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/haskellorg",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/haskellorg"
     },
-    "projectCount": 73,
+    "projectCount": 72,
     "firstYear": 2018,
     "latestYear": 2026,
     "links": {
@@ -11259,14 +11290,14 @@
     "projectsByYear": {
       "2024": 11,
       "2025": 14,
-      "2026": 15
+      "2026": 13
     },
     "archiveByYear": {
       "2024": "https://summerofcode.withgoogle.com/archive/2024/organizations/humanai/",
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/humanai",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/humanai"
     },
-    "projectCount": 40,
+    "projectCount": 38,
     "firstYear": 2024,
     "latestYear": 2026,
     "links": {
@@ -11458,7 +11489,7 @@
       "2023": 22,
       "2024": 27,
       "2025": 25,
-      "2026": 23
+      "2026": 22
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6563422992859136/",
@@ -11473,7 +11504,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/incf",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/incf"
     },
-    "projectCount": 232,
+    "projectCount": 231,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -11831,6 +11862,7 @@
       "Audio",
       "C",
       "C++",
+      "codec",
       "Codec",
       "codecs",
       "decode",
@@ -11839,8 +11871,10 @@
       "Graphics",
       "GStreamer",
       "hardware acceleration",
+      "imaging",
       "Imaging",
       "libxcam",
+      "media",
       "Media",
       "multimedia",
       "OpenGL",
@@ -12246,6 +12280,7 @@
       "Healthcare",
       "NumPy",
       "Python",
+      "vtk",
       "Vtk"
     ],
     "years": [
@@ -12302,11 +12337,13 @@
     "technologies": [
       "big data science",
       "Java",
+      "netcdf",
       "NetCDF",
       "ocean science",
       "ocean technology",
       "Python",
       "R",
+      "zarr",
       "Zarr"
     ],
     "years": [
@@ -12337,7 +12374,7 @@
       "ideas": "https://github.com/ioos/gsoc/blob/main/2026/ideas-list.md",
       "guide": "https://github.com/ioos/gsoc/blob/main/contributor-guidance.md",
       "chat": "https://gitter.im/ioos",
-      "mailingList": "https://groups.google.com/g/ioos_tech/",
+      "mailingList": "https://github.com/ioos/gsoc",
       "blog": "https://ioos.github.io/notebooks_demos/",
       "twitter": "https://x.com/usioosgov",
       "archive": "https://summerofcode.withgoogle.com/programs/2026/organizations/ioos"
@@ -13553,7 +13590,7 @@
       "2023": 7,
       "2024": 10,
       "2025": 12,
-      "2026": 12
+      "2026": 11
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5267579820048384/",
@@ -13568,7 +13605,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/kde-community",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/kde-community"
     },
-    "projectCount": 176,
+    "projectCount": 175,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -14010,6 +14047,7 @@
       "Machine learning",
       "Parallel computing",
       "Rust",
+      "spatial ai",
       "Spatial AI"
     ],
     "years": [
@@ -14018,13 +14056,13 @@
     ],
     "projectsByYear": {
       "2025": 2,
-      "2026": 3
+      "2026": 2
     },
     "archiveByYear": {
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/kornia",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/kornia"
     },
-    "projectCount": 5,
+    "projectCount": 4,
     "firstYear": 2025,
     "latestYear": 2026,
     "links": {
@@ -14063,7 +14101,9 @@
       "JVM",
       "Kotlin",
       "Machine learning",
+      "multiplatform",
       "Multiplatform",
+      "parsers & compilers",
       "Parsers & Compilers"
     ],
     "years": [
@@ -14114,6 +14154,7 @@
       "kubernetes"
     ],
     "technologies": [
+      "cel",
       "CEL",
       "DevOps",
       "Go",
@@ -14183,7 +14224,7 @@
       "2020": 2,
       "2024": 8,
       "2025": 11,
-      "2026": 9
+      "2026": 8
     },
     "archiveByYear": {
       "2020": "https://summerofcode.withgoogle.com/archive/2020/organizations/5374310232883200/",
@@ -14191,7 +14232,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/kubeflow",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/kubeflow"
     },
-    "projectCount": 30,
+    "projectCount": 29,
     "firstYear": 2020,
     "latestYear": 2026,
     "links": {
@@ -15176,7 +15217,7 @@
       "2023": 11,
       "2024": 11,
       "2025": 10,
-      "2026": 11
+      "2026": 10
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6555183903408128/",
@@ -15190,7 +15231,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/liquid-galaxy-project",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/liquid-galaxy-project"
     },
-    "projectCount": 85,
+    "projectCount": 84,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -15257,7 +15298,7 @@
       "2023": 20,
       "2024": 12,
       "2025": 13,
-      "2026": 13
+      "2026": 11
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5806108052553728/",
@@ -15272,7 +15313,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/llvm-compiler-infrastructure",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/llvm-compiler-infrastructure"
     },
-    "projectCount": 133,
+    "projectCount": 131,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -15439,7 +15480,7 @@
       "2023": 23,
       "2024": 26,
       "2025": 31,
-      "2026": 33
+      "2026": 30
     },
     "archiveByYear": {
       "2021": "https://summerofcode.withgoogle.com/archive/2021/organizations/5101210708738048/",
@@ -15449,7 +15490,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/machine-learning-for-science-ml4sci",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"
     },
-    "projectCount": 152,
+    "projectCount": 149,
     "firstYear": 2021,
     "latestYear": 2026,
     "links": {
@@ -15546,6 +15587,7 @@
       "machine learning"
     ],
     "technologies": [
+      "gcs",
       "GCS",
       "Python"
     ],
@@ -16516,7 +16558,7 @@
       "chat": "https://metasploit.com/slack",
       "mailingList": "https://groups.google.com/forum/#!forum/metasploit-hackers",
       "blog": "https://blog.rapid7.com/tag/metasploit/",
-      "twitter": "https://twitter.com/metasploit",
+      "twitter": "https://x.com/metasploit",
       "archive": "https://summerofcode.withgoogle.com/programs/2026/organizations/metasploit"
     }
   },
@@ -16592,6 +16634,7 @@
     "technologies": [
       "Hardware",
       "memory",
+      "processor",
       "Processor",
       "RISC-V",
       "systemonchip"
@@ -16864,6 +16907,7 @@
       "Python",
       "PyTorch",
       "xarray",
+      "zarr",
       "Zarr"
     ],
     "years": [
@@ -17270,6 +17314,7 @@
       "OpenGL",
       "openxr",
       "Vulkan",
+      "xr",
       "XR"
     ],
     "years": [
@@ -18221,6 +18266,7 @@
       "Node.js",
       "Selenium",
       "TypeScript",
+      "webdriver",
       "WebDriver"
     ],
     "years": [
@@ -18398,7 +18444,7 @@
       "2023": 24,
       "2024": 35,
       "2025": 31,
-      "2026": 27
+      "2026": 26
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4647600753999872/",
@@ -18413,7 +18459,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/numfocus",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/numfocus"
     },
-    "projectCount": 303,
+    "projectCount": 302,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -18717,6 +18763,7 @@
     ],
     "technologies": [
       "Data science",
+      "hdf5",
       "HDF5",
       "Machine learning",
       "NumPy",
@@ -19204,10 +19251,12 @@
       "simulation"
     ],
     "technologies": [
+      "bevy",
       "Bevy",
       "C++",
       "Gazebo",
       "ignition",
+      "open-rmf",
       "Open-RMF",
       "Python",
       "ROS"
@@ -19234,7 +19283,7 @@
       "2023": 3,
       "2024": 5,
       "2025": 9,
-      "2026": 8
+      "2026": 7
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5925784095031296/",
@@ -19248,7 +19297,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/open-robotics",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/open-robotics"
     },
-    "projectCount": 54,
+    "projectCount": 53,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -19330,6 +19379,7 @@
       "web"
     ],
     "technologies": [
+      "ast",
       "AST",
       "C++",
       "DevOps",
@@ -19784,7 +19834,7 @@
       "2023": 6,
       "2024": 8,
       "2025": 5,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5193799529660416/",
@@ -19799,7 +19849,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/openastronomy",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/openastronomy"
     },
-    "projectCount": 82,
+    "projectCount": 81,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -20246,7 +20296,7 @@
       "2023": 9,
       "2024": 6,
       "2025": 8,
-      "2026": 8
+      "2026": 7
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5007071531499520/",
@@ -20261,7 +20311,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/openmrs",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/openmrs"
     },
-    "projectCount": 102,
+    "projectCount": 101,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -20447,6 +20497,7 @@
       "C++",
       "DevOps",
       "Docker",
+      "gltf",
       "glTF",
       "Java",
       "JavaScript",
@@ -20482,7 +20533,7 @@
       "2023": 4,
       "2024": 4,
       "2025": 5,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6253041544069120/",
@@ -20497,7 +20548,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/openstreetmap",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/openstreetmap"
     },
-    "projectCount": 49,
+    "projectCount": 48,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -20594,7 +20645,7 @@
       "2023": 8,
       "2024": 11,
       "2025": 7,
-      "2026": 8
+      "2026": 7
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5377981685956608/",
@@ -20608,7 +20659,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/opensuse-project",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/opensuse-project"
     },
-    "projectCount": 60,
+    "projectCount": 59,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -20662,7 +20713,7 @@
       "2023": 5,
       "2024": 8,
       "2025": 14,
-      "2026": 18
+      "2026": 17
     },
     "archiveByYear": {
       "2022": "https://summerofcode.withgoogle.com/archive/2022/organizations/openvino-toolkit/",
@@ -20671,7 +20722,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/openvino-toolkit",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/openvino-toolkit"
     },
-    "projectCount": 48,
+    "projectCount": 47,
     "firstYear": 2022,
     "latestYear": 2026,
     "links": {
@@ -21419,12 +21470,14 @@
       "HTML",
       "Java",
       "JavaScript",
+      "juice shop",
       "Juice Shop",
       "net",
       "Node.js",
       "PHP",
       "Python",
       "Ruby",
+      "zap",
       "ZAP"
     ],
     "years": [
@@ -21938,6 +21991,7 @@
       "Smalltalk",
       "spec",
       "squeak",
+      "sunit",
       "SUnit"
     ],
     "years": [
@@ -22749,7 +22803,7 @@
       "2023": 12,
       "2024": 5,
       "2025": 7,
-      "2026": 7
+      "2026": 6
     },
     "archiveByYear": {
       "2017": "https://summerofcode.withgoogle.com/archive/2017/organizations/5443503559540736/",
@@ -22763,7 +22817,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/postgresql",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/postgresql"
     },
-    "projectCount": 58,
+    "projectCount": 57,
     "firstYear": 2017,
     "latestYear": 2026,
     "links": {
@@ -23099,6 +23153,7 @@
       "object oriented programming",
       "Python",
       "UX design",
+      "vector operations",
       "Vector Operations",
       "Web development"
     ],
@@ -23361,6 +23416,7 @@
       "C",
       "C++",
       "CSS",
+      "emscripten",
       "Emscripten",
       "HTML",
       "html5/css3",
@@ -24680,7 +24736,7 @@
       "2021": 5,
       "2022": 3,
       "2023": 4,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5274246683033600/",
@@ -24692,7 +24748,7 @@
       "2023": "https://summerofcode.withgoogle.com/programs/2023/organizations/ruby",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/ruby"
     },
-    "projectCount": 43,
+    "projectCount": 42,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -24875,7 +24931,7 @@
       "2023": 6,
       "2024": 6,
       "2025": 6,
-      "2026": 4
+      "2026": 3
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5316387828400128/",
@@ -24890,7 +24946,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/sagemath",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/sagemath"
     },
-    "projectCount": 58,
+    "projectCount": 57,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -25826,6 +25882,7 @@
       "Java",
       "JavaScript",
       "Python",
+      "quarkus",
       "Quarkus"
     ],
     "years": [
@@ -26227,6 +26284,7 @@
       "Python",
       "Rust",
       "simd",
+      "wdl",
       "WDL"
     ],
     "years": [
@@ -27286,7 +27344,6 @@
     "website": "http://systers.org",
     "category": "Other",
     "topics": [
-      "diversity",
       "games",
       "mobile",
       "peace corps",
@@ -27297,11 +27354,9 @@
     ],
     "technologies": [
       "Android",
-      "Databases",
       "iOS",
       "Java",
       "JavaScript",
-      "Mobile",
       "MySQL",
       "Python",
       "Ruby on Rails"
@@ -27393,24 +27448,14 @@
     "website": "https://tardis-sn.github.io",
     "category": "Science and medicine",
     "topics": [
-      "astronomy",
       "astrophysics",
       "big data",
       "data",
-      "global optimization",
-      "mathematics",
-      "monte carlo methods",
-      "physics",
-      "radiative transfer",
       "science",
-      "scientific computing",
       "simulation",
-      "supernova",
       "visualization"
     ],
     "technologies": [
-      "C",
-      "Cython",
       "Data science",
       "Jupyter",
       "Numba",
@@ -27455,10 +27500,67 @@
       "ideas": "https://tardis-sn.github.io/summer_of_code/ideas/",
       "guide": "https://tardis-sn.github.io/summer_of_code/gsoc_home/",
       "chat": "https://gitter.im/tardis-sn/gsoc",
-      "mailingList": "",
+      "mailingList": "https://groups.google.com/forum/#!forum/tardis-gsoc-2016",
       "blog": "",
       "twitter": "https://twitter.com/tardis_sn",
       "archive": "https://summerofcode.withgoogle.com/programs/2026/organizations/tardis-rt-collaboration"
+    }
+  },
+  {
+    "slug": "tardis-sn",
+    "name": "TARDIS SN",
+    "logoUrl": "https://lh3.googleusercontent.com/tznjlg0HUYe_hQPRwpUOSU8OnCpJp7mSlNIy0Xp3ibmdk9nSTBgYQlRc0RwO-CMHwavCN6YZDTaUpeD0xdWc89YotSEwJzAsfGI7AY0pQp4tQA",
+    "logoBackground": "#ffffff",
+    "description": "Exploring supernovae made easy",
+    "website": "https://tardis-sn.github.io/tardis/",
+    "category": "Science and medicine",
+    "topics": [
+      "astronomy",
+      "astrophysics",
+      "big data",
+      "global optimization",
+      "monte carlo methods",
+      "radiative transfer",
+      "science",
+      "simulation",
+      "supernova",
+      "visualization"
+    ],
+    "technologies": [
+      "C",
+      "Cython",
+      "Jupyter",
+      "Numba",
+      "NumPy",
+      "pandas",
+      "Python"
+    ],
+    "years": [
+      2016,
+      2020,
+      2021
+    ],
+    "projectsByYear": {
+      "2016": 3,
+      "2020": 3,
+      "2021": 3
+    },
+    "archiveByYear": {
+      "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6195713125908480/",
+      "2020": "https://summerofcode.withgoogle.com/archive/2020/organizations/6024226160508928/",
+      "2021": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/"
+    },
+    "projectCount": 9,
+    "firstYear": 2016,
+    "latestYear": 2021,
+    "links": {
+      "ideas": "",
+      "guide": "",
+      "chat": "http://gitter.im/tardis-sn/gsoc",
+      "mailingList": "https://groups.google.com/forum/#!forum/tardis-gsoc-2016",
+      "blog": "",
+      "twitter": "https://twitter.com/tardis_sn",
+      "archive": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/"
     }
   },
   {
@@ -27736,6 +27838,7 @@
       "Clang",
       "LLVM",
       "Make",
+      "posix shell",
       "POSIX shell",
       "Shell"
     ],
@@ -27763,7 +27866,7 @@
       "2023": 6,
       "2024": 9,
       "2025": 12,
-      "2026": 11
+      "2026": 10
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/5673385510043648/",
@@ -27778,7 +27881,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/the-freebsd-project",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/the-freebsd-project"
     },
-    "projectCount": 87,
+    "projectCount": 86,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -28085,6 +28188,7 @@
       "Operating systems",
       "Python",
       "QEMU",
+      "rfcs",
       "RFCs",
       "Shell",
       "Virtualization",
@@ -28190,7 +28294,7 @@
       "2023": 11,
       "2024": 19,
       "2025": 21,
-      "2026": 19
+      "2026": 18
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/4711296729612288/",
@@ -28205,7 +28309,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/the-linux-foundation",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/the-linux-foundation"
     },
-    "projectCount": 156,
+    "projectCount": 155,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -28404,7 +28508,7 @@
       "2023": 2,
       "2024": 4,
       "2025": 3,
-      "2026": 5
+      "2026": 4
     },
     "archiveByYear": {
       "2016": "https://summerofcode.withgoogle.com/archive/2016/organizations/6363144104443904/",
@@ -28419,7 +28523,7 @@
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/the-netbsd-foundation",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/the-netbsd-foundation"
     },
-    "projectCount": 43,
+    "projectCount": 42,
     "firstYear": 2016,
     "latestYear": 2026,
     "links": {
@@ -28522,6 +28626,7 @@
     ],
     "technologies": [
       "C++",
+      "openroad",
       "OpenRoad",
       "Python",
       "Tcl",
@@ -28573,6 +28678,7 @@
       "LLVM",
       "MLIR",
       "Operating systems",
+      "z3",
       "Z3"
     ],
     "years": [
@@ -28594,8 +28700,8 @@
     "firstYear": 2024,
     "latestYear": 2026,
     "links": {
-      "ideas": "https://github.com/p4lang/gsoc/blob/main/2026/ideas_list.md",
-      "guide": "https://github.com/p4lang/gsoc/blob/main/2026/application_instructions.md",
+      "ideas": "https://github.com/p4lang/gsoc/blob/main/program/2026/ideas_list.md",
+      "guide": "https://github.com/p4lang/gsoc/blob/main/program/2026/application_instructions.md",
       "chat": "https://p4lang.zulipchat.com/",
       "mailingList": "https://p4.org/join/",
       "blog": "https://p4.org/blog/",
@@ -29827,14 +29933,14 @@
     "projectsByYear": {
       "2024": 3,
       "2025": 5,
-      "2026": 4
+      "2026": 3
     },
     "archiveByYear": {
       "2024": "https://summerofcode.withgoogle.com/archive/2024/organizations/uramaki-lab/",
       "2025": "https://summerofcode.withgoogle.com/programs/2025/organizations/uramaki-lab",
       "2026": "https://summerofcode.withgoogle.com/programs/2026/organizations/uramaki-lab"
     },
-    "projectCount": 12,
+    "projectCount": 11,
     "firstYear": 2024,
     "latestYear": 2026,
     "links": {
@@ -30676,6 +30782,7 @@
     "technologies": [
       "C",
       "C++",
+      "drm",
       "DRM",
       "Graphics",
       "OpenCL",

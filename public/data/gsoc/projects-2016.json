@@ -16274,8 +16274,8 @@
       "missingFields": []
     },
     {
-      "id": "tardis-rt-collaboration-2016-carsus-tardis-support-package-for-creating-atomic-datasets",
-      "orgSlug": "tardis-rt-collaboration",
+      "id": "tardis-sn-2016-carsus-tardis-support-package-for-creating-atomic-datasets",
+      "orgSlug": "tardis-sn",
       "year": 2016,
       "title": "Carsus - TARDIS support package for creating atomic datasets.",
       "summary": "For running its simulations TARDIS needs atomic data, such as atomic masses, ionization energies, \nlevels and transitions. This data is available...",
@@ -16292,8 +16292,8 @@
       "missingFields": []
     },
     {
-      "id": "tardis-rt-collaboration-2016-improvement-of-the-tardis-configuration-system",
-      "orgSlug": "tardis-rt-collaboration",
+      "id": "tardis-sn-2016-improvement-of-the-tardis-configuration-system",
+      "orgSlug": "tardis-sn",
       "year": 2016,
       "title": "Improvement of the TARDIS configuration system",
       "summary": "Currently, TARDIS uses the pyyaml library to parse the configuration file and a complex, custom-made validator to validate it. The issues with the...",
@@ -16310,8 +16310,8 @@
       "missingFields": []
     },
     {
-      "id": "tardis-rt-collaboration-2016-extensive-test-suite-for-tardis",
-      "orgSlug": "tardis-rt-collaboration",
+      "id": "tardis-sn-2016-extensive-test-suite-for-tardis",
+      "orgSlug": "tardis-sn",
       "year": 2016,
       "title": "Extensive Test Suite for TARDIS",
       "summary": "TARDIS has scientific code. While many people working together on various functionalities - there are possibilities for anything to break and go...",
